@@ -354,3 +354,26 @@ body.t-pergaminho .op[aria-checked=true] .bola, body.t-pergaminho .op.cx[aria-ch
 .lap { color: var(--corT); }
 .editando .atr { outline: 2px dashed color-mix(in srgb, var(--cor) 70%, transparent); outline-offset: -4px; }
 .editando .atr [data-ed] { outline: none; }
+/* texto de carregamento / buscadores */
+.carregando .seo { max-width: 560px; margin: 26px auto 0; padding: 0 18px; text-align: left; font: 16px/1.5 var(--corpo); text-transform: none; letter-spacing: 0; color: var(--txt2); }
+.carregando .seo h2 { font: 700 20px var(--display); color: var(--txt); }
+.carregando h1 { margin: 0; font: 700 34px var(--display); }
+/* sobre / perguntas frequentes no fim da ficha */
+.sobre h2 { font-size: 16px; }
+.sobre details { border-bottom: 1px solid var(--linha); }
+.sobre summary { cursor: pointer; padding: 10px 2px; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.sobre p { margin: 0 0 10px; color: var(--txt2); }
+/* apoio */
+.apoio { display: flex; align-items: center; gap: 12px; }
+.apoio p { flex: 1; margin: 0; color: var(--txt2); font-size: 15px; }
+.apoio .bt { white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; }
+.ico.coracao { color: #ff6b8b; }
+/* topo no celular: o botão Baixar imagem já está na ficha, então o ícone some em telas estreitas */
+@media (max-width: 440px) { .topo .ico[data-a=export] { display: none; } .topo .ico { width: 40px; } .topo { gap: 4px; } }
+a.op { color: inherit; text-decoration: none; }
+.apoio { flex-wrap: wrap; }
+.apoio p { flex: 1 1 200px; }
+.apoio .bt { flex: 1 1 auto; justify-content: center; }
+.carregando #prog { font: 13px var(--corpo); color: var(--mudo); text-transform: none; letter-spacing: 0; margin: 6px 0 0; }
+.carregando .seo h2, .carregando h1 { text-transform: none; }
+.ico.coracao { text-decoration: none; font-size: 20px; }

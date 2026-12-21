@@ -17,10 +17,21 @@ As fichas ficam salvas só no navegador (localStorage).
 O site é estático, sem build: está todo na pasta `docs/`.
 No repositório: **Settings → Pages → Deploy from branch → `main` / `/docs`**.
 
-### Subdomínio do lunarneko.com.br
-1. No DNS do lunarneko.com.br, crie um **CNAME**: `ficha` → `tsumikiyuki.github.io`
-2. Crie `docs/CNAME` com `ficha.lunarneko.com.br` dentro.
-3. Em **Settings → Pages → Custom domain**, coloque `ficha.lunarneko.com.br` e marque **Enforce HTTPS**.
+### Subdomínio ficha.lunarneko.com.br
+1. No **Registro.br** → seu domínio `lunarneko.com.br` → **DNS** → **Editar zona** → **Nova entrada**:
+   tipo **CNAME**, nome **`ficha`**, dados **`tsumikiyuki.github.io.`** → Salvar.
+2. Espere o DNS propagar (de alguns minutos até algumas horas).
+3. Crie o arquivo `docs/CNAME` contendo só `ficha.lunarneko.com.br` (ou em **Settings → Pages → Custom domain**).
+4. Em **Settings → Pages**, marque **Enforce HTTPS** quando a opção liberar.
+
+Só faça o passo 3 depois do 1 — sem o DNS, o site fica fora do ar.
+
+### Buscas (Google)
+Já tem: título e descrição, imagem de compartilhamento (`og.jpg`), dados estruturados (WebApplication + FAQ), `sitemap.xml`, `robots.txt`, ícones e manifesto (dá pra instalar como app).
+Depois que o subdomínio estiver no ar, cadastre `https://ficha.lunarneko.com.br/` no **Google Search Console** e envie o `sitemap.xml`.
+
+### Botão de apoio
+No começo de `docs/app.js`: `const APOIO = { url: 'SEU LINK', nome: 'Livepix' }`. Vazio = o botão não aparece.
 
 ## Onde mexer
 | O quê | Arquivo |

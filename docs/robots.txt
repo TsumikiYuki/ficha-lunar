@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ficha.lunarneko.com.br/sitemap.xml
