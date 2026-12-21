@@ -49,7 +49,7 @@ const UI = {
   menu: ['Menu', 'Menu', 'Menú'], subirNivel: ['Subir de nível', 'Level Up', 'Subir de nivel'], descCurto: ['Descanso curto', 'Short Rest', 'Descanso corto'], descLongo: ['Descanso longo', 'Long Rest', 'Descanso largo'],
   personalizar: ['Personalizar visual', 'Customize look', 'Personalizar aspecto'], exportar: ['Baixar / Importar', 'Download / Import', 'Descargar / Importar'],
   salvs: ['Salvaguardas', 'Saving Throws', 'Salvaciones'],
-  baixarImg: ['Baixar imagem', 'Download image', 'Descargar imagen'], qualPagina: ['Qual página', 'Which page', 'Qué página'],
+  baixarImg: ['Baixar imagem', 'Download image', 'Descargar imagen'], qualPagina: ['Qual página', 'Which page', 'Qué página'], todas: ['Todas', 'All', 'Todas'],
   pag1: ['Personagem', 'Character', 'Personaje'], pag2: ['Perícias', 'Skills', 'Habilidades'], pag3: ['Magias', 'Spells', 'Conjuros'], paraImportar: ['pra importar depois', 'to import later', 'para importar luego'],
   baixarComo: ['Baixar a ficha como', 'Download the sheet as', 'Descargar la hoja como'], ou: ['Ou copie o texto', 'Or copy the text', 'O copia el texto'],
   gerando: ['Gerando o arquivo…', 'Making the file…', 'Generando el archivo…'], baixado: ['Pronto! Arquivo salvo.', 'Done! File saved.', '¡Listo! Archivo guardado.'],
@@ -568,8 +568,9 @@ function desenhaFicha() {
   </main>`
 }
 function desenhaAba(f, k) {
-  if (ui.aba === 'pericias') return `<section class="painel"><h2>${t('abaPericias')}</h2><div class="lst">${k.pericias.map((s) =>
-    `<button class="it" data-a="rolar" data-r="pe:${s.id}"><i class="bol ${s.e ? 'e' : s.p ? 'p' : ''}"></i><span class="nm">${esc(nm('sk', s.id))} <small>${ab3(s.ab)}</small></span><span class="vl">${sg(s.v)}</span></button>`).join('')}</div></section>`
+  if (ui.aba === 'pericias') return `<section class="painel"><h2>${t('abaPericias')}</h2>${ATR.filter((a) => k.pericias.some((s) => s.ab === a)).map((a) =>
+    `<div class="per-grupo"><div class="per-cab"><b>${esc(nm('ab', a))}</b><span>${sg(k.M[a])}</span></div><div class="lst">${k.pericias.filter((s) => s.ab === a).map((s) =>
+    `<button class="it" data-a="rolar" data-r="pe:${s.id}"><i class="bol ${s.e ? 'e' : s.p ? 'p' : ''}"></i><span class="nm">${esc(nm('sk', s.id))}</span><span class="vl">${sg(s.v)}</span></button>`).join('')}</div></div>`).join('')}</section>`
   if (ui.aba === 'ataques') return `<section class="painel"><h2>${t('abaAtaques')}</h2><div class="lst">${k.ataques.map((a, i) =>
     `<button class="it" data-a="rolar" data-r="ak:${i}"><span class="nm">${esc(a.n)}<small>${esc((a.dado ? a.dado + sg(a.dmg) : a.dmg) + ' ' + a.tipo)}${a.props ? ' · ' + esc(a.props) : ''}${a.pf === false ? ' · ' + t('semProf') : ''}</small></span><span class="vl c">${sg(a.bon)}</span></button>`).join('')}</div></section>
     ${desenhaRecursos(f, k)}`
@@ -952,7 +953,7 @@ const JANELAS = {
   export: (f, D) => janela({ titulo: t('exportar'), dica: t('exportD'), corpo: `<textarea class="ent" id="exp-txt" data-in="expTxt" style="min-height:90px;font:12px ui-monospace,monospace">${esc(D.txt ?? JSON.stringify({ ...f, hist: [] }))}</textarea>
       ${D.msg ? `<p class="nota">${esc(D.msg)}</p>` : ''}
       <div class="grp-t">${t('qualPagina')}</div>
-      <div class="seg">${[1, 2, ...(calc(f).mag ? [3] : [])].map((p) => `<button class="${(D.pag || 1) === p ? 'on' : ''}" data-a="pagina" data-v="${p}">${p} · ${t('pag' + p)}</button>`).join('')}</div>
+      <div class="seg">${[0, 1, 2, ...(calc(f).mag ? [3] : [])].map((p) => `<button class="${(D.pag ?? 0) === p ? 'on' : ''}" data-a="pagina" data-v="${p}">${p ? p + ' · ' + t('pag' + p) : '✦ ' + t('todas')}</button>`).join('')}</div>
       <div class="previa">${D.prev ? `<img src="${D.prev}" alt="">` : ''}</div>
       <div class="grp-t">${t('baixarComo')}</div>
       <div class="seg">${['png', 'jpg', 'gif'].map((x) => `<button data-a="baixarF" data-v="${x}">${x.toUpperCase()}</button>`).join('')}</div>
@@ -1002,7 +1003,7 @@ const ACOES = {
   fora: (e) => { if (e.target.classList.contains('veu') && ui.dlg?.tipo !== 'criar') fechar() },
   fechar: () => fechar(),
   menu: () => abrir({ tipo: 'menu' }), lista: () => abrir({ tipo: 'lista' }), nomeDlg: () => abrir({ tipo: 'nomeDlg' }), pvDlg: () => abrir({ tipo: 'pvDlg' }),
-  visual: () => abrir({ tipo: 'visual' }), export: () => { abrir({ tipo: 'export', pag: 1 }); previa() }, apagarQ: () => abrir({ tipo: 'apagarQ' }), refazer: () => abrir({ tipo: 'refazer' }),
+  visual: () => abrir({ tipo: 'visual' }), export: () => { abrir({ tipo: 'export', pag: 0 }); previa() }, apagarQ: () => abrir({ tipo: 'apagarQ' }), refazer: () => abrir({ tipo: 'refazer' }),
   descanso: (e, ds2) => abrir({ tipo: 'descanso', t: ds2.t }),
   gerMag: () => abrir({ tipo: 'gerMag' }), magia: (e, ds2) => abrir({ tipo: 'magia', id: ds2.id }),
   aba: (e, ds2) => { ui.aba = ds2.v; render() },
@@ -1103,7 +1104,7 @@ const ACOES = {
   pagina: (e, ds2) => { ui.dlg.pag = +ds2.v; previa() },
   baixarF: async (e, ds2) => {
     const D = ui.dlg; D.gerando = true; D.msg = ''; desenhaJanela()
-    try { await window.FichaLunar.baixar(ds2.v, D.pag || 1); D.msg = t('baixado') } catch (x) { D.msg = x?.code === 'declined' ? '' : t('erroBaixar') + (x?.message ? ' (' + x.message + ')' : '') }
+    try { await window.FichaLunar.baixar(ds2.v, D.pag ?? 0); D.msg = t('baixado') } catch (x) { D.msg = x?.code === 'declined' ? '' : t('erroBaixar') + (x?.message ? ' (' + x.message + ')' : '') }
     D.gerando = false; if (ui.dlg === D) desenhaJanela()
   },
   baixar: (e, ds2, f) => { try { const b = new Blob([JSON.stringify({ ...f, hist: [] }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (f.nome || 'ficha').replace(/[^\w\- ]+/g, '') + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (x) {} },
@@ -1141,7 +1142,7 @@ function avisar(msg) {
 // miniatura da imagem que vai ser baixada
 async function previa() {
   const D = ui.dlg; if (!D || D.tipo !== 'export' || !window.FichaLunar.previa) return
-  try { D.prev = await window.FichaLunar.previa(D.pag || 1) } catch (x) { D.prev = '' }
+  try { D.prev = await window.FichaLunar.previa(D.pag ?? 0) } catch (x) { D.prev = '' }
   if (ui.dlg === D) desenhaJanela()
 }
 function abrir(D) { ui.dlg = D; document.getElementById('rol').innerHTML = ''; render() }

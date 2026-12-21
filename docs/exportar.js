@@ -142,15 +142,24 @@ function pagina2(ctx, P) {
   // perícias: todas as 18
   painel(ctx, P, 60, 270, 530, 1000)
   texto(ctx, '✦ ' + T('abaPericias'), 90, 325, `700 34px ${D}`, C.corT, 'left')
-  k.pericias.forEach((s, i) => {
-    const y = 380 + i * 49
-    if (s.p) { ctx.fillStyle = s.e ? C.ok : C.cor; ctx.save(); ctx.translate(98, y - 10); ctx.rotate(Math.PI / 4); ctx.fillRect(-7, -7, 14, 14); ctx.restore() }
-    else { ctx.strokeStyle = C.mudo; ctx.lineWidth = 2; ctx.save(); ctx.translate(98, y - 10); ctx.rotate(Math.PI / 4); ctx.strokeRect(-7, -7, 14, 14); ctx.restore() }
-    texto(ctx, nm('sk', s.id), 120, y, `${s.p ? 700 : 500} 29px ${B}`, s.p ? C.txt : C.txt2, 'left', 320)
-    texto(ctx, FL.ab3(s.ab), 470, y, `500 20px ${B}`, C.mudo, 'right')
-    texto(ctx, sg(s.v), 565, y, `700 32px ${B}`, s.p ? C.corT : C.txt, 'right')
-  })
-  texto(ctx, '◆ ' + T('prof') + '   ◆ ' + T('especialista').split(' (')[0], 90, 1250, `500 20px ${B}`, C.mudo, 'left', 480)
+  let y = 372
+  for (const a of FL.ATR) {
+    const lista = k.pericias.filter((s) => s.ab === a)
+    if (!lista.length) continue
+    texto(ctx, nm('ab', a).toUpperCase(), 90, y, `700 24px ${D}`, C.corT, 'left', 360)
+    texto(ctx, sg(k.M[a]), 565, y, `600 22px ${B}`, C.txt2, 'right')
+    ctx.fillStyle = C.ouro; ctx.globalAlpha = 0.45; ctx.fillRect(90, y + 9, 475, 2); ctx.globalAlpha = 1
+    y += 42
+    for (const s of lista) {
+      if (s.p) { ctx.fillStyle = s.e ? C.ok : C.cor; ctx.save(); ctx.translate(100, y - 10); ctx.rotate(Math.PI / 4); ctx.fillRect(-7, -7, 14, 14); ctx.restore() }
+      else { ctx.strokeStyle = C.mudo; ctx.lineWidth = 2; ctx.save(); ctx.translate(100, y - 10); ctx.rotate(Math.PI / 4); ctx.strokeRect(-7, -7, 14, 14); ctx.restore() }
+      texto(ctx, nm('sk', s.id), 122, y, `${s.p ? 700 : 500} 28px ${B}`, s.p ? C.txt : C.txt2, 'left', 360)
+      texto(ctx, sg(s.v), 565, y, `700 30px ${B}`, s.p ? C.corT : C.txt, 'right')
+      y += 37
+    }
+    y += 8
+  }
+  texto(ctx, '◆ ' + T('prof') + '   ◆ ' + T('especialista').split(' (')[0], 565, 325, `500 20px ${B}`, C.mudo, 'right', 260)
   // salvaguardas
   painel(ctx, P, 610, 270, 410, 400)
   texto(ctx, '✦ ' + T('salvs'), 640, 325, `700 34px ${D}`, C.corT, 'left', 360)
@@ -249,17 +258,36 @@ async function fazerGif(P, pag) {
 
 FL.previa = async function (pag) {
   const P = await preparar()
-  if (pag === 3 && !P.k.mag) pag = 1
-  return canvasDe(P, 0.25, 0.3, pag).toDataURL('image/jpeg', 0.8)
+  const total = P.k.mag ? 3 : 2
+  if (pag > total) pag = 1
+  const pags = pag ? [pag] : Array.from({ length: total }, (_, i) => i + 1)
+  // miniaturas lado a lado
+  const w = 1080 * 0.3, h = 1920 * 0.3, gap = 12
+  const c = document.createElement('canvas'); c.width = pags.length * w + (pags.length - 1) * gap; c.height = h
+  const ctx = c.getContext('2d')
+  pags.forEach((p, i) => ctx.drawImage(canvasDe(P, 0.25, 0.3, p), i * (w + gap), 0))
+  return c.toDataURL('image/jpeg', 0.8)
 }
 FL.baixar = async function (formato, pag = 1) {
   const f = FL.atual()
   let base = (f.nome || 'ficha').normalize('NFC').replace(/[^\p{L}\p{N} _.-]+/gu, '').trim() || 'ficha'
   if (formato === 'json') return salvarArquivo(base + '.json', JSON.stringify({ ...f, hist: [] }, null, 1))
   const P = await preparar()
-  if (pag === 3 && !P.k.mag) pag = 1
-  if (pag > 1) base += ' ' + pag
+  const total = P.k.mag ? 3 : 2
+  if (pag > total) pag = 1
+  // "Todas": baixa uma página atrás da outra
+  if (!pag) {
+    for (let p = 1; p <= total; p++) {
+      await baixarPagina(P, formato, base + ' ' + p, p)
+      await new Promise((r) => setTimeout(r, 500))
+    }
+    return
+  }
+  return baixarPagina(P, formato, pag > 1 ? base + ' ' + pag : base, pag)
+}
+async function baixarPagina(P, formato, base, pag) {
   if (formato === 'gif') return salvarArquivo(base + '.gif', await fazerGif(P, pag))
+
   const c = canvasDe(P, 0.25, 1, pag)
   if (formato === 'jpg') return salvarArquivo(base + '.jpg', await blobDe(c, 'image/jpeg', 0.92))
   return salvarArquivo(base + '.png', await blobDe(c, 'image/png'))
