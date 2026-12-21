@@ -49,6 +49,28 @@ const UI = {
   menu: ['Menu', 'Menu', 'Menú'], subirNivel: ['Subir de nível', 'Level Up', 'Subir de nivel'], descCurto: ['Descanso curto', 'Short Rest', 'Descanso corto'], descLongo: ['Descanso longo', 'Long Rest', 'Descanso largo'],
   personalizar: ['Personalizar visual', 'Customize look', 'Personalizar aspecto'], exportar: ['Baixar / Importar', 'Download / Import', 'Descargar / Importar'],
   salvs: ['Salvaguardas', 'Saving Throws', 'Salvaciones'],
+  avisos: ['Avisos', 'Notices', 'Avisos'], entendi: ['Entendi, escolher imagem', 'Got it, choose image', 'Entendido, elegir imagen'],
+  avisoImgT: ['Antes de enviar a imagem', 'Before you add an image', 'Antes de subir la imagen'],
+  avisoImg: ['Use só imagens que você tem o direito de usar: desenhos seus, artes que você comprou ou encomendou, ou imagens com permissão do artista. Não use arte de outra pessoa sem autorização, principalmente se for postar a imagem da ficha. A imagem fica só no seu aparelho — não é enviada pra nenhum servidor.', 'Only use images you have the right to use: your own drawings, art you bought or commissioned, or images the artist allowed. Don\'t use someone else\'s art without permission, especially if you will post the sheet image. The image stays on your device — it is not uploaded anywhere.', 'Usa solo imágenes que tengas derecho a usar: dibujos tuyos, arte que compraste o encargaste, o imágenes con permiso del artista. No uses arte ajena sin permiso, sobre todo si vas a publicar la imagen de la hoja. La imagen queda solo en tu dispositivo: no se sube a ningún servidor.'],
+  avisoLista: [[
+    ['🖼 Imagens', 'Use só fotos e artes que você tem direito de usar (suas, compradas, encomendadas ou com permissão). Ao postar a imagem da ficha, o retrato e o fundo vão junto.'],
+    ['💾 Suas fichas', 'As fichas ficam salvas só neste navegador, neste aparelho. Se limpar os dados do navegador ou trocar de celular, elas somem. Faça backup: Baixar → JSON.'],
+    ['🔒 Privacidade', 'Nada é enviado pra servidor: fichas, fotos e anotações ficam no seu aparelho.'],
+    ['📖 Regras', 'Usa o conteúdo aberto do SRD 5.1 (CC-BY-4.0). Raças, classes e magias de outros livros não vêm prontas — use os campos livres. Não é um produto oficial de D&D.'],
+    ['🎲 Mestre manda', 'Os números são calculados pelas regras, mas a palavra final é do mestre da sua mesa.'],
+  ], [
+    ['🖼 Images', 'Only use photos and art you have the right to use (your own, bought, commissioned or with permission). When you post the sheet image, the portrait and background go with it.'],
+    ['💾 Your characters', 'Characters are saved only in this browser, on this device. Clearing browser data or switching phones deletes them. Back up: Download → JSON.'],
+    ['🔒 Privacy', 'Nothing is sent to a server: sheets, photos and notes stay on your device.'],
+    ['📖 Rules', 'Uses the open SRD 5.1 content (CC-BY-4.0). Races, classes and spells from other books are not included — use the free fields. Not an official D&D product.'],
+    ['🎲 The DM decides', 'Numbers follow the rules, but your table\'s DM has the final word.'],
+  ], [
+    ['🖼 Imágenes', 'Usa solo fotos y arte que tengas derecho a usar (tuyas, compradas, encargadas o con permiso). Al publicar la imagen de la hoja, el retrato y el fondo van con ella.'],
+    ['💾 Tus hojas', 'Las hojas se guardan solo en este navegador, en este dispositivo. Si borras los datos o cambias de móvil, se pierden. Haz copia: Descargar → JSON.'],
+    ['🔒 Privacidad', 'No se envía nada a ningún servidor: hojas, fotos y notas quedan en tu dispositivo.'],
+    ['📖 Reglas', 'Usa el contenido abierto del SRD 5.1 (CC-BY-4.0). Razas, clases y conjuros de otros libros no vienen incluidos: usa los campos libres. No es un producto oficial de D&D.'],
+    ['🎲 Manda el máster', 'Los números siguen las reglas, pero la última palabra es del máster de tu mesa.'],
+  ]],
   baixarImg: ['Baixar imagem', 'Download image', 'Descargar imagen'], qualPagina: ['Qual página', 'Which page', 'Qué página'], todas: ['Todas', 'All', 'Todas'],
   pag1: ['Personagem', 'Character', 'Personaje'], pag2: ['Perícias', 'Skills', 'Habilidades'], pag3: ['Magias', 'Spells', 'Conjuros'], paraImportar: ['pra importar depois', 'to import later', 'para importar luego'],
   baixarComo: ['Baixar a ficha como', 'Download the sheet as', 'Descargar la hoja como'], ou: ['Ou copie o texto', 'Or copy the text', 'O copia el texto'],
@@ -102,6 +124,29 @@ const UI = {
   teste: ['teste', 'check', 'prueba'], salvaguarda: ['salvaguarda', 'save', 'salvación'], vant: ['Vantagem', 'Advantage', 'Ventaja'], desv: ['Desvantagem', 'Disadvantage', 'Desventaja'],
   ataque: ['ataque', 'attack', 'ataque'], danoR: ['dano', 'damage', 'daño'], critico: ['CRÍTICO!', 'CRIT!', '¡CRÍTICO!'],
   rodape: ['Regras do SRD 5.1 (CC-BY-4.0). Não é um produto oficial. Fichas salvas só neste navegador.', 'SRD 5.1 rules (CC-BY-4.0). Not an official product. Characters are saved in this browser only.', 'Reglas del SRD 5.1 (CC-BY-4.0). No es un producto oficial. Hojas guardadas solo en este navegador.'],
+}
+// explicações do botão (i): [título, texto] em PT / EN / ES
+const INFO = {
+  ini: [['Iniciativa', 'Iniciativa', 'Iniciativa'], ['Define a ordem de quem age primeiro no combate. No começo da luta todo mundo rola 1d20 + esse número; o maior começa. Vem do modificador de Destreza.', 'Decides who acts first in combat. When a fight starts everyone rolls 1d20 + this number; highest goes first. It comes from your Dexterity modifier.', 'Decide quién actúa primero en combate. Al empezar, todos tiran 1d20 + este número; el mayor empieza. Viene del modificador de Destreza.']],
+  pv: [['Pontos de Vida (PV)', 'Hit Points (HP)', 'Puntos de golpe (PG)'], ['Quanto dano você aguenta. Quando chega a 0 você cai inconsciente e passa a fazer salvaguardas contra a morte. Toque na caixa para marcar dano, cura ou PV temporário.', 'How much damage you can take. At 0 you fall unconscious and start making death saving throws. Tap the box to mark damage, healing or temporary HP.', 'Cuánto daño aguantas. A 0 caes inconsciente y haces salvaciones contra muerte. Toca la caja para marcar daño, curación o PG temporales.']],
+  desl: [['Deslocamento', 'Speed', 'Velocidad'], ['Quanto você anda no seu turno (1,5 m = 1 quadrado do mapa; 9 m = 6 quadrados). Vem da sua raça.', 'How far you move on your turn (5 ft = 1 map square; 30 ft = 6 squares). It comes from your race.', 'Cuánto te mueves en tu turno (1,5 m = 1 casilla; 9 m = 6 casillas). Viene de tu raza.']],
+  dv: [['Dados de Vida', 'Hit Dice', 'Dados de golpe'], ['Dados que você gasta num descanso curto para recuperar PV (rola o dado + Constituição). Você tem um por nível e recupera metade no descanso longo. Toque na caixa para descansar.', 'Dice you spend on a short rest to heal (roll the die + Constitution). You have one per level and get half back on a long rest. Tap the box to rest.', 'Dados que gastas en un descanso corto para curarte (tira el dado + Constitución). Tienes uno por nivel y recuperas la mitad en un descanso largo. Toca la caja para descansar.']],
+  ca: [['Classe de Armadura (CA)', 'Armor Class (AC)', 'Clase de Armadura (CA)'], ['O quão difícil é te acertar. Um ataque precisa tirar esse número ou mais para te atingir. Muda com armadura, escudo e Destreza.', 'How hard you are to hit. An attack has to roll this number or higher to hit you. Armor, shield and Dexterity change it.', 'Lo difícil que es acertarte. Un ataque debe sacar este número o más. Cambia con armadura, escudo y Destreza.']],
+  prof: [['Bônus de Proficiência', 'Proficiency Bonus', 'Bonificador de competencia'], ['Bônus que você soma em tudo que sabe fazer bem: perícias marcadas, salvaguardas da classe, ataques com armas que domina e magias. Sobe com o nível (+2 no 1º, +6 no 17º).', 'A bonus you add to everything you are trained in: marked skills, class saving throws, attacks with weapons you know, and spells. It grows with level (+2 at 1st, +6 at 17th).', 'Bono que sumas a todo lo que dominas: habilidades marcadas, salvaciones de clase, ataques con armas que conoces y conjuros. Sube con el nivel (+2 en 1º, +6 en 17º).']],
+  str: [['Força', 'Strength', 'Fuerza'], ['Poder físico: levantar, empurrar, escalar, nadar e ataques corpo a corpo com armas pesadas.', 'Physical power: lifting, pushing, climbing, swimming and melee attacks with heavy weapons.', 'Poder físico: levantar, empujar, trepar, nadar y ataques cuerpo a cuerpo con armas pesadas.']],
+  dex: [['Destreza', 'Dexterity', 'Destreza'], ['Agilidade e reflexos: esquivar, se esconder, iniciativa, ataques à distância e com armas leves. Também aumenta a CA.', 'Agility and reflexes: dodging, hiding, initiative, ranged and light-weapon attacks. It also raises your AC.', 'Agilidad y reflejos: esquivar, esconderse, iniciativa, ataques a distancia y con armas ligeras. También sube tu CA.']],
+  con: [['Constituição', 'Constitution', 'Constitución'], ['Saúde e resistência. Soma nos seus PV a cada nível e ajuda a manter a concentração em magias.', 'Health and stamina. It adds to your HP every level and helps you keep concentration on spells.', 'Salud y aguante. Suma a tus PG en cada nivel y ayuda a mantener la concentración en conjuros.']],
+  int: [['Inteligência', 'Intelligence', 'Inteligencia'], ['Raciocínio e memória: conhecimento, investigação e as magias do Mago.', 'Reasoning and memory: knowledge, investigation and Wizard spells.', 'Razonamiento y memoria: conocimiento, investigación y los conjuros del Mago.']],
+  wis: [['Sabedoria', 'Wisdom', 'Sabiduría'], ['Percepção e intuição: notar coisas, ler pessoas, sobreviver na natureza. Magias de Clérigo, Druida e Patrulheiro.', 'Perception and intuition: noticing things, reading people, surviving in the wild. Cleric, Druid and Ranger spells.', 'Percepción e intuición: notar cosas, leer a la gente, sobrevivir en la naturaleza. Conjuros de Clérigo, Druida y Explorador.']],
+  cha: [['Carisma', 'Charisma', 'Carisma'], ['Presença e personalidade: convencer, enganar, intimidar, se apresentar. Magias de Bardo, Bruxo, Feiticeiro e Paladino.', 'Presence and personality: persuading, deceiving, intimidating, performing. Bard, Warlock, Sorcerer and Paladin spells.', 'Presencia y personalidad: persuadir, engañar, intimidar, actuar. Conjuros de Bardo, Brujo, Hechicero y Paladín.']],
+  atr: [['Valor, Mod e Salv.', 'Score, Mod and Save', 'Valor, Mod y Salv.'], ['Valor é o número do atributo (10 é a média humana). Mod é o que você soma nos dados — é ele que importa na hora de rolar. Salv. é a salvaguarda: o que você rola para resistir a algo (veneno, magia, armadilha). Em verde = a classe te dá proficiência nela. Toque para rolar.', 'Score is the ability number (10 is human average). Mod is what you add to rolls — the number that matters when rolling. Save is what you roll to resist something (poison, spells, traps). Green = your class makes you proficient. Tap to roll.', 'Valor es el número de la característica (10 es la media). Mod es lo que sumas a las tiradas: el que importa al tirar. Salv. es la salvación: lo que tiras para resistir algo (veneno, magia, trampas). En verde = tu clase te da competencia. Toca para tirar.']],
+  insp: [['Inspiração', 'Inspiration', 'Inspiración'], ['O mestre dá quando você interpreta bem o personagem. Você gasta para ter vantagem (rolar 2d20 e ficar com o maior) em uma rolagem.', 'The DM gives it when you play your character well. Spend it to get advantage (roll 2d20, keep the higher) on one roll.', 'El máster la da cuando interpretas bien. La gastas para tener ventaja (tirar 2d20 y quedarte el mayor) en una tirada.']],
+  perc: [['Percepção passiva', 'Passive Perception', 'Percepción pasiva'], ['O quanto você percebe sem estar procurando (10 + Percepção). O mestre usa para ver se você nota armadilhas ou inimigos escondidos.', 'How much you notice without actively looking (10 + Perception). The DM uses it to see if you spot traps or hidden enemies.', 'Lo que notas sin buscar (10 + Percepción). El máster la usa para ver si ves trampas o enemigos ocultos.']],
+  pericias: [['Perícias', 'Skills', 'Habilidades'], ['Coisas que o personagem tenta fazer fora do combate. Cada uma usa um atributo. ◆ cheio = você é proficiente (soma o bônus de proficiência); ◆ verde = especialização (soma em dobro). Toque numa perícia para rolar 1d20 + o número dela.', 'Things your character tries to do outside combat. Each uses an ability. Filled ◆ = proficient (add your proficiency bonus); green ◆ = expertise (add it twice). Tap a skill to roll 1d20 + its number.', 'Cosas que el personaje intenta hacer fuera del combate. Cada una usa una característica. ◆ lleno = competente (sumas el bono); ◆ verde = pericia (lo sumas dos veces). Toca una habilidad para tirar 1d20 + su número.']],
+  ataques: [['Ataques', 'Attacks', 'Ataques'], ['O número grande é o que você soma no d20 para acertar (precisa igualar ou passar a CA do alvo). Embaixo está o dano que você rola se acertar. Tirar 20 natural é crítico: dados de dano em dobro. Toque para rolar.', 'The big number is what you add to the d20 to hit (you need to meet or beat the target\'s AC). Below is the damage you roll on a hit. A natural 20 is a critical: double the damage dice. Tap to roll.', 'El número grande es lo que sumas al d20 para acertar (debes igualar o superar la CA del objetivo). Debajo está el daño si aciertas. Un 20 natural es crítico: dados de daño dobles. Toca para tirar.']],
+  magias: [['Magias', 'Spells', 'Conjuros'], ['CD é o número que o alvo precisa tirar numa salvaguarda para resistir à sua magia. Ataque é o que você soma no d20 em magias de ataque. Espaços de magia são a "energia" que você gasta para lançar magias de 1º nível ou mais; truques são de graça. Os espaços voltam no descanso longo.', 'DC is the number a target must roll on a saving throw to resist your spell. Attack is what you add to the d20 for spell attacks. Spell slots are the "energy" you spend to cast 1st-level or higher spells; cantrips are free. Slots come back on a long rest.', 'CD es lo que el objetivo debe sacar en una salvación para resistir tu conjuro. Ataque es lo que sumas al d20 en conjuros de ataque. Los espacios son la "energía" para lanzar conjuros de nivel 1 o más; los trucos son gratis. Vuelven en el descanso largo.']],
+  recursos: [['Recursos', 'Resources', 'Recursos'], ['Poderes da classe com usos limitados. Toque num ◆ cheio quando usar; eles voltam no descanso indicado (curto ou longo).', 'Class powers with limited uses. Tap a filled ◆ when you use one; they come back on the rest shown (short or long).', 'Poderes de clase con usos limitados. Toca un ◆ lleno al usarlo; vuelven con el descanso indicado (corto o largo).']],
+  nivel: [['Subir de nível', 'Level up', 'Subir de nivel'], ['Quando o mestre disser que vocês subiram de nível, toque em Subir de nível: escolha os PV e as novidades da classe já vêm sugeridas. Errou? Menu → Desfazer último nível.', 'When the DM says you level up, tap Level Up: HP and new class features come pre-picked. Made a mistake? Menu → Undo last level.', 'Cuando el máster diga que subís de nivel, toca Subir de nivel: los PG y las novedades de la clase vienen sugeridas. ¿Te equivocaste? Menú → Deshacer último nivel.']],
 }
 const AB = { str: ['FOR', 'STR', 'FUE'], dex: ['DES', 'DEX', 'DES'], con: ['CON', 'CON', 'CON'], int: ['INT', 'INT', 'INT'], wis: ['SAB', 'WIS', 'SAB'], cha: ['CAR', 'CHA', 'CAR'] }
 const ITENS = {
@@ -490,6 +535,7 @@ const ICONES = {
   baixar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
 }
+const ii = (id) => `<span class="info" role="button" tabindex="0" data-a="info" data-v="${id}" aria-label="${esc(INFO[id][0][LI()])}: info">i</span>`
 function corDe(f) { return f.visual.cor || CORES[f.classe] || '#ff8a3d' }
 function aplicaVisual(f) {
   const b = document.body
@@ -528,6 +574,7 @@ function desenhaFicha() {
           <button class="chip" data-a="nomeDlg">${esc(f.nome || t('nome'))}</button>
           <button class="chip" data-a="subir">${f.criado ? esc(nomeClasse(f)) : t('nivel')}</button>
         </div>
+        ${f.criado && f.nivel < 20 ? `<div class="subir-l"><button class="bt pri subir-bt" data-a="subir">⬆ ${t('subirNivel')} <small>${f.nivel} → ${f.nivel + 1}</small></button>${ii('nivel')}</div>` : ''}
         <div class="faixa" style="margin:0">
           <button class="tag" data-a="img">🖼 ${t('fotoFundo')}</button>
           <button class="tag on" data-a="export">⬇ ${t('baixarImg')}</button>
@@ -536,42 +583,43 @@ function desenhaFicha() {
       </div>
     </div>
     <div class="linha1">
-      <button class="caixa lateral" data-a="rolar" data-r="ini"><b>${t('iniciativa')}</b><strong>${sg(k.ini)}</strong></button>
-      <button class="caixa pv ${f.pv.a <= 0 && f.criado ? 'caido' : ''}" data-a="pvDlg"><b>${t('pv')}</b><strong>${f.pv.a}</strong>${f.pv.t ? `<span class="temp">+${f.pv.t}</span>` : ''}<div class="barra"><i style="width:${pvPct}%"></i></div><small>${t('maximo')} ${k.pvMax}</small></button>
-      <div class="caixa lateral"><b>${t('desl')}</b><strong>${idioma === 'en' ? k.desl : String(Math.round(k.desl * 0.3 * 10) / 10).replace('.', ',')}</strong><small>${idioma === 'en' ? 'ft' : 'm · ' + k.desl + ' ft'}</small></div>
+      <button class="caixa lateral" data-a="rolar" data-r="ini">${ii('ini')}<b>${t('iniciativa')}</b><strong>${sg(k.ini)}</strong></button>
+      <button class="caixa pv ${f.pv.a <= 0 && f.criado ? 'caido' : ''}" data-a="pvDlg">${ii('pv')}<b>${t('pv')}</b><strong>${f.pv.a}</strong>${f.pv.t ? `<span class="temp">+${f.pv.t}</span>` : ''}<div class="barra"><i style="width:${pvPct}%"></i></div><small>${t('maximo')} ${k.pvMax}</small></button>
+      <div class="caixa lateral">${ii('desl')}<b>${t('desl')}</b><strong>${idioma === 'en' ? k.desl : String(Math.round(k.desl * 0.3 * 10) / 10).replace('.', ',')}</strong><small>${idioma === 'en' ? 'ft' : 'm · ' + k.desl + ' ft'}</small></div>
     </div>
     <div class="grupo">
       <div class="linha2">
-        <button class="caixa" data-a="descanso" data-t="curto"><b>${t('dv')}</b><strong>${f.nivel - f.dvU}d${k.c.hd}</strong><small>${f.dvU ? f.nivel + 'd' + k.c.hd + ' ' + t('maximo') : '&nbsp;'}</small></button>
-        <div class="caixa"><b>${t('ca')}</b><strong>${k.ca}</strong><small>${k.caNota ? esc(k.caNota) : '&nbsp;'}</small></div>
-        <div class="caixa"><b>${t('prof')}</b><strong>${sg(k.prof)}</strong><small>&nbsp;</small></div>
+        <button class="caixa" data-a="descanso" data-t="curto">${ii('dv')}<b>${t('dv')}</b><strong>${f.nivel - f.dvU}d${k.c.hd}</strong><small>${f.dvU ? f.nivel + 'd' + k.c.hd + ' ' + t('maximo') : '&nbsp;'}</small></button>
+        <div class="caixa">${ii('ca')}<b>${t('ca')}</b><strong>${k.ca}</strong><small>${k.caNota ? esc(k.caNota) : '&nbsp;'}</small></div>
+        <div class="caixa">${ii('prof')}<b>${t('prof')}</b><strong>${sg(k.prof)}</strong><small>&nbsp;</small></div>
       </div>
     </div>
     <div class="grupo">
+      <div class="grupo-t"><span>${t('cAtr')}</span>${ii('atr')}</div>
       <div class="atrs">${ATR.map((a) => {
         const sv = k.M[a] + (k.saves.includes(a) ? k.prof : 0)
-        return `<div class="atr"><button data-a="rolar" data-r="at:${a}"><h3>${esc(nm('ab', a))}</h3>
+        return `<div class="atr">${ii(a)}<button data-a="rolar" data-r="at:${a}"><h3>${esc(nm('ab', a))}</h3>
           <span>${t('valor')}</span><span>${t('mod')}</span><span>${t('salv')}</span>
           <strong>${k.A[a]}</strong><strong class="m">${sg(k.M[a])}</strong></button>
           <button data-a="rolar" data-r="sv:${a}"><strong class="sv ${k.saves.includes(a) ? 'prof' : ''}">${sg(sv)}</strong></button></div>`
       }).join('')}</div>
     </div>
     <div class="faixa">
-      <button class="tag ${f.insp ? 'on' : ''}" data-a="insp">✦ ${t('inspiracao')}</button>
-      <span class="tag">${t('percPassiva')} <b>${k.percep}</b></span>
+      <button class="tag ${f.insp ? 'on' : ''}" data-a="insp">✦ ${t('inspiracao')}${ii('insp')}</button>
+      <span class="tag">${t('percPassiva')} <b>${k.percep}</b>${ii('perc')}</span>
       ${nomeSub(f) ? `<span class="tag">${esc(nomeSub(f))}</span>` : ''}
       <span class="tag">${esc(nm('ra', f.raca))}</span>
     </div>
     <nav class="abas">${abas.map((a) => `<button class="${ui.aba === a ? 'on' : ''}" data-a="aba" data-v="${a}">${t(abaNome[a])}</button>`).join('')}</nav>
     ${desenhaAba(f, k)}
-    <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr<br>${t('rodape')}</p>
+    <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr<br>${t('rodape')} <button class="link-av" data-a="avisos">${t('avisos')}</button></p>
   </main>`
 }
 function desenhaAba(f, k) {
-  if (ui.aba === 'pericias') return `<section class="painel"><h2>${t('abaPericias')}</h2>${ATR.filter((a) => k.pericias.some((s) => s.ab === a)).map((a) =>
+  if (ui.aba === 'pericias') return `<section class="painel"><h2>${t('abaPericias')}${ii('pericias')}</h2>${ATR.filter((a) => k.pericias.some((s) => s.ab === a)).map((a) =>
     `<div class="per-grupo"><div class="per-cab"><b>${esc(nm('ab', a))}</b><span>${sg(k.M[a])}</span></div><div class="lst">${k.pericias.filter((s) => s.ab === a).map((s) =>
     `<button class="it" data-a="rolar" data-r="pe:${s.id}"><i class="bol ${s.e ? 'e' : s.p ? 'p' : ''}"></i><span class="nm">${esc(nm('sk', s.id))}</span><span class="vl">${sg(s.v)}</span></button>`).join('')}</div></div>`).join('')}</section>`
-  if (ui.aba === 'ataques') return `<section class="painel"><h2>${t('abaAtaques')}</h2><div class="lst">${k.ataques.map((a, i) =>
+  if (ui.aba === 'ataques') return `<section class="painel"><h2>${t('abaAtaques')}${ii('ataques')}</h2><div class="lst">${k.ataques.map((a, i) =>
     `<button class="it" data-a="rolar" data-r="ak:${i}"><span class="nm">${esc(a.n)}<small>${esc((a.dado ? a.dado + sg(a.dmg) : a.dmg) + ' ' + a.tipo)}${a.props ? ' · ' + esc(a.props) : ''}${a.pf === false ? ' · ' + t('semProf') : ''}</small></span><span class="vl c">${sg(a.bon)}</span></button>`).join('')}</div></section>
     ${desenhaRecursos(f, k)}`
   if (ui.aba === 'magias') return desenhaMagias(f, k)
@@ -585,7 +633,7 @@ function bolas(id, max, usados, tipo) {
 }
 function desenhaRecursos(f, k) {
   if (!k.rec.length) return ''
-  return `<section class="painel"><h2>${t('recursos')}</h2><div class="recs">${k.rec.map((r) => `<div class="rec"><span>${esc(r.nome)}<small>${esc(r.desc)}${r.desc ? ' · ' : ''}${r.curto ? t('descCurto') : t('descLongo')}</small></span>${r.max >= 99 ? '<b>∞</b>' : bolas(r.id, r.max, Math.min(r.max, f.rec[r.id] || 0), 'rec')}</div>`).join('')}</div></section>`
+  return `<section class="painel"><h2>${t('recursos')}${ii('recursos')}</h2><div class="recs">${k.rec.map((r) => `<div class="rec"><span>${esc(r.nome)}<small>${esc(r.desc)}${r.desc ? ' · ' : ''}${r.curto ? t('descCurto') : t('descLongo')}</small></span>${r.max >= 99 ? '<b>∞</b>' : bolas(r.id, r.max, Math.min(r.max, f.rec[r.id] || 0), 'rec')}</div>`).join('')}</div></section>`
 }
 function desenhaTracos(f, k) {
   const r = rac(f.raca)
@@ -620,7 +668,7 @@ function desenhaMagias(f, k) {
       const dom = m.dom.includes(s[0]), prep = m.tipo === 'w' && f.mag.p.includes(s[0])
       return `<button class="it" data-a="magia" data-id="${s[0]}"><span class="nm">${esc(nm('sp', s[0]))}<small>${esc(trad(s[4]))} · ${esc(trad(s[5]))}${s[8] ? ' · ' + t('conc') : ''}${s[9] ? ' · ' + t('ritual') : ''}</small></span>${dom ? `<span class="prep">${t('dominio')}</span>` : prep ? `<span class="prep">${t('preparadas')}</span>` : ''}</button>`
     }).join('')}`).join('')
-  return `<section class="painel"><h2>${t('abaMagias')}<small>${esc(nm('ab', m.ab))}</small></h2>
+  return `<section class="painel"><h2>${t('abaMagias')}${ii('magias')}<small>${esc(nm('ab', m.ab))}</small></h2>
     <div class="mag-topo"><div class="caixa"><b>${t('cd')}</b><strong>${m.cd}</strong></div><div class="caixa"><b>${t('ataqueMag')}</b><strong>${sg(m.atq)}</strong></div><div class="caixa"><b>${t('atributoMag')}</b><strong>${ab3(m.ab)}</strong></div></div>
     ${slots ? `<div class="slots">${slots}</div>` : ''}
     <button class="bt pri" style="width:100%" data-a="gerMag">${t('gerenciarMag')}</button>
@@ -909,7 +957,7 @@ function aplicarSubir(f, D) {
 const JANELAS = {
   menu: (f) => janela({ titulo: f.nome || t('semNome'), menu: true, corpo: `<div class="ops">${[
     ['subir', t('subirNivel')], ['descanso" data-t="curto', t('descCurto')], ['descanso" data-t="longo', t('descLongo')], ['visual', t('personalizar')], ['export', t('exportar')],
-    ...(f.hist?.length ? [['desfazer', t('desfazerNivel')]] : []), ['refazer', t('editarCriacao')], ['nova', t('novaFicha')], ['apagarQ', t('apagar')],
+    ...(f.hist?.length ? [['desfazer', t('desfazerNivel')]] : []), ['refazer', t('editarCriacao')], ['nova', t('novaFicha')], ['avisos', '⚠ ' + t('avisos')], ['apagarQ', t('apagar')],
   ].map(([a, n]) => `<button class="op" data-a="${a}"><i class="bola"></i><span class="nm">${n}</span></button>`).join('')}</div>
     <div class="grp-t">${t('idioma')}</div><div class="seg">${['pt', 'en', 'es'].map((l) => `<button class="${idioma === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l.toUpperCase()}</button>`).join('')}</div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
@@ -947,6 +995,7 @@ const JANELAS = {
       <div class="grp-t">${t('estiloCaixas')}</div><div class="seg"><button class="${f.visual.canto !== 'redondo' ? 'on' : ''}" data-a="vis" data-k="canto" data-v="corte">${t('cortado')}</button><button class="${f.visual.canto === 'redondo' ? 'on' : ''}" data-a="vis" data-k="canto" data-v="redondo">${t('arredondado')}</button></div>
       <div class="grp-t">${t('fundo')}</div><div class="seg">${['grade', 'estrelas', 'liso', 'imagem'].map((x) => `<button class="${(f.visual.fundo || 'grade') === x ? 'on' : ''}" data-a="${x === 'imagem' ? 'img' : 'vis'}" data-k="fundo" data-v="${x}">${t(x)}</button>`).join('')}</div>
       <div class="grp-t">${t('brilho')}</div><div class="seg"><button class="${f.visual.neon !== false ? 'on' : ''}" data-a="vis" data-k="neon" data-v="1">${t('ligado')}</button><button class="${f.visual.neon === false ? 'on' : ''}" data-a="vis" data-k="neon" data-v="0">${t('desligado')}</button></div>
+      <p class="nota">⚠ ${esc(t('avisoImg').split('.')[0])}.</p>
       <div class="grp-t">${t('retrato')}</div><div class="seg"><button data-a="retrato">${t('escolherImg')}</button>${f.visual.retrato ? `<button data-a="vis" data-k="retrato" data-v="">${t('tirar')}</button>` : ''}</div>`,
       botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` })
   },
@@ -963,6 +1012,9 @@ const JANELAS = {
       <div class="seg"><button data-a="copiar">${t('copiar')}</button></div>
       <div class="seg"><button data-a="importar">${t('importar')}</button><button data-a="abrirJson">${t('abrirArquivo')}</button></div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
+  info: (f, D) => janela({ titulo: INFO[D.id][0][LI()], corpo: `<p style="margin:0">${esc(INFO[D.id][1][LI()])}</p>`, botoes: `<span class="esp"></span><button class="bt pri" data-a="voltarInfo">${t('pronto')}</button>` }),
+  avisoImg: (f, D) => janela({ titulo: t('avisoImgT'), corpo: `<p style="margin:0">${esc(t('avisoImg'))}</p>`, botoes: `<button class="bt" data-a="voltarInfo">${t('cancelar')}</button><span class="esp"></span><button class="bt pri" data-a="aceitarImg" data-v="${D.v}">${t('entendi')}</button>` }),
+  avisos: () => janela({ titulo: t('avisos'), corpo: UI.avisoLista[LI()].map(([a, b]) => `<div class="aviso"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join(''), botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
   apagarQ: (f) => janela({ titulo: t('apagar'), dica: t('apagarQ', { n: f.nome || t('semNome') }), corpo: '', botoes: `<button class="bt" data-a="fechar">${t('cancelar')}</button><span class="esp"></span><button class="bt perigo" data-a="apagar">${t('apagar')}</button>` }),
   refazer: () => janela({ titulo: t('editarCriacao'), dica: t('refazerQ'), corpo: '', botoes: `<button class="bt" data-a="fechar">${t('cancelar')}</button><span class="esp"></span><button class="bt pri" data-a="refazerSim">${t('aplicar')}</button>` }),
 }
@@ -1002,6 +1054,7 @@ function cfgRol(f, r) {
 const ACOES = {
   fora: (e) => { if (e.target.classList.contains('veu') && ui.dlg?.tipo !== 'criar') fechar() },
   fechar: () => fechar(),
+  voltarInfo: () => { ui.dlg = ui.dlg?.antes || null },
   menu: () => abrir({ tipo: 'menu' }), lista: () => abrir({ tipo: 'lista' }), nomeDlg: () => abrir({ tipo: 'nomeDlg' }), pvDlg: () => abrir({ tipo: 'pvDlg' }),
   visual: () => abrir({ tipo: 'visual' }), export: () => { abrir({ tipo: 'export', pag: 0 }); previa() }, apagarQ: () => abrir({ tipo: 'apagarQ' }), refazer: () => abrir({ tipo: 'refazer' }),
   descanso: (e, ds2) => abrir({ tipo: 'descanso', t: ds2.t }),
@@ -1099,7 +1152,10 @@ const ACOES = {
   tirarFundo: (e, ds2, f) => { f.visual.img = ''; f.visual.fundo = { lunar: 'estrelas', pergaminho: 'liso', neon: 'grade' }[f.visual.tema || 'lunar'] },
   tema: (e, ds2, f) => { Object.assign(f.visual, { tema: ds2.v, ...{ lunar: { canto: 'redondo', fundo: 'estrelas' }, pergaminho: { canto: 'redondo', fundo: 'liso' }, neon: { canto: 'corte', fundo: 'grade' } }[ds2.v] }) },
   vis: (e, ds2, f) => { f.visual[ds2.k] = ds2.k === 'neon' ? ds2.v === '1' : ds2.v },
-  img: () => escolherArquivo('fundo'), retrato: () => escolherArquivo('retrato'), abrirJson: () => escolherArquivo('json'),
+  img: () => pedirImagem('fundo'), retrato: () => pedirImagem('retrato'),
+  aceitarImg: (e, ds2) => { try { localStorage.setItem(LS + '.avisoImg', '1') } catch (x) {} avisoImgOk = true; const tipo = ui.dlg?.volta; ui.dlg = ui.dlg?.antes || null; escolherArquivo(ds2.v); render(); return Promise.resolve() },
+  info: (e, ds2) => { e.stopPropagation(); abrir({ tipo: 'info', id: ds2.v, antes: ui.dlg }) },
+  avisos: () => abrir({ tipo: 'avisos' }), abrirJson: () => escolherArquivo('json'),
   copiar: async () => { const v = document.getElementById('exp-txt').value; try { await navigator.clipboard.writeText(v); ui.dlg.msg = t('copiado') } catch (x) { document.getElementById('exp-txt').select(); document.execCommand?.('copy'); ui.dlg.msg = t('copiado') } render() },
   pagina: (e, ds2) => { ui.dlg.pag = +ds2.v; previa() },
   baixarF: async (e, ds2) => {
@@ -1124,6 +1180,12 @@ function importarTexto(txt) {
   } catch (x) { ui.dlg.msg = t('importErro'); render() }
 }
 let alvoArquivo = ''
+let avisoImgOk = false
+try { avisoImgOk = !!localStorage.getItem(LS + '.avisoImg') } catch (x) {}
+function pedirImagem(tipo) {
+  if (avisoImgOk) return escolherArquivo(tipo)
+  abrir({ tipo: 'avisoImg', v: tipo, antes: ui.dlg })
+}
 function escolherArquivo(tipo) { alvoArquivo = tipo; const i = document.getElementById('arquivo'); i.accept = tipo === 'json' ? '.json,application/json' : 'image/*'; i.value = ''; i.click() }
 function reduzirImagem(file, lado, cb) {
   const img = new Image(), url = URL.createObjectURL(file)
@@ -1204,6 +1266,7 @@ document.addEventListener('change', (e) => {
   if (tp === 'addLivro') { if (el.value) { addItem(f, el.value, 1); if (el.value.startsWith('a:') && el.value !== 'a:shield' && !f.eq.armadura) f.eq.armadura = el.value.slice(2) } render(); return }
 })
 document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('info')) { e.preventDefault(); e.target.click(); return }
   if (e.key === 'Escape' && ui.dlg && ui.dlg.tipo !== 'criar') { fechar(); return }
   if (e.key === 'Enter' && e.target.dataset?.enter) { e.preventDefault(); const a = e.target.dataset.enter; if (a === 'prox') ACOES.cProx(e, {}, atual()); else if (a === 'addItem') ACOES.addItem(e, {}, atual()); else fechar(); render() }
 })

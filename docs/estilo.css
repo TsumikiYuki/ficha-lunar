@@ -314,3 +314,31 @@ body.t-pergaminho .op[aria-checked=true] .bola, body.t-pergaminho .op.cx[aria-ch
 .per-cab { display: flex; align-items: baseline; justify-content: space-between; padding: 6px 4px 4px; border-bottom: 1px solid color-mix(in srgb, var(--ouro) 45%, var(--linha)); }
 .per-cab b { font: 700 15px var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--corT); }
 .per-cab span { font: 600 13px var(--corpo); color: var(--txt2); }
+
+/* botão (i) */
+.info { position: absolute; top: 5px; right: 6px; z-index: 2; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ouro) 55%, var(--linha2)); background: var(--bg); color: var(--txt2); font: italic 700 13px/1 Georgia, serif; cursor: pointer; }
+.info::after { content: ''; position: absolute; inset: -11px; } /* área de toque de 44px */
+.info:hover, .info:focus-visible { color: var(--corT); border-color: var(--cor); }
+.atr { position: relative; }
+.atr .info { top: 4px; right: 4px; width: 20px; height: 20px; font-size: 12px; }
+.tag .info, .painel h2 .info, .grupo-t .info, .subir-l .info { position: relative; top: auto; right: auto; flex: none; }
+.tag .info { width: 20px; height: 20px; font-size: 12px; margin-left: 2px; }
+.painel h2 .info { width: 22px; height: 22px; }
+.grupo-t { display: flex; align-items: center; gap: 8px; padding: 0 4px 6px; font: 600 12px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--txt2); }
+/* subir de nível em destaque */
+.subir-l { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.subir-bt { flex: 1; min-height: 44px; font-size: 14px; padding: 6px 10px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 0 16px color-mix(in srgb, var(--cor) 35%, transparent); }
+.subir-bt small { font: 600 12px var(--corpo); opacity: .75; }
+/* avisos */
+.aviso { padding: 8px 0; border-bottom: 1px solid var(--linha); }
+.aviso:last-child { border: 0; }
+.aviso b { font-family: var(--display); }
+.aviso p { margin: 4px 0 0; font-size: 15px; color: var(--txt2); }
+.link-av { text-decoration: underline; color: var(--txt2); font: inherit; }
+/* (i) sem cobrir os textos no celular */
+.caixa .info { top: 3px; right: 3px; width: 18px; height: 18px; font-size: 11px; }
+.caixa > b { padding-inline: 16px; text-align: center; line-height: 1.15; }
+.atr .info { top: 3px; right: 3px; width: 16px; height: 16px; font-size: 10px; }
+.atr h3 { padding-inline: 14px; font-size: clamp(13px, 3.9vw, 17px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 380px) { .atr h3 { letter-spacing: 0; } }
+@media (max-width: 480px) { .caixa > b { letter-spacing: 0; font-size: 10px; padding-inline: 13px; } .linha2 .caixa { padding-top: 10px; } }
