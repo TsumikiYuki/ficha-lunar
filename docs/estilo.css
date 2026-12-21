@@ -305,3 +305,6 @@ body.t-pergaminho .op[aria-checked=true] .bola, body.t-pergaminho .op.cx[aria-ch
 .t-neon .foto { border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
 .topo-ret { cursor: pointer; }
 @media (min-width: 620px) { .cab { grid-template-columns: 130px minmax(0, 1fr); } .foto { width: 130px; } .cab .chips { grid-template-columns: 1fr 1fr; } }
+
+.previa { display: grid; place-items: center; min-height: 40px; margin-bottom: 4px; }
+.previa img { width: 150px; aspect-ratio: 9 / 16; border: 1px solid var(--linha2); border-radius: 8px; box-shadow: 0 8px 24px #0008; }

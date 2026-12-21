@@ -48,6 +48,9 @@ const UI = {
   // menu
   menu: ['Menu', 'Menu', 'Menú'], subirNivel: ['Subir de nível', 'Level Up', 'Subir de nivel'], descCurto: ['Descanso curto', 'Short Rest', 'Descanso corto'], descLongo: ['Descanso longo', 'Long Rest', 'Descanso largo'],
   personalizar: ['Personalizar visual', 'Customize look', 'Personalizar aspecto'], exportar: ['Baixar / Importar', 'Download / Import', 'Descargar / Importar'],
+  salvs: ['Salvaguardas', 'Saving Throws', 'Salvaciones'],
+  baixarImg: ['Baixar imagem', 'Download image', 'Descargar imagen'], qualPagina: ['Qual página', 'Which page', 'Qué página'],
+  pag1: ['Personagem', 'Character', 'Personaje'], pag2: ['Perícias', 'Skills', 'Habilidades'], pag3: ['Magias', 'Spells', 'Conjuros'], paraImportar: ['pra importar depois', 'to import later', 'para importar luego'],
   baixarComo: ['Baixar a ficha como', 'Download the sheet as', 'Descargar la hoja como'], ou: ['Ou copie o texto', 'Or copy the text', 'O copia el texto'],
   gerando: ['Gerando o arquivo…', 'Making the file…', 'Generando el archivo…'], baixado: ['Pronto! Arquivo salvo.', 'Done! File saved.', '¡Listo! Archivo guardado.'],
   erroBaixar: ['Não deu pra baixar aqui.', "Couldn't download here.", 'No se pudo descargar aquí.'],
@@ -484,6 +487,7 @@ function calc(f) {
 // ============================================================ desenho da ficha
 const ICONES = {
   pasta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg>',
+  baixar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
 }
 function corDe(f) { return f.visual.cor || CORES[f.classe] || '#ff8a3d' }
@@ -512,6 +516,7 @@ function desenhaFicha() {
   <header class="topo">
     <div class="topo-ret" data-a="retrato" ${retrato}>${f.visual.retrato ? '' : esc((f.nome || '?')[0])}</div>
     <h1>${esc(nomeTopo)}</h1>
+    <button class="ico" data-a="export" aria-label="${t('baixarImg')}">${ICONES.baixar}</button>
     <button class="ico" data-a="lista" aria-label="${t('minhasFichas')}">${ICONES.pasta}</button>
     <button class="ico" data-a="menu" aria-label="${t('menu')}">${ICONES.menu}</button>
   </header>
@@ -525,6 +530,7 @@ function desenhaFicha() {
         </div>
         <div class="faixa" style="margin:0">
           <button class="tag" data-a="img">🖼 ${t('fotoFundo')}</button>
+          <button class="tag on" data-a="export">⬇ ${t('baixarImg')}</button>
           ${f.visual.img && f.visual.fundo === 'imagem' ? `<button class="tag" data-a="tirarFundo">${t('tirarFundo')}</button>` : ''}
         </div>
       </div>
@@ -945,8 +951,12 @@ const JANELAS = {
   },
   export: (f, D) => janela({ titulo: t('exportar'), dica: t('exportD'), corpo: `<textarea class="ent" id="exp-txt" data-in="expTxt" style="min-height:90px;font:12px ui-monospace,monospace">${esc(D.txt ?? JSON.stringify({ ...f, hist: [] }))}</textarea>
       ${D.msg ? `<p class="nota">${esc(D.msg)}</p>` : ''}
+      <div class="grp-t">${t('qualPagina')}</div>
+      <div class="seg">${[1, 2, ...(calc(f).mag ? [3] : [])].map((p) => `<button class="${(D.pag || 1) === p ? 'on' : ''}" data-a="pagina" data-v="${p}">${p} · ${t('pag' + p)}</button>`).join('')}</div>
+      <div class="previa">${D.prev ? `<img src="${D.prev}" alt="">` : ''}</div>
       <div class="grp-t">${t('baixarComo')}</div>
-      <div class="seg">${['png', 'jpg', 'gif', 'json'].map((x) => `<button data-a="baixarF" data-v="${x}">${x.toUpperCase()}</button>`).join('')}</div>
+      <div class="seg">${['png', 'jpg', 'gif'].map((x) => `<button data-a="baixarF" data-v="${x}">${x.toUpperCase()}</button>`).join('')}</div>
+      <div class="seg"><button data-a="baixarF" data-v="json">JSON · ${t('paraImportar')}</button></div>
       ${D.gerando ? `<p class="nota">${t('gerando')}</p>` : ''}
       <div class="grp-t">${t('ou')}</div>
       <div class="seg"><button data-a="copiar">${t('copiar')}</button></div>
@@ -992,7 +1002,7 @@ const ACOES = {
   fora: (e) => { if (e.target.classList.contains('veu') && ui.dlg?.tipo !== 'criar') fechar() },
   fechar: () => fechar(),
   menu: () => abrir({ tipo: 'menu' }), lista: () => abrir({ tipo: 'lista' }), nomeDlg: () => abrir({ tipo: 'nomeDlg' }), pvDlg: () => abrir({ tipo: 'pvDlg' }),
-  visual: () => abrir({ tipo: 'visual' }), export: () => abrir({ tipo: 'export' }), apagarQ: () => abrir({ tipo: 'apagarQ' }), refazer: () => abrir({ tipo: 'refazer' }),
+  visual: () => abrir({ tipo: 'visual' }), export: () => { abrir({ tipo: 'export', pag: 1 }); previa() }, apagarQ: () => abrir({ tipo: 'apagarQ' }), refazer: () => abrir({ tipo: 'refazer' }),
   descanso: (e, ds2) => abrir({ tipo: 'descanso', t: ds2.t }),
   gerMag: () => abrir({ tipo: 'gerMag' }), magia: (e, ds2) => abrir({ tipo: 'magia', id: ds2.id }),
   aba: (e, ds2) => { ui.aba = ds2.v; render() },
@@ -1090,9 +1100,10 @@ const ACOES = {
   vis: (e, ds2, f) => { f.visual[ds2.k] = ds2.k === 'neon' ? ds2.v === '1' : ds2.v },
   img: () => escolherArquivo('fundo'), retrato: () => escolherArquivo('retrato'), abrirJson: () => escolherArquivo('json'),
   copiar: async () => { const v = document.getElementById('exp-txt').value; try { await navigator.clipboard.writeText(v); ui.dlg.msg = t('copiado') } catch (x) { document.getElementById('exp-txt').select(); document.execCommand?.('copy'); ui.dlg.msg = t('copiado') } render() },
+  pagina: (e, ds2) => { ui.dlg.pag = +ds2.v; previa() },
   baixarF: async (e, ds2) => {
     const D = ui.dlg; D.gerando = true; D.msg = ''; desenhaJanela()
-    try { await window.FichaLunar.baixar(ds2.v); D.msg = t('baixado') } catch (x) { D.msg = x?.code === 'declined' ? '' : t('erroBaixar') + (x?.message ? ' (' + x.message + ')' : '') }
+    try { await window.FichaLunar.baixar(ds2.v, D.pag || 1); D.msg = t('baixado') } catch (x) { D.msg = x?.code === 'declined' ? '' : t('erroBaixar') + (x?.message ? ' (' + x.message + ')' : '') }
     D.gerando = false; if (ui.dlg === D) desenhaJanela()
   },
   baixar: (e, ds2, f) => { try { const b = new Blob([JSON.stringify({ ...f, hist: [] }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (f.nome || 'ficha').replace(/[^\w\- ]+/g, '') + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (x) {} },
@@ -1126,6 +1137,12 @@ function reduzirImagem(file, lado, cb) {
 function avisar(msg) {
   document.getElementById('rol').innerHTML = `<div class="rol" role="status"><div class="tt">✦</div><div class="tx"><b>${esc(msg)}</b></div></div>`
   clearTimeout(rolar.tm); rolar.tm = setTimeout(() => (document.getElementById('rol').innerHTML = ''), 2600)
+}
+// miniatura da imagem que vai ser baixada
+async function previa() {
+  const D = ui.dlg; if (!D || D.tipo !== 'export' || !window.FichaLunar.previa) return
+  try { D.prev = await window.FichaLunar.previa(D.pag || 1) } catch (x) { D.prev = '' }
+  if (ui.dlg === D) desenhaJanela()
 }
 function abrir(D) { ui.dlg = D; document.getElementById('rol').innerHTML = ''; render() }
 function fechar() { ui.dlg = null; render() }
@@ -1216,6 +1233,7 @@ async function iniciar() {
   if (f && !f.criado && !ui.dlg) ui.dlg = { tipo: 'criar', i: f.passo || 0 }
   render()
 }
-window.FichaLunar = { atual, calc, t, nm, sg, nomeSub, ATR, idioma: () => idioma }
+window.FichaLunar = { atual, calc, t, nm, sg, nomeSub, ATR, ab3, nomeItem, trad, spl, idioma: () => idioma,
+  idiomasTxt: (f) => rac(f.raca).langs.map((l) => nm('la', l)).join(', ') + (f.notas.idiomas ? ', ' + f.notas.idiomas : '') }
 iniciar().catch((e) => { document.getElementById('prog').textContent = 'Erro: ' + e.message })
 }
