@@ -1,0 +1,27 @@
+{
+  "name": "ficha-lunar",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ficha Lunar · criador de fichas 5e (SRD 5.1) da Lunar Neko",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cinzel-decorative": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/medievalsharp": "^5.3.1",
+    "@fontsource/quicksand": "^5.3.1",
+    "html-to-image": "1.11.13",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-router-dom": "7.9.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "5.0.4",
+    "vite": "7.1.9"
+  }
+}

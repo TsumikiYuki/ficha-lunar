@@ -1,0 +1,190 @@
+# id | Nome PT | Nome ES | Resumo PT
+# Um id representa o grupo de características com mesmo nome e mesmo texto (ex.: todos os Incrementos no Valor de Habilidade).
+rage|Fúria|Furia|Ação bônus para entrar em fúria por 1 minuto (sem armadura pesada): vantagem em testes e resistências de FOR, bônus no dano corpo a corpo com FOR e resistência a dano contundente, cortante e perfurante. Não pode conjurar nem manter concentração. Usos e bônus na tabela da classe; recupera no descanso longo.
+barbarian-unarmored-defense|Defesa sem Armadura|Defensa sin armadura|Sem armadura, sua CA é 10 + mod. de DES + mod. de CON. Pode usar escudo.
+reckless-attack|Ataque Descuidado|Ataque temerario|No primeiro ataque do turno, você pode atacar descuidadamente: vantagem nos ataques corpo a corpo com FOR neste turno, mas ataques contra você também têm vantagem até seu próximo turno.
+danger-sense|Sentido de Perigo|Sentido del peligro|Vantagem em salvaguardas de DES contra efeitos que você consegue ver (armadilhas, magias). Não funciona se estiver cego, surdo ou incapacitado.
+primal-path|Caminho Primitivo|Senda primaria|Escolha seu caminho (subclasse). Ele dá características no 3º, 6º, 10º e 14º nível.
+frenzy|Frenesi|Frenesí|Ao entrar em fúria, pode ficar em frenesi: faz um ataque corpo a corpo extra como ação bônus a cada turno. Quando a fúria acaba, você sofre 1 nível de exaustão.
+barbarian-ability-score-improvement-1|Incremento no Valor de Habilidade|Mejora de característica|Aumente um atributo em +2, ou dois atributos em +1 (máximo 20). Se o mestre permitir, pode pegar um talento no lugar.
+barbarian-extra-attack|Ataque Extra|Ataque adicional|Você ataca duas vezes, em vez de uma, quando usa a ação Atacar.
+fast-movement|Movimento Rápido|Movimiento rápido|+3 m de deslocamento enquanto não estiver usando armadura pesada.
+mindless-rage|Fúria Irracional|Furia irracional|Durante a fúria, você não pode ser enfeitiçado nem amedrontado (efeitos que já estavam ativos ficam suspensos).
+primal-path-improvement-1|Característica do Caminho|Rasgo de la senda|Você ganha a próxima característica do seu Caminho Primitivo.
+feral-instinct|Instinto Selvagem|Instinto salvaje|Vantagem na iniciativa. Se for surpreendido, pode agir normalmente no primeiro turno desde que entre em fúria antes de qualquer outra coisa.
+brutal-critical-1-die|Crítico Brutal (1 dado)|Crítico brutal (1 dado)|Num crítico com ataque corpo a corpo, role 1 dado de dano da arma a mais.
+intimidating-presence|Presença Intimidante|Presencia intimidante|Ação: uma criatura a até 9 m que veja ou ouça você faz salvaguarda de SAB (CD 8 + prof. + CAR) ou fica amedrontada até o fim do seu próximo turno. Pode manter usando a ação nos turnos seguintes.
+relentless-rage|Fúria Implacável|Furia implacable|Se cair a 0 PV em fúria, faça salvaguarda de CON CD 10: sucesso = fica com 1 PV. A CD aumenta em 5 a cada uso, e volta a 10 depois de um descanso.
+brutal-critical-2-dice|Crítico Brutal (2 dados)|Crítico brutal (2 dados)|Num crítico com ataque corpo a corpo, role 2 dados de dano da arma a mais.
+retaliation|Retaliação|Represalia|Reação: quando uma criatura a até 1,5 m causa dano a você, faça um ataque corpo a corpo contra ela.
+persistent-rage|Fúria Persistente|Furia persistente|Sua fúria só acaba antes da hora se você ficar inconsciente ou quiser encerrá-la.
+brutal-critical-3-dice|Crítico Brutal (3 dados)|Crítico brutal (3 dados)|Num crítico com ataque corpo a corpo, role 3 dados de dano da arma a mais.
+indomitable-might|Força Indomável|Poderío indomable|Se o total de um teste de FOR for menor que seu valor de Força, use o valor de Força no lugar.
+primal-champion|Campeão Primitivo|Campeón primario|Força e Constituição aumentam em +4, e o máximo delas passa a ser 24.
+spellcasting-bard|Conjuração|Lanzamiento de conjuros|Você conjura magias de bardo usando Carisma. Conhece um número fixo de magias (tabela da classe) e pode trocar uma ao subir de nível. Pode conjurar rituais que conhece. Foco: instrumento musical.
+bardic-inspiration-d6|Inspiração de Bardo (d6)|Inspiración bárdica (d6)|Ação bônus: dê um dado de inspiração (d6) a uma criatura a até 18 m que ouça você. Nos próximos 10 min ela pode somar o dado a um teste, ataque ou salvaguarda. Usos = mod. de CAR (mín. 1), recupera no descanso longo.
+jack-of-all-trades|Pau para Toda Obra|Aprendiz de mucho|Soma metade do bônus de proficiência (arredondado pra baixo) em qualquer teste de habilidade que ainda não use proficiência (inclusive iniciativa).
+song-of-rest-d6|Canção de Descanso (d6)|Canción de descanso (d6)|Num descanso curto, aliados que ouvem você e gastam Dados de Vida recuperam 1d6 PV extras.
+bard-college|Colégio de Bardo|Colegio de bardo|Escolha seu colégio (subclasse). Ele dá características no 3º, 6º e 14º nível.
+bonus-proficiencies|Proficiências Adicionais|Competencias adicionales|Você ganha proficiência em três perícias à sua escolha.
+cutting-words|Palavras Cortantes|Palabras cortantes|Reação: quando uma criatura a até 18 m faz um ataque, teste ou rolagem de dano, gaste uma Inspiração de Bardo e subtraia o dado do resultado.
+bard-expertise-1|Aptidão|Pericia|Escolha duas perícias em que você é proficiente: o bônus de proficiência dobra nelas. No 10º nível, escolha mais duas.
+bardic-inspiration-d8|Inspiração de Bardo (d8)|Inspiración bárdica (d8)|Seu dado de Inspiração de Bardo vira d8.
+font-of-inspiration|Fonte de Inspiração|Fuente de inspiración|Você recupera todas as Inspirações de Bardo num descanso curto ou longo.
+countercharm|Contraencanto|Contraencanto|Ação: até o fim do seu próximo turno, você e aliados a até 9 m têm vantagem em salvaguardas contra ficar amedrontado ou enfeitiçado.
+bard-college-improvement-1|Característica do Colégio|Rasgo del colegio|Você ganha a próxima característica do seu Colégio de Bardo.
+additional-magical-secrets|Segredos Mágicos Adicionais|Secretos mágicos adicionales|Aprenda duas magias de qualquer classe (de nível que você consegue conjurar, ou truques). Elas contam como magias de bardo.
+song-of-rest-d8|Canção de Descanso (d8)|Canción de descanso (d8)|A Canção de Descanso passa a curar 1d8.
+bardic-inspiration-d10|Inspiração de Bardo (d10)|Inspiración bárdica (d10)|Seu dado de Inspiração de Bardo vira d10.
+magical-secrets-1|Segredos Mágicos|Secretos mágicos|Aprenda duas magias de qualquer classe (de nível que você consegue conjurar, ou truques). Elas contam como magias de bardo e entram no total de magias conhecidas.
+song-of-rest-d10|Canção de Descanso (d10)|Canción de descanso (d10)|A Canção de Descanso passa a curar 1d10.
+peerless-skill|Perícia Inigualável|Habilidad sin igual|Num teste de habilidade, gaste uma Inspiração de Bardo e some o dado ao resultado (pode decidir depois de rolar).
+bardic-inspiration-d12|Inspiração de Bardo (d12)|Inspiración bárdica (d12)|Seu dado de Inspiração de Bardo vira d12.
+song-of-rest-d12|Canção de Descanso (d12)|Canción de descanso (d12)|A Canção de Descanso passa a curar 1d12.
+superior-inspiration|Inspiração Superior|Inspiración superior|Ao rolar iniciativa sem nenhuma Inspiração de Bardo sobrando, você recupera uma.
+spellcasting-cleric|Conjuração|Lanzamiento de conjuros|Você conjura magias de clérigo usando Sabedoria. Prepara por dia mod. de SAB + nível de clérigo magias da lista inteira. Pode conjurar rituais preparados. Foco: símbolo sagrado.
+divine-domain|Domínio Divino|Dominio divino|Escolha o domínio ligado à sua divindade (subclasse). Ele dá características no 1º, 2º, 6º, 8º e 17º nível.
+domain-spells-1|Magias de Domínio|Conjuros de dominio|Seu domínio dá magias que ficam sempre preparadas e não contam no limite de magias preparadas.
+bonus-proficiency|Proficiência Adicional|Competencia adicional|Você ganha proficiência com armaduras pesadas.
+disciple-of-life|Discípulo da Vida|Discípulo de la vida|Magias de 1º nível ou maior que curam PV curam também 2 + o nível da magia a mais.
+channel-divinity-1-rest|Canalizar Divindade (1/descanso)|Canalizar divinidad (1/descanso)|Você pode Canalizar Divindade uma vez entre descansos (curto ou longo). Efeitos: Expulsar Mortos-Vivos e o efeito do seu domínio. CD = CD de magia.
+channel-divinity-turn-undead|Canalizar Divindade: Expulsar Mortos-Vivos|Canalizar divinidad: Expulsar muertos vivientes|Ação: mortos-vivos a até 9 m que vejam ou ouçam você fazem salvaguarda de SAB; quem falhar foge de você por 1 minuto ou até sofrer dano.
+divine-domain-improvement-1|Característica do Domínio|Rasgo del dominio|Você ganha a próxima característica do seu Domínio Divino.
+channel-divinity-preserve-life|Canalizar Divindade: Preservar a Vida|Canalizar divinidad: Preservar la vida|Ação: divida até 5 × seu nível de clérigo em cura entre criaturas a até 9 m. Cada uma só pode chegar até metade do PV máximo. Não afeta mortos-vivos nem constructos.
+destroy-undead-cr-1-2-or-below|Destruir Mortos-Vivos (ND 1/2)|Destruir muertos vivientes (VD 1/2)|Mortos-vivos de ND 1/2 ou menor que falharem contra seu Expulsar são destruídos na hora.
+channel-divinity-2-rest|Canalizar Divindade (2/descanso)|Canalizar divinidad (2/descanso)|Você pode Canalizar Divindade duas vezes entre descansos.
+blessed-healer|Curandeiro Abençoado|Sanador bendito|Ao curar outra criatura com magia de 1º nível ou maior, você também recupera 2 + nível da magia em PV.
+destroy-undead-cr-1-or-below|Destruir Mortos-Vivos (ND 1)|Destruir muertos vivientes (VD 1)|Mortos-vivos de ND 1 ou menor que falharem contra seu Expulsar são destruídos.
+divine-strike|Golpe Divino|Golpe divino|Uma vez por turno, ao acertar um ataque com arma, cause 1d8 de dano radiante extra (2d8 no 14º nível).
+divine-intervention|Intervenção Divina|Intervención divina|Ação: peça ajuda à sua divindade e role d100. Se tirar igual ou menos que seu nível de clérigo, ela intervém. Funcionando, espere 7 dias; falhando, pode tentar de novo após um descanso longo.
+destroy-undead-cr-2-or-below|Destruir Mortos-Vivos (ND 2)|Destruir muertos vivientes (VD 2)|Mortos-vivos de ND 2 ou menor que falharem contra seu Expulsar são destruídos.
+destroy-undead-cr-3-or-below|Destruir Mortos-Vivos (ND 3)|Destruir muertos vivientes (VD 3)|Mortos-vivos de ND 3 ou menor que falharem contra seu Expulsar são destruídos.
+destroy-undead-cr-4-or-below|Destruir Mortos-Vivos (ND 4)|Destruir muertos vivientes (VD 4)|Mortos-vivos de ND 4 ou menor que falharem contra seu Expulsar são destruídos.
+supreme-healing|Cura Suprema|Curación suprema|Quando uma magia sua cura rolando dados, use o valor máximo de cada dado.
+channel-divinity-3-rest|Canalizar Divindade (3/descanso)|Canalizar divinidad (3/descanso)|Você pode Canalizar Divindade três vezes entre descansos.
+divine-intervention-improvement|Intervenção Divina Aprimorada|Intervención divina mejorada|Sua Intervenção Divina funciona automaticamente, sem rolagem.
+spellcasting-druid|Conjuração|Lanzamiento de conjuros|Você conjura magias de druida usando Sabedoria. Prepara por dia mod. de SAB + nível de druida magias da lista inteira. Pode conjurar rituais preparados. Foco: foco druídico.
+druidic|Druídico|Druídico|Você conhece o Druídico, a língua secreta dos druidas, e pode deixar mensagens escondidas nela.
+wild-shape-cr-1-4-or-below-no-flying-or-swim-speed|Forma Selvagem (ND 1/4, sem voo nem natação)|Forma salvaje (VD 1/4, sin volar ni nadar)|Ação: vire uma besta que já viu (ND 1/4 ou menor, sem deslocamento de voo ou natação), 2 vezes por descanso curto. Dura metade do seu nível de druida em horas. Você usa os PV da besta; ao zerar, volta à forma normal com o dano excedente.
+druid-circle|Círculo Druídico|Círculo druídico|Escolha seu círculo (subclasse). Ele dá características no 2º, 6º, 10º e 14º nível.
+circle-of-the-land|Círculo da Terra|Círculo de la tierra|Escolha o terreno onde você virou druida. Ele define suas Magias de Círculo.
+circle-of-the-land-arctic|Terreno: Ártico|Terreno: Ártico|Seu terreno é o Ártico (Magias de Círculo do Ártico).
+circle-of-the-land-coast|Terreno: Costa|Terreno: Costa|Seu terreno é a Costa (Magias de Círculo da Costa).
+circle-of-the-land-desert|Terreno: Deserto|Terreno: Desierto|Seu terreno é o Deserto (Magias de Círculo do Deserto).
+circle-of-the-land-forest|Terreno: Floresta|Terreno: Bosque|Seu terreno é a Floresta (Magias de Círculo da Floresta).
+circle-of-the-land-grassland|Terreno: Pradaria|Terreno: Pradera|Seu terreno é a Pradaria (Magias de Círculo da Pradaria).
+circle-of-the-land-mountain|Terreno: Montanha|Terreno: Montaña|Seu terreno é a Montanha (Magias de Círculo da Montanha).
+circle-of-the-land-swamp|Terreno: Pântano|Terreno: Pantano|Seu terreno é o Pântano (Magias de Círculo do Pântano).
+bonus-cantrip|Truque Adicional|Truco adicional|Você aprende um truque de druida extra.
+natural-recovery|Recuperação Natural|Recuperación natural|Uma vez por dia, num descanso curto, recupere espaços de magia com nível somado até metade do seu nível de druida (arredondado pra cima), nenhum de 6º ou maior.
+circle-spells-1|Magias de Círculo|Conjuros de círculo|No 3º, 5º, 7º e 9º nível você ganha magias ligadas ao seu terreno. Ficam sempre preparadas e não contam no limite.
+wild-shape-cr-1-2-or-below-no-flying-speed|Forma Selvagem (ND 1/2, sem voo)|Forma salvaje (VD 1/2, sin volar)|A Forma Selvagem agora permite bestas de ND 1/2 ou menor, com natação mas sem voo.
+druid-circle-improvement-1|Característica do Círculo|Rasgo del círculo|Você ganha a próxima característica do seu Círculo Druídico.
+druid-lands-stride|Caminho da Floresta|Zancada terrestre|Terreno difícil não mágico não gasta movimento extra; plantas não mágicas não atrasam nem machucam você. Vantagem em salvaguardas contra plantas criadas por magia.
+wild-shape-cr-1-or-below|Forma Selvagem (ND 1)|Forma salvaje (VD 1)|A Forma Selvagem agora permite bestas de ND 1 ou menor, inclusive com voo.
+natures-ward|Proteção Natural|Protección de la naturaleza|Elementais e fadas não podem enfeitiçar nem amedrontar você, e você é imune a veneno e doenças.
+natures-sanctuary|Santuário Natural|Santuario natural|Bestas e plantas que tentam atacar você fazem salvaguarda de SAB (sua CD de magia); se falharem, precisam escolher outro alvo.
+druid-timeless-body|Corpo Atemporal|Cuerpo atemporal|A cada 10 anos que passam, seu corpo envelhece só 1.
+beast-spells|Magias da Besta|Conjuros bestiales|Você pode conjurar magias de druida na Forma Selvagem (componentes verbais e somáticos, mas não materiais).
+archdruid|Arquidruida|Archidruida|Forma Selvagem ilimitada. Você ignora componentes verbais, somáticos e materiais sem custo das magias de druida.
+fighter-fighting-style|Estilo de Luta|Estilo de combate|Escolha um estilo de luta. Não pode escolher o mesmo duas vezes.
+fighter-fighting-style-archery|Estilo de Luta: Arquearia|Estilo de combate: Arquería|+2 nas jogadas de ataque com armas à distância.
+fighter-fighting-style-defense|Estilo de Luta: Defesa|Estilo de combate: Defensa|+1 na CA enquanto estiver usando armadura.
+fighter-fighting-style-dueling|Estilo de Luta: Duelo|Estilo de combate: Duelo|+2 no dano com arma corpo a corpo empunhada em uma mão, sem outra arma.
+fighter-fighting-style-great-weapon-fighting|Estilo de Luta: Combate com Armas Grandes|Estilo de combate: Combate con armas grandes|Ao tirar 1 ou 2 no dado de dano com arma de duas mãos (ou versátil em duas mãos), role de novo e fique com o novo valor.
+fighter-fighting-style-protection|Estilo de Luta: Proteção|Estilo de combate: Protección|Com escudo, use a reação para dar desvantagem num ataque contra um aliado a até 1,5 m de você.
+fighter-fighting-style-two-weapon-fighting|Estilo de Luta: Combate com Duas Armas|Estilo de combate: Combate con dos armas|No combate com duas armas, some o modificador de atributo no dano do segundo ataque.
+second-wind|Retomar o Fôlego|Tomar aliento|Ação bônus: recupere 1d10 + nível de guerreiro em PV. 1 vez por descanso curto ou longo.
+action-surge-1-use|Surto de Ação (1 uso)|Oleada de acción (1 uso)|No seu turno, faça uma ação a mais. 1 vez por descanso curto ou longo.
+martial-archetype|Arquétipo Marcial|Arquetipo marcial|Escolha seu arquétipo (subclasse). Ele dá características no 3º, 7º, 10º, 15º e 18º nível.
+improved-critical|Crítico Aprimorado|Crítico mejorado|Seus ataques com arma são crítico com 19 ou 20.
+fighter-ability-score-improvement-1|Incremento no Valor de Habilidade|Mejora de característica|Aumente um atributo em +2, ou dois atributos em +1 (máximo 20). Se o mestre permitir, pode pegar um talento no lugar.
+extra-attack-1|Ataque Extra|Ataque adicional|Você ataca duas vezes quando usa a ação Atacar (três no 11º nível, quatro no 20º).
+remarkable-athlete|Atleta Extraordinário|Atleta extraordinario|Soma metade da proficiência (arredondada pra cima) em testes de FOR, DES e CON que não usem proficiência. Salto em distância com corrida aumenta mod. de FOR × 30 cm.
+martial-archetype-improvement-1|Característica do Arquétipo|Rasgo del arquetipo|Você ganha a próxima característica do seu Arquétipo Marcial.
+indomitable-1-use|Indomável (1 uso)|Indomable (1 uso)|Role de novo uma salvaguarda que falhou (fica com o novo resultado). 1 vez por descanso longo.
+additional-fighting-style|Estilo de Luta Adicional|Estilo de combate adicional|Escolha um segundo Estilo de Luta.
+extra-attack-2|Ataque Extra (2)|Ataque adicional (2)|Você ataca três vezes quando usa a ação Atacar.
+indomitable-2-uses|Indomável (2 usos)|Indomable (2 usos)|Indomável pode ser usado 2 vezes por descanso longo.
+superior-critical|Crítico Superior|Crítico superior|Seus ataques com arma são crítico com 18, 19 ou 20.
+action-surge-2-uses|Surto de Ação (2 usos)|Oleada de acción (2 usos)|Surto de Ação 2 vezes entre descansos (só uma vez por turno).
+indomitable-3-uses|Indomável (3 usos)|Indomable (3 usos)|Indomável pode ser usado 3 vezes por descanso longo.
+survivor|Sobrevivente|Superviviente|No início do turno, se estiver com metade dos PV ou menos (e pelo menos 1), recupere 5 + mod. de CON.
+extra-attack-3|Ataque Extra (3)|Ataque adicional (3)|Você ataca quatro vezes quando usa a ação Atacar.
+monk-unarmored-defense|Defesa sem Armadura|Defensa sin armadura|Sem armadura e sem escudo, sua CA é 10 + mod. de DES + mod. de SAB.
+martial-arts|Artes Marciais|Artes marciales|Desarmado ou com armas de monge (espada curta e armas simples corpo a corpo sem as propriedades pesada ou duas mãos): pode usar DES no ataque e dano, usa o dado de Artes Marciais se for maior, e ao Atacar ganha um golpe desarmado como ação bônus.
+ki|Ki|Ki|Você tem pontos de ki igual ao seu nível de monge, recuperados num descanso curto ou longo. CD do ki = 8 + prof. + mod. de SAB.
+flurry-of-blows|Rajada de Golpes|Ráfaga de golpes|Depois de Atacar, gaste 1 ki pra dar dois golpes desarmados como ação bônus.
+patient-defense|Defesa Paciente|Defensa paciente|Gaste 1 ki para Esquivar como ação bônus.
+step-of-the-wind|Passo do Vento|Paso del viento|Gaste 1 ki para Desengajar ou Disparar como ação bônus; seu salto dobra neste turno.
+unarmored-movement-1|Movimento sem Armadura|Movimiento sin armadura|Sem armadura e sem escudo, seu deslocamento aumenta (bônus na tabela do monge). No 9º nível, pode andar por superfícies verticais e sobre líquidos durante o turno.
+monastic-tradition|Tradição Monástica|Tradición monástica|Escolha sua tradição (subclasse). Ela dá características no 3º, 6º, 11º e 17º nível.
+deflect-missiles|Defletir Projéteis|Desviar proyectiles|Reação ao ser atingido por ataque à distância com arma: reduza o dano em 1d10 + mod. de DES + nível de monge. Se zerar, pode pegar o projétil e gastar 1 ki pra arremessá-lo de volta.
+open-hand-technique|Técnica da Mão Aberta|Técnica de la mano abierta|Quando acertar com a Rajada de Golpes, escolha: o alvo faz salvaguarda de DES ou cai derrubado; salvaguarda de FOR ou é empurrado 4,5 m; ou não pode usar reações até o fim do seu próximo turno.
+slow-fall|Queda Lenta|Caída lenta|Reação ao cair: reduza o dano de queda em 5 × seu nível de monge.
+stunning-strike|Ataque Atordoante|Golpe aturdidor|Ao acertar ataque corpo a corpo com arma, gaste 1 ki: o alvo faz salvaguarda de CON ou fica atordoado até o fim do seu próximo turno.
+ki-empowered-strikes|Golpes de Ki|Golpes potenciados con ki|Seus golpes desarmados contam como mágicos contra resistência e imunidade.
+monastic-tradition-improvement-1|Característica da Tradição|Rasgo de la tradición|Você ganha a próxima característica da sua Tradição Monástica.
+wholeness-of-body|Integridade Corporal|Plenitud corporal|Ação: recupere 3 × seu nível de monge em PV. 1 vez por descanso longo.
+monk-evasion|Evasão|Evasión|Em salvaguarda de DES pra metade do dano: sucesso = nenhum dano, falha = metade.
+stillness-of-mind|Mente Tranquila|Mente tranquila|Ação: encerre um efeito que deixa você enfeitiçado ou amedrontado.
+purity-of-body|Pureza Corporal|Pureza corporal|Você é imune a doenças e veneno.
+tranquility|Tranquilidade|Tranquilidad|No fim de um descanso longo, você ganha o efeito da magia Santuário até o próximo descanso longo (CD 8 + SAB + prof.).
+tongue-of-the-sun-and-moon|Idioma do Sol e da Lua|Lengua del sol y la luna|Você entende todos os idiomas falados, e qualquer criatura que entenda um idioma entende o que você diz.
+diamond-soul|Alma de Diamante|Alma de diamante|Proficiência em todas as salvaguardas. Ao falhar numa, pode gastar 1 ki pra rolar de novo.
+monk-timeless-body|Corpo Atemporal|Cuerpo atemporal|Você não sofre os males da velhice, não pode ser envelhecido por magia e não precisa de comida nem água.
+quivering-palm|Palma Vibrante|Palma temblorosa|Ao acertar golpe desarmado, gaste 3 ki pra plantar vibrações. Depois, com uma ação, faça o alvo fazer salvaguarda de CON: falha = cai a 0 PV; sucesso = 10d10 de dano necrótico.
+empty-body|Corpo Vazio|Cuerpo vacío|Ação, 4 ki: fique invisível por 1 minuto com resistência a todo dano exceto energia. Com 8 ki, conjura Projeção Astral sem componentes materiais.
+perfect-self|Auto-Aperfeiçoamento|Perfección|Ao rolar iniciativa sem nenhum ki, você recupera 4 pontos.
+divine-sense|Sentido Divino|Sentido divino|Ação: até o fim do seu próximo turno, sinta celestiais, ínferos e mortos-vivos a até 18 m que não estejam totalmente cobertos. Usos = 1 + mod. de CAR por descanso longo.
+lay-on-hands|Cura pelas Mãos|Imposición de manos|Reserva de cura = 5 × nível de paladino PV por descanso longo. Ação: toque e cure PV da reserva, ou gaste 5 pontos pra curar uma doença ou neutralizar um veneno.
+paladin-fighting-style|Estilo de Luta|Estilo de combate|Escolha um estilo de luta: Defesa, Duelo, Combate com Armas Grandes ou Proteção.
+fighting-style-great-weapon-fighting|Estilo de Luta: Combate com Armas Grandes|Estilo de combate: Combate con armas grandes|Ao tirar 1 ou 2 no dado de dano com arma de duas mãos (ou versátil em duas mãos), role de novo e fique com o novo valor.
+spellcasting-paladin|Conjuração|Lanzamiento de conjuros|Você conjura magias de paladino usando Carisma. Prepara por dia mod. de CAR + metade do nível de paladino (mín. 1). Foco: símbolo sagrado.
+divine-smite|Destruição Divina|Castigo divino|Ao acertar ataque corpo a corpo com arma, gaste um espaço de magia: +2d8 de dano radiante (+1d8 por nível do espaço acima do 1º, máx. 5d8). +1d8 contra mortos-vivos e ínferos.
+divine-health|Saúde Divina|Salud divina|Você é imune a doenças.
+sacred-oath|Juramento Sagrado|Juramento sagrado|Escolha seu juramento (subclasse). Ele dá características no 3º, 7º, 15º e 20º nível.
+oath-spells|Magias de Juramento|Conjuros de juramento|Seu juramento dá magias que ficam sempre preparadas e não contam no limite.
+channel-divinity|Canalizar Divindade|Canalizar divinidad|Seu juramento dá efeitos de Canalizar Divindade. Um uso por descanso curto ou longo. CD = CD de magia de paladino.
+channel-divinity-sacred-weapon|Canalizar Divindade: Arma Sagrada|Canalizar divinidad: Arma sagrada|Ação: por 1 minuto, uma arma que você segura soma seu mod. de CAR nos ataques (mín. +1), emite luz e conta como mágica.
+channel-divinity-turn-the-unholy|Canalizar Divindade: Expulsar o Profano|Canalizar divinidad: Expulsar a los impíos|Ação: ínferos e mortos-vivos a até 9 m que ouçam você fazem salvaguarda de SAB; quem falhar foge por 1 minuto ou até sofrer dano.
+aura-of-protection|Aura de Proteção|Aura de protección|Você e aliados a até 3 m somam seu mod. de CAR (mín. +1) nas salvaguardas, enquanto você estiver consciente. Alcance vira 9 m no 18º nível.
+sacred-oath-improvement-1|Característica do Juramento|Rasgo del juramento|Você ganha a próxima característica do seu Juramento Sagrado.
+aura-of-devotion|Aura de Devoção|Aura de devoción|Você e aliados a até 3 m não podem ser enfeitiçados enquanto você estiver consciente (9 m no 18º nível).
+aura-of-courage|Aura de Coragem|Aura de valor|Você e aliados a até 3 m não podem ser amedrontados enquanto você estiver consciente (9 m no 18º nível).
+improved-divine-smite|Destruição Divina Aprimorada|Castigo divino mejorado|Todo acerto com arma corpo a corpo causa +1d8 de dano radiante.
+cleansing-touch|Toque Purificador|Toque purificador|Ação: encerre uma magia em você ou numa criatura voluntária que tocar. Usos = mod. de CAR (mín. 1) por descanso longo.
+purity-of-spirit|Pureza de Espírito|Pureza de espíritu|Você está sempre sob o efeito de Proteção contra o Bem e o Mal.
+aura-improvements|Auras Aprimoradas|Mejora de auras|O alcance das suas auras aumenta para 9 m.
+holy-nimbus|Halo Sagrado|Halo sagrado|Ação: por 1 minuto, emita luz do sol (9 m). Inimigos que começam o turno na luz sofrem 10 de dano radiante, e você tem vantagem em salvaguardas contra magias de ínferos e mortos-vivos. 1 vez por descanso longo.
+favored-enemy-1-type|Inimigo Favorito (1 tipo)|Enemigo predilecto (1 tipo)|Escolha um tipo de inimigo (ou duas raças de humanoide). Vantagem em testes de SAB (Sobrevivência) pra rastreá-los e de INT pra lembrar informações sobre eles; você aprende um idioma deles.
+natural-explorer-1-terrain-type|Explorador Natural (1 terreno)|Explorador nato (1 terreno)|Escolha um terreno favorito. Nele: proficiência dobrada em testes de INT e SAB relacionados, terreno difícil não atrasa o grupo, você não se perde, fica alerta e acha o dobro de comida.
+ranger-fighting-style|Estilo de Luta|Estilo de combate|Escolha um estilo de luta: Arquearia, Defesa, Duelo ou Combate com Duas Armas.
+spellcasting-ranger|Conjuração|Lanzamiento de conjuros|Você conjura magias de patrulheiro usando Sabedoria. Conhece um número fixo de magias (tabela da classe) e pode trocar uma ao subir de nível.
+ranger-archetype|Arquétipo de Patrulheiro|Arquetipo de explorador|Escolha seu arquétipo (subclasse). Ele dá características no 3º, 7º, 11º e 15º nível.
+hunters-prey|Presa do Caçador|Presa del cazador|Escolha uma: Matador de Colossos, Matador de Gigantes ou Destruidor de Hordas.
+hunters-prey-colossus-slayer|Presa do Caçador: Matador de Colossos|Presa del cazador: Asesino de colosos|Uma vez por turno, ao acertar com arma uma criatura abaixo do PV máximo, cause +1d8 de dano.
+hunters-prey-giant-killer|Presa do Caçador: Matador de Gigantes|Presa del cazador: Asesino de gigantes|Reação: quando uma criatura Grande ou maior a até 1,5 m atacar você, ataque ela de volta logo em seguida.
+hunters-prey-horde-breaker|Presa do Caçador: Destruidor de Hordas|Presa del cazador: Rompehordas|Uma vez por turno, ao atacar com arma, faça outro ataque com ela contra outra criatura a até 1,5 m do alvo original.
+primeval-awareness|Consciência Primitiva|Conciencia primigenia|Ação + espaço de magia de patrulheiro: por 1 minuto por nível do espaço, sinta aberrações, celestiais, dragões, elementais, fadas, ínferos e mortos-vivos a até 1,5 km (9 km no terreno favorito).
+favored-enemy-2-types|Inimigo Favorito (2 tipos)|Enemigo predilecto (2 tipos)|Escolha mais um tipo de Inimigo Favorito.
+natural-explorer-2-terrain-types|Explorador Natural (2 terrenos)|Explorador nato (2 terrenos)|Escolha mais um terreno favorito.
+ranger-archetype-improvement-1|Característica do Arquétipo|Rasgo del arquetipo|Você ganha a próxima característica do seu Arquétipo de Patrulheiro.
+defensive-tactics|Táticas Defensivas|Tácticas defensivas|Escolha uma: Escapar da Horda, Defesa contra Ataques Múltiplos ou Vontade de Aço.
+defensive-tactics-escape-the-horde|Táticas Defensivas: Escapar da Horda|Tácticas defensivas: Escapar de la horda|Ataques de oportunidade contra você têm desvantagem.
+defensive-tactics-multiattack-defense|Táticas Defensivas: Defesa contra Ataques Múltiplos|Tácticas defensivas: Defensa contra ataques múltiples|Quando uma criatura acerta você, você ganha +4 na CA contra os próximos ataques dela neste turno.
+defensive-tactics-steel-will|Táticas Defensivas: Vontade de Aço|Tácticas defensivas: Voluntad de acero|Vantagem em salvaguardas contra ficar amedrontado.
+ranger-lands-stride|Caminho da Floresta|Zancada terrestre|Terreno difícil não mágico não gasta movimento extra; plantas não mágicas não atrasam nem machucam você. Vantagem em salvaguardas contra plantas criadas por magia.
+natural-explorer-3-terrain-types|Explorador Natural (3 terrenos)|Explorador nato (3 terrenos)|Escolha mais um terreno favorito.
+hide-in-plain-sight|Esconder-se à Plena Vista|Esconderse a plena vista|Gaste 1 minuto se camuflando. Parado contra uma superfície sólida, ganha +10 em Furtividade até se mexer ou fazer uma ação/reação.
+multiattack|Ataque Múltiplo|Ataque múltiple|Escolha um: Saraivada ou Ataque Giratório.
+multiattack-volley|Ataque Múltiplo: Saraivada|Ataque múltiple: Ráfaga|Ação: ataque à distância contra todas as criaturas a até 3 m de um ponto, com uma rolagem por alvo (precisa de munição pra cada um).
+multiattack-whirlwind-attack|Ataque Múltiplo: Ataque Giratório|Ataque múltiple: Ataque giratorio|Ação: ataque corpo a corpo contra todas as criaturas a até 1,5 m de você, com uma rolagem por alvo.
+favored-enemy-3-enemies|Inimigo Favorito (3 tipos)|Enemigo predilecto (3 tipos)|Escolha mais um tipo de Inimigo Favorito.
+vanish|Desaparecer|Desvanecerse|Esconder como ação bônus. Você não pode ser rastreado por meios não mágicos, a menos que queira.
+superior-hunters-defense|Defesa Superior do Caçador|Defensa superior del cazador|Escolha uma: Evasão, Manter a Posição ou Esquiva Sobrenatural.
+superior-hunters-defense-evasion|Defesa Superior do Caçador: Evasão|Defensa superior del cazador: Evasión|Em salvaguarda de DES pra metade do dano: sucesso = nenhum dano, falha = metade.
+superior-hunters-defense-stand-against-the-tide|Defesa Superior do Caçador: Manter a Posição|Defensa superior del cazador: Resistir la marea|Reação: quando um inimigo erra um ataque corpo a corpo contra você, faça ele repetir o ataque contra outra criatura (não ele mesmo).
+superior-hunters-defense-uncanny-dodge|Defesa Superior do Caçador: Esquiva Sobrenatural|Defensa superior del cazador: Esquiva asombrosa|Reação: quando um atacante que você vê te acerta, reduza o dano à metade.
+feral-senses|Sentidos Selvagens|Sentidos salvajes|Não ter visão de um alvo não dá desvantagem nos seus ataques, e você sabe onde estão criaturas invisíveis a até 9 m (se não estiverem escondidas e você não estiver cego ou surdo).
+foe-slayer|Matador de Inimigos|Asesino implacable|Uma vez por turno, some o mod. de SAB no ataque ou no dano contra um Inimigo Favorito.

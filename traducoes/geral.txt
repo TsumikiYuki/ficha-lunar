@@ -1,0 +1,295 @@
+# id | Nome PT | Nome ES | Resumo PT (quando tiver)
+[abilities]
+str|Força|Fuerza
+dex|Destreza|Destreza
+con|Constituição|Constitución
+int|Inteligência|Inteligencia
+wis|Sabedoria|Sabiduría
+cha|Carisma|Carisma
+
+[skills]
+acrobatics|Acrobacia|Acrobacias
+animal-handling|Adestrar Animais|Trato con animales
+arcana|Arcanismo|Conocimiento arcano
+athletics|Atletismo|Atletismo
+deception|Enganação|Engaño
+history|História|Historia
+insight|Intuição|Perspicacia
+intimidation|Intimidação|Intimidación
+investigation|Investigação|Investigación
+medicine|Medicina|Medicina
+nature|Natureza|Naturaleza
+perception|Percepção|Percepción
+performance|Atuação|Interpretación
+persuasion|Persuasão|Persuasión
+religion|Religião|Religión
+sleight-of-hand|Prestidigitação|Juego de manos
+stealth|Furtividade|Sigilo
+survival|Sobrevivência|Supervivencia
+
+[races]
+dwarf|Anão|Enano|Robustos e teimosos, vivem séculos e são ótimos com pedra e metal.
+elf|Elfo|Elfo|Graciosos e longevos, de sentidos aguçados e ligados à magia e à natureza.
+halfling|Halfling|Mediano|Pequenos, sortudos e corajosos; gostam de conforto, mas encaram o perigo.
+human|Humano|Humano|Versáteis e ambiciosos: +1 em todos os atributos.
+dragonborn|Draconato|Dracónido|Descendentes de dragões, com sopro elemental e orgulho do clã.
+gnome|Gnomo|Gnomo|Pequenos, curiosos e inventivos, com mente resistente a magia.
+half-elf|Meio-Elfo|Semielfo|Entre dois mundos: carismáticos, adaptáveis e com perícias extras.
+half-orc|Meio-Orc|Semiorco|Fortes e intimidadores; difíceis de derrubar.
+tiefling|Tiefling|Tiflin|Herança infernal, resistência a fogo e magia inata.
+
+[subraces]
+hill-dwarf|Anão da Colina|Enano de las colinas|+1 SAB e +1 PV por nível.
+high-elf|Alto Elfo|Alto elfo|+1 INT, um truque de mago, armas élficas e um idioma extra.
+lightfoot-halfling|Halfling Pés-Leves|Mediano piesligeros|+1 CAR e consegue se esconder atrás de criaturas maiores.
+rock-gnome|Gnomo das Rochas|Gnomo de las rocas|+1 CON, conhecimento de artífice e pequenas engenhocas.
+
+[traits]
+darkvision|Visão no Escuro|Visión en la oscuridad|Enxerga no escuro a até 18 m como se fosse penumbra (só em tons de cinza).
+dwarven-resilience|Resiliência Anã|Resistencia enana|Vantagem em salvaguardas contra veneno e resistência a dano de veneno.
+dwarven-combat-training|Treinamento Anão em Combate|Entrenamiento de combate enano|Proficiência com machado de batalha, machadinha, martelo leve e martelo de guerra.
+tool-proficiency|Proficiência com Ferramentas|Competencia con herramientas|Proficiência com uma ferramenta de artesão: ferreiro, cervejeiro ou pedreiro.
+stonecunning|Especialização em Rochas|Afinidad con la piedra|Em testes de História sobre trabalhos em pedra, é proficiente e soma o dobro da proficiência.
+dwarven-toughness|Robustez Anã|Dureza enana|+1 PV máximo por nível.
+keen-senses|Sentidos Aguçados|Sentidos agudos|Proficiência em Percepção.
+fey-ancestry|Ancestralidade Feérica|Linaje feérico|Vantagem em salvaguardas contra ficar enfeitiçado e magia não pode fazer você dormir.
+trance|Transe|Trance|Em vez de dormir, medita 4 horas por dia e ganha o mesmo que 8 horas de sono.
+elf-weapon-training|Treinamento Élfico com Armas|Entrenamiento con armas élficas|Proficiência com espada longa, espada curta, arco curto e arco longo.
+high-elf-cantrip|Truque|Truco|Você conhece um truque da lista de mago, à sua escolha. Atributo: Inteligência.
+extra-language|Idioma Extra|Idioma adicional|Você fala, lê e escreve um idioma extra à sua escolha.
+lucky|Sortudo|Afortunado|Ao tirar 1 no d20 de ataque, teste ou salvaguarda, role de novo e use o novo resultado.
+brave|Corajoso|Valiente|Vantagem em salvaguardas contra ficar amedrontado.
+halfling-nimbleness|Agilidade Halfling|Agilidad de mediano|Você pode passar pelo espaço de criaturas de tamanho maior que o seu.
+naturally-stealthy|Furtividade Natural|Sigiloso por naturaleza|Pode tentar se esconder mesmo encoberto só por uma criatura pelo menos um tamanho maior.
+draconic-ancestry|Ancestral Dracônico|Linaje dracónico|Escolha o tipo de dragão: define seu Sopro e sua Resistência a Dano.
+draconic-ancestry-black|Ancestral: Negro|Linaje: Negro|Ácido · sopro em linha de 1,5 × 9 m (salvaguarda de DES).
+draconic-ancestry-blue|Ancestral: Azul|Linaje: Azul|Elétrico · sopro em linha de 1,5 × 9 m (salvaguarda de DES).
+draconic-ancestry-brass|Ancestral: Latão|Linaje: Latón|Fogo · sopro em linha de 1,5 × 9 m (salvaguarda de DES).
+draconic-ancestry-bronze|Ancestral: Bronze|Linaje: Bronce|Elétrico · sopro em linha de 1,5 × 9 m (salvaguarda de DES).
+draconic-ancestry-copper|Ancestral: Cobre|Linaje: Cobre|Ácido · sopro em linha de 1,5 × 9 m (salvaguarda de DES).
+draconic-ancestry-gold|Ancestral: Ouro|Linaje: Oro|Fogo · sopro em cone de 4,5 m (salvaguarda de DES).
+draconic-ancestry-green|Ancestral: Verde|Linaje: Verde|Veneno · sopro em cone de 4,5 m (salvaguarda de CON).
+draconic-ancestry-red|Ancestral: Vermelho|Linaje: Rojo|Fogo · sopro em cone de 4,5 m (salvaguarda de DES).
+draconic-ancestry-silver|Ancestral: Prata|Linaje: Plata|Frio · sopro em cone de 4,5 m (salvaguarda de CON).
+draconic-ancestry-white|Ancestral: Branco|Linaje: Blanco|Frio · sopro em cone de 4,5 m (salvaguarda de CON).
+breath-weapon|Arma de Sopro|Arma de aliento|Ação: sopro do seu ancestral. CD = 8 + mod. de CON + prof. Dano 2d6 (3d6 no 6º, 4d6 no 11º, 5d6 no 16º nível), metade se passar. 1 vez por descanso curto ou longo.
+damage-resistance|Resistência a Dano|Resistencia al daño|Resistência ao tipo de dano do seu ancestral dracônico.
+gnome-cunning|Astúcia Gnômica|Astucia de gnomo|Vantagem em salvaguardas de INT, SAB e CAR contra magia.
+artificers-lore|Conhecimento de Artífice|Saber del artífice|Em testes de História sobre itens mágicos, alquímicos ou tecnológicos, soma o dobro da proficiência.
+tinker|Engenhoqueiro|Manitas|Proficiência com ferramentas de funileiro; pode montar pequenas engenhocas (brinquedo, isqueiro, caixinha de música).
+skill-versatility|Versatilidade em Perícia|Versatilidad con habilidades|Proficiência em duas perícias à sua escolha.
+menacing|Ameaçador|Amenazador|Proficiência em Intimidação.
+relentless-endurance|Resistência Implacável|Aguante incansable|Ao cair a 0 PV sem morrer na hora, fica com 1 PV. 1 vez por descanso longo.
+savage-attacks|Ataques Selvagens|Ataques salvajes|Num crítico corpo a corpo com arma, role mais um dado de dano da arma.
+hellish-resistance|Resistência Infernal|Resistencia infernal|Resistência a dano de fogo.
+infernal-legacy|Legado Infernal|Legado infernal|Conhece o truque Taumaturgia. No 3º nível conjura Repreensão Infernal (2º nível) 1×/dia; no 5º, Escuridão 1×/dia. Atributo: Carisma.
+
+[classes]
+barbarian|Bárbaro|Bárbaro|Guerreiro feroz que entra em fúria; muitos PV e dano bruto.
+bard|Bardo|Bardo|Artista mágico: inspira aliados, conjura e é bom em quase tudo.
+cleric|Clérigo|Clérigo|Servo de uma divindade: cura, protege e conjura magia divina.
+druid|Druida|Druida|Guardião da natureza que conjura e se transforma em animais.
+fighter|Guerreiro|Guerrero|Mestre das armas e armaduras; o mais simples e versátil em combate.
+monk|Monge|Monje|Artista marcial ágil que usa ki para golpes rápidos e defesa.
+paladin|Paladino|Paladín|Guerreiro sagrado com juramento: luta, cura e destrói o mal.
+ranger|Patrulheiro|Explorador|Caçador e rastreador, bom com arco e na natureza, com um pouco de magia.
+rogue|Ladino|Pícaro|Furtivo e habilidoso: ataque furtivo, perícias e truques.
+sorcerer|Feiticeiro|Hechicero|Magia no sangue: poucas magias, mas moldadas com metamágica.
+warlock|Bruxo|Brujo|Fez um pacto com um ser poderoso; magia que volta no descanso curto.
+wizard|Mago|Mago|Estudioso da magia com grimório: a maior lista de magias do jogo.
+
+[subclasses]
+berserker|Caminho do Furioso|Senda del berserker
+lore|Colégio do Conhecimento|Colegio del conocimiento
+life|Domínio da Vida|Dominio de la vida
+land|Círculo da Terra|Círculo de la tierra
+champion|Campeão|Campeón
+open-hand|Caminho da Mão Aberta|Camino de la mano abierta
+devotion|Juramento de Devoção|Juramento de devoción
+hunter|Caçador|Cazador
+thief|Ladrão|Ladrón
+draconic|Linhagem Dracônica|Linaje dracónico
+fiend|O Corruptor|El infernal
+evocation|Escola de Evocação|Escuela de evocación
+
+[languages]
+common|Comum|Común
+dwarvish|Anão|Enano
+elvish|Élfico|Élfico
+giant|Gigante|Gigante
+gnomish|Gnômico|Gnomo
+goblin|Goblin|Goblin
+halfling|Halfling|Mediano
+orc|Orc|Orco
+abyssal|Abissal|Abisal
+celestial|Celestial|Celestial
+draconic|Dracônico|Dracónico
+deep-speech|Dialeto Subterrâneo|Habla profunda
+infernal|Infernal|Infernal
+primordial|Primordial|Primordial
+sylvan|Silvestre|Silvano
+undercommon|Subcomum|Infracomún
+
+[damageTypes]
+acid|Ácido|Ácido
+bludgeoning|Contundente|Contundente
+cold|Frio|Frío
+fire|Fogo|Fuego
+force|Energia|Fuerza
+lightning|Elétrico|Relámpago
+necrotic|Necrótico|Necrótico
+piercing|Perfurante|Perforante
+poison|Veneno|Veneno
+psychic|Psíquico|Psíquico
+radiant|Radiante|Radiante
+slashing|Cortante|Cortante
+thunder|Trovejante|Trueno
+
+[conditions]
+blinded|Cego|Cegado|Não enxerga; falha em testes que dependem de visão. Seus ataques têm desvantagem; ataques contra você têm vantagem.
+charmed|Enfeitiçado|Hechizado|Não pode atacar quem enfeitiçou você, que tem vantagem em testes sociais com você.
+deafened|Surdo|Ensordecido|Não ouve; falha em testes que dependem de audição.
+frightened|Amedrontado|Asustado|Desvantagem em testes e ataques enquanto vê a fonte do medo; não pode se aproximar dela.
+grappled|Agarrado|Agarrado|Deslocamento 0.
+incapacitated|Incapacitado|Incapacitado|Não pode fazer ações nem reações.
+invisible|Invisível|Invisible|Não pode ser visto sem ajuda mágica. Seus ataques têm vantagem; ataques contra você têm desvantagem.
+paralyzed|Paralisado|Paralizado|Incapacitado, não se move nem fala. Falha em salvaguardas de FOR e DES; ataques contra você têm vantagem e acertos a 1,5 m são críticos.
+petrified|Petrificado|Petrificado|Vira pedra: incapacitado, resistência a todo dano, imune a veneno e doença.
+poisoned|Envenenado|Envenenado|Desvantagem em ataques e testes de habilidade.
+prone|Caído|Derribado|Só rasteja. Desvantagem nos ataques; ataques corpo a corpo contra você têm vantagem, à distância desvantagem.
+restrained|Contido|Apresado|Deslocamento 0. Desvantagem em ataques e em salvaguardas de DES; ataques contra você têm vantagem.
+stunned|Atordoado|Aturdido|Incapacitado, mal fala. Falha em salvaguardas de FOR e DES; ataques contra você têm vantagem.
+unconscious|Inconsciente|Inconsciente|Incapacitado, caído e sem perceber nada. Ataques contra você têm vantagem e acertos a 1,5 m são críticos.
+exhaustion|Exaustão|Cansancio|Níveis de 1 a 6: desvantagem em testes; deslocamento à metade; desvantagem em ataques e salvaguardas; PV máximo à metade; deslocamento 0; morte.
+
+[props]
+ammunition|Munição|Munición
+finesse|Acuidade|Sutil
+heavy|Pesada|Pesada
+light|Leve|Ligera
+loading|Recarga|Carga
+reach|Alcance|Alcance
+special|Especial|Especial
+thrown|Arremesso|Arrojadiza
+two-handed|Duas Mãos|A dos manos
+versatile|Versátil|Versátil
+monk|Monge|Monje
+
+[schools]
+abjuration|Abjuração|Abjuración
+conjuration|Conjuração|Conjuración
+divination|Adivinhação|Adivinación
+enchantment|Encantamento|Encantamiento
+evocation|Evocação|Evocación
+illusion|Ilusão|Ilusión
+necromancy|Necromancia|Nigromancia
+transmutation|Transmutação|Transmutación
+
+[weapons]
+club|Clava|Garrote
+dagger|Adaga|Daga
+greatclub|Clava Grande|Gran garrote
+handaxe|Machadinha|Hacha de mano
+javelin|Azagaia|Jabalina
+light-hammer|Martelo Leve|Martillo ligero
+mace|Maça|Maza
+quarterstaff|Bordão|Bastón
+sickle|Foice Curta|Hoz
+spear|Lança|Lanza
+crossbow-light|Besta Leve|Ballesta ligera
+dart|Dardo|Dardo
+shortbow|Arco Curto|Arco corto
+sling|Funda|Honda
+battleaxe|Machado de Batalha|Hacha de guerra
+flail|Mangual|Mayal
+glaive|Glaive|Guja
+greataxe|Machado Grande|Gran hacha
+greatsword|Espada Grande|Espadón
+halberd|Alabarda|Alabarda
+lance|Lança de Montaria|Lanza de caballería
+longsword|Espada Longa|Espada larga
+maul|Malho|Mazo
+morningstar|Maça Estrela|Lucero del alba
+pike|Pique|Pica
+rapier|Rapieira|Estoque
+scimitar|Cimitarra|Cimitarra
+shortsword|Espada Curta|Espada corta
+trident|Tridente|Tridente
+war-pick|Picareta de Guerra|Pico de guerra
+warhammer|Martelo de Guerra|Martillo de guerra
+whip|Chicote|Látigo
+blowgun|Zarabatana|Cerbatana
+crossbow-hand|Besta de Mão|Ballesta de mano
+crossbow-heavy|Besta Pesada|Ballesta pesada
+longbow|Arco Longo|Arco largo
+net|Rede|Red
+
+[armor]
+padded-armor|Armadura Acolchoada|Armadura acolchada
+leather-armor|Armadura de Couro|Armadura de cuero
+studded-leather-armor|Couro Batido|Cuero tachonado
+hide-armor|Gibão de Peles|Armadura de pieles
+chain-shirt|Camisão de Malha|Camisa de malla
+scale-mail|Brunea|Cota de escamas
+breastplate|Peitoral|Coraza
+half-plate-armor|Meia-Armadura|Semiplacas
+ring-mail|Cota de Anéis|Cota de anillas
+chain-mail|Cota de Malha|Cota de malla
+splint-armor|Cota de Talas|Bandas
+plate-armor|Armadura de Placas|Placas
+shield|Escudo|Escudo
+
+[tools]
+alchemists-supplies|Suprimentos de Alquimista|Suministros de alquimista
+brewers-supplies|Suprimentos de Cervejeiro|Suministros de cervecero
+calligraphers-supplies|Suprimentos de Caligrafia|Suministros de calígrafo
+carpenters-tools|Ferramentas de Carpinteiro|Herramientas de carpintero
+cartographers-tools|Ferramentas de Cartógrafo|Herramientas de cartógrafo
+cobblers-tools|Ferramentas de Sapateiro|Herramientas de zapatero
+cooks-utensils|Utensílios de Cozinheiro|Utensilios de cocinero
+glassblowers-tools|Ferramentas de Vidreiro|Herramientas de soplador de vidrio
+jewelers-tools|Ferramentas de Joalheiro|Herramientas de joyero
+leatherworkers-tools|Ferramentas de Coureiro|Herramientas de peletero
+masons-tools|Ferramentas de Pedreiro|Herramientas de albañil
+painters-supplies|Suprimentos de Pintor|Suministros de pintor
+potters-tools|Ferramentas de Oleiro|Herramientas de alfarero
+smiths-tools|Ferramentas de Ferreiro|Herramientas de herrero
+tinkers-tools|Ferramentas de Funileiro|Herramientas de hojalatero
+weavers-tools|Ferramentas de Tecelão|Herramientas de tejedor
+woodcarvers-tools|Ferramentas de Entalhador|Herramientas de tallador
+dice-set|Jogo de Dados|Juego de dados
+playing-card-set|Baralho|Baraja de cartas
+bagpipes|Gaita de Foles|Gaita
+drum|Tambor|Tambor
+dulcimer|Saltério|Dulcémele
+flute|Flauta|Flauta
+lute|Alaúde|Laúd
+lyre|Lira|Lira
+horn|Trompa|Cuerno
+pan-flute|Flauta de Pã|Flauta de pan
+shawm|Charamela|Chirimía
+viol|Viola|Viola
+navigators-tools|Ferramentas de Navegador|Herramientas de navegante
+thieves-tools|Ferramentas de Ladrão|Herramientas de ladrón
+herbalism-kit|Kit de Herbalismo|Útiles de herborista
+disguise-kit|Kit de Disfarce|Útiles para disfrazarse
+forgery-kit|Kit de Falsificação|Útiles para falsificar
+poisoners-kit|Kit de Envenenador|Útiles de envenenador
+
+[backgrounds]
+acolyte|Acólito|Acólito|Você serviu num templo. Perícias: Intuição e Religião; 2 idiomas à escolha. Abrigo dos Fiéis: você e seu grupo recebem cura e cuidados gratuitos em templos da sua fé, e quem compartilha sua religião ajuda você com um estilo de vida modesto.
+custom|Antecedente personalizado|Trasfondo personalizado|Monte o seu: escolha 2 perícias e 2 idiomas ou ferramentas, e descreva a característica com o mestre.
+
+[feats]
+grappler|Agarrador|Apresador|Pré-requisito: Força 13. Vantagem em ataques contra criatura que você está agarrando; pode tentar imobilizá-la (vocês dois ficam contidos).
+
+[alignments]
+lawful-good|Leal e Bom|Legal bueno
+neutral-good|Neutro e Bom|Neutral bueno
+chaotic-good|Caótico e Bom|Caótico bueno
+lawful-neutral|Leal e Neutro|Legal neutral
+neutral|Neutro|Neutral
+chaotic-neutral|Caótico e Neutro|Caótico neutral
+lawful-evil|Leal e Mau|Legal malvado
+neutral-evil|Neutro e Mau|Neutral malvado
+chaotic-evil|Caótico e Mau|Caótico malvado
