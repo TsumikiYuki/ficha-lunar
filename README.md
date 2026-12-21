@@ -30,6 +30,9 @@ Só faça o passo 3 depois do 1 — sem o DNS, o site fica fora do ar.
 Já tem: título e descrição, imagem de compartilhamento (`og.jpg`), dados estruturados (WebApplication + FAQ), `sitemap.xml`, `robots.txt`, ícones e manifesto (dá pra instalar como app).
 Depois que o subdomínio estiver no ar, cadastre `https://ficha.lunarneko.com.br/` no **Google Search Console** e envie o `sitemap.xml`.
 
+### Contador de visitas
+Crie uma conta grátis em goatcounter.com (escolha um código, ex.: `lunarneko`) e coloque no começo de `docs/app.js`: `const CONTADOR = 'lunarneko'`. As visitas aparecem em `https://lunarneko.goatcounter.com`.
+
 ### Botão de apoio
 No começo de `docs/app.js`: `const APOIO = { url: 'SEU LINK', nome: 'Livepix' }`. Vazio = o botão não aparece.
 

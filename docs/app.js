@@ -6,6 +6,8 @@
 // ============================================================ apoio
 // Coloque aqui o link de apoio (Livepix, apoia.se, Ko-fi…). Vazio = o botão não aparece.
 const APOIO = { url: '', nome: '' }
+// Contador de visitas (GoatCounter: grátis, sem cookies). Coloque o código da sua conta, ex.: 'lunarneko'. Vazio = desligado.
+const CONTADOR = ''
 
 // ============================================================ textos da interface (PT / EN / ES)
 const UI = {
@@ -84,7 +86,7 @@ const UI = {
   avisoLista: [[
     ['🖼 Imagens', 'Use só fotos e artes que você tem direito de usar (suas, compradas, encomendadas ou com permissão). Ao postar a imagem da ficha, o retrato e o fundo vão junto.'],
     ['💾 Suas fichas', 'As fichas ficam salvas só neste navegador, neste aparelho. Se limpar os dados do navegador ou trocar de celular, elas somem. Faça backup: Baixar → JSON.'],
-    ['🔒 Privacidade', 'Nada é enviado pra servidor: fichas, fotos e anotações ficam no seu aparelho.'],
+    ['🔒 Privacidade', 'Nada é enviado pra servidor: fichas, fotos e anotações ficam no seu aparelho. Só contamos visitas, de forma anônima e sem cookies.'],
     ['📖 Regras', 'Usa o conteúdo aberto do SRD 5.1 (CC-BY-4.0). Raças, classes e magias de outros livros não vêm prontas — use os campos livres. Não é um produto oficial de D&D.'],
     ['🎲 Mestre manda', 'Os números são calculados pelas regras, mas a palavra final é do mestre da sua mesa.'],
   ], [
@@ -182,7 +184,7 @@ const TERMOS_USO = [[
   ['2. O serviço', 'A Ficha Lunar é um site gratuito da Lunar Neko (@lunarnekobr) para criar e usar fichas de personagem de RPG de mesa. Ele é oferecido "como está", sem garantia de funcionamento contínuo, de que os cálculos estejam sempre certos ou de que os dados nunca se percam. Confira os números com o mestre da sua mesa.'],
   ['3. Suas fichas e dados', 'Tudo o que você cria (fichas, fotos, anotações) fica salvo só no seu navegador, no seu aparelho. A Lunar Neko não recebe, não guarda e não tem acesso a esses dados. Se você limpar os dados do navegador, usar aba anônima ou trocar de aparelho, as fichas podem ser perdidas — faça backup pelo botão Baixar → JSON.'],
   ['4. Imagens e conteúdo que você coloca', 'Você é o único responsável pelas imagens e textos que coloca na ficha. Só use imagens que você tem o direito de usar (criação sua, compradas, encomendadas ou com autorização do autor). É proibido usar o site para conteúdo ilegal, ofensivo, que viole direitos de terceiros ou que envolva menores de forma inadequada. Ao compartilhar a imagem da ficha, você responde por ela.'],
-  ['5. Privacidade', 'O site não tem contas, não usa cookies de rastreamento e não coleta dados pessoais. Ele é hospedado no GitHub Pages e carrega fontes do Google Fonts; esses serviços podem registrar dados técnicos da conexão (como endereço IP), conforme as políticas de privacidade do GitHub e do Google.'],
+  ['5. Privacidade', 'O site não tem contas, não usa cookies de rastreamento e não coleta dados pessoais. Ele é hospedado no GitHub Pages e carrega fontes do Google Fonts; esses serviços podem registrar dados técnicos da conexão (como endereço IP), conforme as políticas de privacidade do GitHub e do Google. Para saber quantas pessoas visitam o site, usamos o GoatCounter, que conta visitas de forma anônima, sem cookies e sem guardar seu IP.'],
   ['6. Regras e marcas', 'As regras vêm do System Reference Document 5.1 (SRD 5.1) da Wizards of the Coast, usado sob a licença Creative Commons Atribuição 4.0 (CC-BY-4.0). A Ficha Lunar não é um produto oficial e não tem ligação, patrocínio ou aprovação da Wizards of the Coast. Dungeons & Dragons e D&D são marcas da Wizards of the Coast.'],
   ['7. Uso do site', 'Você pode usar o site e as imagens geradas das suas fichas livremente, inclusive em lives e vídeos. O código, o visual e a marca Ficha Lunar / Lunar Neko pertencem à Lunar Neko; não copie o site para apresentar como seu.'],
   ['8. Responsabilidade', 'Na medida permitida pela lei, a Lunar Neko não se responsabiliza por perdas de dados, erros de cálculo ou qualquer dano decorrente do uso do site. Nada aqui limita direitos que a lei garante a você como consumidor.'],
@@ -193,7 +195,7 @@ const TERMOS_USO = [[
   ['2. The service', 'Ficha Lunar is a free site by Lunar Neko (@lunarnekobr) to create and use tabletop RPG character sheets. It is provided "as is", with no guarantee of continuous availability, that the math is always right, or that data will never be lost. Check numbers with your DM.'],
   ['3. Your characters and data', 'Everything you create (sheets, photos, notes) is saved only in your browser, on your device. Lunar Neko does not receive, store or have access to it. Clearing browser data, using a private window or changing devices can lose your sheets — back up with Download → JSON.'],
   ['4. Images and content you add', 'You alone are responsible for the images and text you add. Only use images you have the right to use (your own, bought, commissioned or with the author\'s permission). Do not use the site for illegal or offensive content, content that infringes others\' rights, or that involves minors inappropriately. When you share a sheet image, you are responsible for it.'],
-  ['5. Privacy', 'The site has no accounts, no tracking cookies and collects no personal data. It is hosted on GitHub Pages and loads fonts from Google Fonts; those services may log technical connection data (such as IP address) under GitHub\'s and Google\'s privacy policies.'],
+  ['5. Privacy', 'The site has no accounts, no tracking cookies and collects no personal data. It is hosted on GitHub Pages and loads fonts from Google Fonts; those services may log technical connection data (such as IP address) under GitHub\'s and Google\'s privacy policies. To know how many people visit, we use GoatCounter, which counts visits anonymously, without cookies and without storing your IP.'],
   ['6. Rules and trademarks', 'Rules come from Wizards of the Coast\'s System Reference Document 5.1 (SRD 5.1), used under the Creative Commons Attribution 4.0 license (CC-BY-4.0). Ficha Lunar is not an official product and is not affiliated with, sponsored or endorsed by Wizards of the Coast. Dungeons & Dragons and D&D are trademarks of Wizards of the Coast.'],
   ['7. Using the site', 'You may freely use the site and the images generated from your sheets, including in streams and videos. The code, design and the Ficha Lunar / Lunar Neko brand belong to Lunar Neko; do not copy the site and present it as yours.'],
   ['8. Liability', 'To the extent the law allows, Lunar Neko is not liable for data loss, calculation errors or any damage from using the site. Nothing here limits rights the law gives you as a consumer.'],
@@ -204,7 +206,7 @@ const TERMOS_USO = [[
   ['2. El servicio', 'Ficha Lunar es un sitio gratuito de Lunar Neko (@lunarnekobr) para crear y usar hojas de personaje de rol. Se ofrece "tal cual", sin garantía de funcionamiento continuo, de que los cálculos sean siempre correctos ni de que los datos nunca se pierdan. Revisa los números con tu máster.'],
   ['3. Tus hojas y datos', 'Todo lo que creas (hojas, fotos, notas) se guarda solo en tu navegador, en tu dispositivo. Lunar Neko no lo recibe, no lo guarda y no tiene acceso. Si borras los datos del navegador, usas una ventana privada o cambias de dispositivo, puedes perder las hojas: haz copia con Descargar → JSON.'],
   ['4. Imágenes y contenido que añades', 'Eres el único responsable de las imágenes y textos que añades. Usa solo imágenes que tengas derecho a usar (tuyas, compradas, encargadas o con permiso del autor). No uses el sitio para contenido ilegal u ofensivo, que vulnere derechos de terceros o que involucre a menores de forma inapropiada. Al compartir la imagen de la hoja, respondes por ella.'],
-  ['5. Privacidad', 'El sitio no tiene cuentas, no usa cookies de rastreo y no recoge datos personales. Está alojado en GitHub Pages y carga fuentes de Google Fonts; esos servicios pueden registrar datos técnicos de la conexión (como la IP) según las políticas de privacidad de GitHub y Google.'],
+  ['5. Privacidad', 'El sitio no tiene cuentas, no usa cookies de rastreo y no recoge datos personales. Está alojado en GitHub Pages y carga fuentes de Google Fonts; esos servicios pueden registrar datos técnicos de la conexión (como la IP) según las políticas de privacidad de GitHub y Google. Para saber cuántas personas visitan el sitio usamos GoatCounter, que cuenta visitas de forma anónima, sin cookies y sin guardar tu IP.'],
   ['6. Reglas y marcas', 'Las reglas vienen del System Reference Document 5.1 (SRD 5.1) de Wizards of the Coast, usado bajo la licencia Creative Commons Atribución 4.0 (CC-BY-4.0). Ficha Lunar no es un producto oficial ni está afiliada, patrocinada o aprobada por Wizards of the Coast. Dungeons & Dragons y D&D son marcas de Wizards of the Coast.'],
   ['7. Uso del sitio', 'Puedes usar libremente el sitio y las imágenes de tus hojas, también en directos y vídeos. El código, el diseño y la marca Ficha Lunar / Lunar Neko pertenecen a Lunar Neko; no copies el sitio para presentarlo como tuyo.'],
   ['8. Responsabilidad', 'En la medida que permita la ley, Lunar Neko no se hace responsable de pérdidas de datos, errores de cálculo ni daños derivados del uso del sitio. Nada de esto limita los derechos que la ley te da como consumidor.'],
@@ -1438,6 +1440,11 @@ async function iniciar() {
   document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[idioma]; document.title = t('tituloSite')
   // funciona offline e pode ser instalado como app (só no site publicado)
   if ('serviceWorker' in navigator && /lunarneko\.com\.br$|github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {})
+  // contador de visitas: só no site publicado, nunca em teste
+  if (CONTADOR && /lunarneko\.com\.br$|github\.io$/.test(location.hostname)) {
+    const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'
+    s.dataset.goatcounter = 'https://' + CONTADOR + '.goatcounter.com/count'; document.head.appendChild(s)
+  }
   if (!fichas.length) ACOES.nova()
   const f = atual()
   if (f && !f.criado && !ui.dlg) ui.dlg = { tipo: 'criar', i: f.passo || 0 }

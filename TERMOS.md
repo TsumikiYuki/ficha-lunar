@@ -20,7 +20,7 @@ Você é o único responsável pelas imagens e textos que coloca na ficha. Só u
 
 ## 5. Privacidade
 
-O site não tem contas, não usa cookies de rastreamento e não coleta dados pessoais. Ele é hospedado no GitHub Pages e carrega fontes do Google Fonts; esses serviços podem registrar dados técnicos da conexão (como endereço IP), conforme as políticas de privacidade do GitHub e do Google.
+O site não tem contas, não usa cookies de rastreamento e não coleta dados pessoais. Ele é hospedado no GitHub Pages e carrega fontes do Google Fonts; esses serviços podem registrar dados técnicos da conexão (como endereço IP), conforme as políticas de privacidade do GitHub e do Google. Para saber quantas pessoas visitam o site, usamos o GoatCounter, que conta visitas de forma anônima, sem cookies e sem guardar seu IP.
 
 ## 6. Regras e marcas
 
