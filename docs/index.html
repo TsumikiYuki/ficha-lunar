@@ -1,20 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ficha Lunar · Criador de fichas 5e · Lunar Neko</title>
-    <meta name="claude:search" content="Criador de fichas de personagem de quinta edição (SRD 5.1) da Lunar Neko, em português, inglês e espanhol. A pessoa monta o personagem passo a passo (raça, classe, atributos, antecedente, perícias, equipamento, magias) e recebe uma ficha pronta para jogar e baixar em imagem. Visual noturno em rosa e lilás. Também conhecido como character builder ou gerador de ficha de RPG." />
-    <meta name="description" content="Crie sua ficha de personagem de 5ª edição passo a passo, em português, inglês ou espanhol. Grátis, da Lunar Neko." />
-    <meta name="theme-color" content="#07050c" />
-    <link rel="icon" href="./img/favicon.png" />
-    <meta property="og:title" content="Ficha Lunar · Criador de fichas 5e" />
-    <meta property="og:description" content="Monte seu personagem de 5ª edição passo a passo, com a ficha pronta pra jogar." />
-    <meta property="og:image" content="./img/og.jpg" />
-    <script type="module" crossorigin src="./assets/index-CQwAK69x.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DJlh3TDi.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha Lunar</title>
+<meta name="claude:search" content="Criador e ficha de personagem de D&amp;D 5e (SRD 5.1), rápido como um app de celular: janelas com tudo pré-escolhido por cima da ficha, só apertar Próximo. Visual de fantasia (noite com lua e dourado, pergaminho ou neon) com números grandes, cor por classe, subir de nível, descansos, rolagens e magias. Em português, inglês e espanhol.">
+<meta name="theme-color" content="#0d0c17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Alegreya+Sans:wght@400;500;700&family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="app">
+  <div class="carregando"><b>Ficha Lunar</b><span id="prog">carregando regras…</span></div>
+</div>
+<div id="dlg"></div>
+<div id="rol"></div>
+<input type="file" id="arquivo" accept="image/*,.json,application/json" hidden>
+<script src="app.js"></script>
+<script src="exportar.js"></script>
+</body>
 </html>

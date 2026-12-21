@@ -1,0 +1,1221 @@
+/* Ficha Lunar · criador rápido de fichas 5e (SRD 5.1) — Lunar Neko
+   Sem build: este arquivo + estilo.css + regras.json + texto-xx.json. */
+{
+'use strict'
+
+// ============================================================ textos da interface (PT / EN / ES)
+const UI = {
+  carregando: ['carregando regras…', 'loading rules…', 'cargando reglas…'],
+  semNome: ['Sem nome', 'Unnamed', 'Sin nombre'],
+  nome: ['Nome', 'Name', 'Nombre'], nivel: ['Nível', 'Level', 'Nivel'],
+  iniciativa: ['Iniciativa', 'Initiative', 'Iniciativa'], pv: ['PV', 'HP', 'PG'], desl: ['Desloc.', 'Speed', 'Velocidad'],
+  dv: ['Dados de Vida', 'Hit Dice', 'Dados de golpe'], ca: ['CA', 'AC', 'CA'], prof: ['Proficiência', 'Proficiency', 'Competencia'],
+  valor: ['Valor', 'Score', 'Valor'], mod: ['Mod', 'Mod', 'Mod'], salv: ['Salv.', 'Save', 'Salv.'],
+  inspiracao: ['Inspiração', 'Inspiration', 'Inspiración'], percPassiva: ['Percepção passiva', 'Passive Perception', 'Percepción pasiva'],
+  abaPericias: ['Perícias', 'Skills', 'Habilidades'], abaAtaques: ['Ataques', 'Attacks', 'Ataques'], abaMagias: ['Magias', 'Spells', 'Conjuros'],
+  abaTracos: ['Traços', 'Features', 'Rasgos'], abaItens: ['Itens', 'Items', 'Objetos'], abaNotas: ['Notas', 'Notes', 'Notas'],
+  voltar: ['Voltar', 'Back', 'Atrás'], proximo: ['Próximo', 'Next', 'Siguiente'], pronto: ['Pronto', 'Done', 'Listo'], cancelar: ['Cancelar', 'Cancel', 'Cancelar'],
+  aplicar: ['Aplicar', 'Apply', 'Aplicar'], concluir: ['Concluir', 'Finish', 'Terminar'], fechar: ['Fechar', 'Close', 'Cerrar'], pular: ['Pular (usar sugestões)', 'Skip (use suggestions)', 'Saltar (usar sugerencias)'],
+  // passos de criação
+  cRaca: ['Raça', 'Race', 'Raza'], cRacaD: ['Já vem escolhido. Troque se quiser — o bônus aparece do lado.', 'Already picked. Change it if you like — the bonus is on the right.', 'Ya está elegido. Cámbialo si quieres: el bono aparece al lado.'],
+  cClasse: ['Classe', 'Class', 'Clase'], cClasseD: ['A cor da ficha segue a classe.', 'The sheet color follows the class.', 'El color de la hoja sigue la clase.'],
+  cSub: ['Arquétipo', 'Archetype', 'Arquetipo'], cSubD: ['Escolhas da classe no 1º nível.', 'Class choices at 1st level.', 'Elecciones de clase en el nivel 1.'],
+  outraSub: ['Outro (escrever o nome)', 'Other (type a name)', 'Otro (escribir el nombre)'],
+  cAtr: ['Atributos', 'Ability Scores', 'Características'], cAtrD: ['Já distribuídos para a classe. Toque num valor para trocar.', 'Already set for your class. Tap a value to swap.', 'Ya repartidos para tu clase. Toca un valor para cambiarlo.'],
+  padrao: ['Padrão', 'Standard', 'Estándar'], compra: ['Compra', 'Point Buy', 'Compra'], rolar: ['Rolar', 'Roll', 'Tirar'], livre: ['Livre', 'Custom', 'Libre'],
+  pontosRest: ['Pontos restantes', 'Points left', 'Puntos restantes'], rolarDeNovo: ['Rolar 4d6 de novo', 'Reroll 4d6', 'Volver a tirar 4d6'],
+  bonusRaca: ['Bônus de raça', 'Racial bonus', 'Bono racial'], meioElfo: ['+1 em dois atributos (Meio-Elfo)', '+1 to two scores (Half-Elf)', '+1 a dos características (Semielfo)'],
+  cPer: ['Perícias', 'Skills', 'Habilidades'], cPerD: ['Antecedente e perícias já marcados. Troque o que quiser.', 'Background and skills are pre-marked. Swap anything.', 'Trasfondo y habilidades ya marcados. Cambia lo que quieras.'],
+  antecedente: ['Antecedente', 'Background', 'Trasfondo'], bgCustom: ['Personalizado', 'Custom', 'Personalizado'], bgNome: ['Nome do antecedente', 'Background name', 'Nombre del trasfondo'],
+  daClasse: ['Da classe', 'From class', 'De clase'], doBg: ['Do antecedente', 'From background', 'Del trasfondo'], daRaca: ['Da raça', 'From race', 'De raza'],
+  especialista: ['Especialização (dobra a proficiência)', 'Expertise (double proficiency)', 'Pericia (competencia doble)'],
+  cEq: ['Equipamento', 'Equipment', 'Equipo'], cEqD: ['Pacote inicial da classe. Escolha uma opção de cada.', 'Class starting kit. Pick one of each.', 'Equipo inicial de clase. Elige una de cada.'],
+  semProf: ['sem proficiência', 'not proficient', 'sin competencia'], fixo: ['Também recebe', 'You also get', 'También recibes'],
+  cMag: ['Magias', 'Spells', 'Conjuros'], cMagD: ['Já tem sugestões marcadas. Toque para trocar.', 'Suggestions are pre-marked. Tap to swap.', 'Hay sugerencias marcadas. Toca para cambiar.'],
+  truques: ['Truques', 'Cantrips', 'Trucos'], conhecidas: ['Magias conhecidas', 'Spells known', 'Conjuros conocidos'], grimorio: ['Grimório', 'Spellbook', 'Libro de conjuros'], preparadas: ['Preparadas', 'Prepared', 'Preparados'],
+  cNome: ['Nome', 'Name', 'Nombre'], cNomeD: ['Último passo. Dá pra mudar tudo depois na ficha.', 'Last step. You can change everything on the sheet later.', 'Último paso. Puedes cambiarlo todo después en la hoja.'],
+  sortear: ['Sortear nome', 'Random name', 'Nombre al azar'], alinhamento: ['Alinhamento', 'Alignment', 'Alineamiento'],
+  concluirQ: ['Concluir criação?', 'Finish creation?', '¿Terminar la creación?'],
+  // subir de nível
+  subirQ: ['Subir {n} de nível?', 'Level up {n}?', '¿Subir de nivel a {n}?'], novidades: ['Novidades', "What's new", 'Novedades'],
+  multiAviso: ['Multiclasse ainda não está disponível.', 'Multiclassing is not available yet.', 'El multiclase aún no está disponible.'],
+  pvT: ['Pontos de Vida', 'Hit Points', 'Puntos de golpe'], atual: ['Atual', 'Current', 'Actual'], proxNivel: ['Próximo nível', 'Next level', 'Siguiente nivel'],
+  max: ['Máx', 'Max', 'Máx'], media: ['Média', 'Avg', 'Media'], dado: ['dado', 'die', 'dado'], modCon: ['Mod CON', 'CON mod', 'Mod CON'],
+  asiT: ['Aumento de atributo', 'Ability Score Improvement', 'Mejora de característica'], asiD: ['Escolha um (+2) ou dois (+1 cada) atributos — ou um talento.', 'Pick one (+2) or two (+1 each) scores — or a feat.', 'Elige una (+2) o dos (+1 cada) características, o una dote.'],
+  talento: ['Talento', 'Feat', 'Dote'], nomeTalento: ['Nome do talento', 'Feat name', 'Nombre de la dote'],
+  escolhaN: ['escolha {n}', 'choose {n}', 'elige {n}'], novasMagias: ['Novas magias', 'New spells', 'Conjuros nuevos'],
+  subiu: ['Nível {n}!', 'Level {n}!', '¡Nivel {n}!'], desfazerNivel: ['Desfazer último nível', 'Undo last level', 'Deshacer último nivel'],
+  // menu
+  menu: ['Menu', 'Menu', 'Menú'], subirNivel: ['Subir de nível', 'Level Up', 'Subir de nivel'], descCurto: ['Descanso curto', 'Short Rest', 'Descanso corto'], descLongo: ['Descanso longo', 'Long Rest', 'Descanso largo'],
+  personalizar: ['Personalizar visual', 'Customize look', 'Personalizar aspecto'], exportar: ['Baixar / Importar', 'Download / Import', 'Descargar / Importar'],
+  baixarComo: ['Baixar a ficha como', 'Download the sheet as', 'Descargar la hoja como'], ou: ['Ou copie o texto', 'Or copy the text', 'O copia el texto'],
+  gerando: ['Gerando o arquivo…', 'Making the file…', 'Generando el archivo…'], baixado: ['Pronto! Arquivo salvo.', 'Done! File saved.', '¡Listo! Archivo guardado.'],
+  erroBaixar: ['Não deu pra baixar aqui.', "Couldn't download here.", 'No se pudo descargar aquí.'],
+  editarCriacao: ['Refazer criação', 'Redo creation', 'Rehacer creación'], novaFicha: ['Nova ficha', 'New character', 'Nueva hoja'], apagar: ['Apagar ficha', 'Delete character', 'Borrar hoja'],
+  idioma: ['Idioma', 'Language', 'Idioma'], minhasFichas: ['Minhas fichas', 'My characters', 'Mis hojas'],
+  apagarQ: ['Apagar {n}? Não tem como desfazer.', 'Delete {n}? This cannot be undone.', '¿Borrar a {n}? No se puede deshacer.'],
+  refazerQ: ['Refazer a criação do zero? Nível, PV e itens voltam ao início.', 'Redo creation from scratch? Level, HP and items reset.', '¿Rehacer la creación? Nivel, PG y objetos se reinician.'],
+  // pv
+  dano: ['Dano', 'Damage', 'Daño'], cura: ['Cura', 'Heal', 'Curar'], temp: ['Temp.', 'Temp', 'Temp.'], quanto: ['Quanto?', 'How much?', '¿Cuánto?'],
+  maximo: ['máximo', 'max', 'máximo'], salvMorte: ['Salvaguardas contra a morte', 'Death saves', 'Salvaciones contra muerte'], sucesso: ['Sucesso', 'Success', 'Éxito'], falha: ['Falha', 'Failure', 'Fallo'],
+  ajustarMax: ['Bônus no PV máximo', 'Max HP bonus', 'Bono a PG máximos'],
+  // descansos
+  curtoD: ['Gaste Dados de Vida para recuperar PV. Recursos de descanso curto voltam.', 'Spend Hit Dice to heal. Short-rest resources come back.', 'Gasta Dados de golpe para curarte. Vuelven los recursos de descanso corto.'],
+  gastarDado: ['Gastar 1 dado ({d})', 'Spend 1 die ({d})', 'Gastar 1 dado ({d})'], restantes: ['restantes', 'left', 'restantes'],
+  longoD: ['PV no máximo, espaços de magia e recursos de volta, metade dos Dados de Vida.', 'Full HP, spell slots and resources back, half your Hit Dice.', 'PG al máximo, espacios y recursos de vuelta, la mitad de los Dados de golpe.'],
+  descansou: ['Descansado ✦', 'Rested ✦', 'Descansado ✦'],
+  // magias
+  cd: ['CD', 'DC', 'CD'], ataqueMag: ['Ataque', 'Attack', 'Ataque'], atributoMag: ['Atributo', 'Ability', 'Característica'],
+  espacos: ['Espaços', 'Slots', 'Espacios'], nv: ['Nv', 'Lv', 'Nv'], gerenciarMag: ['Escolher magias', 'Choose spells', 'Elegir conjuros'],
+  buscar: ['Buscar…', 'Search…', 'Buscar…'], semMagias: ['Nenhuma magia ainda.', 'No spells yet.', 'Ningún conjuro todavía.'],
+  dominio: ['sempre preparada', 'always prepared', 'siempre preparado'], conc: ['concentração', 'concentration', 'concentración'], ritual: ['ritual', 'ritual', 'ritual'],
+  tempo: ['Tempo', 'Time', 'Tiempo'], alcance: ['Alcance', 'Range', 'Alcance'], comp: ['Componentes', 'Components', 'Componentes'], duracao: ['Duração', 'Duration', 'Duración'],
+  truque: ['Truque', 'Cantrip', 'Truco'], nivelN: ['{n}º nível', 'Level {n}', 'Nivel {n}'],
+  // itens
+  vestindo: ['Armadura vestida', 'Armor worn', 'Armadura puesta'], nenhuma: ['nenhuma', 'none', 'ninguna'], escudo: ['Escudo', 'Shield', 'Escudo'],
+  addItem: ['Adicionar item', 'Add item', 'Añadir objeto'], addArma: ['+ arma ou armadura do livro', '+ weapon or armor from the book', '+ arma o armadura del libro'],
+  nomeItem: ['Nome do item', 'Item name', 'Nombre del objeto'], moedas: ['Moedas', 'Coins', 'Monedas'], ouro: ['po', 'gp', 'po'],
+  desarmado: ['Ataque desarmado', 'Unarmed strike', 'Ataque sin armas'],
+  // notas
+  idiomas: ['Idiomas', 'Languages', 'Idiomas'], idiomasExtra: ['Idiomas extras', 'Extra languages', 'Idiomas extra'], profs: ['Proficiências', 'Proficiencies', 'Competencias'],
+  armaduras: ['Armaduras', 'Armor', 'Armaduras'], armas: ['Armas', 'Weapons', 'Armas'], ferramentas: ['Ferramentas', 'Tools', 'Herramientas'],
+  aparencia: ['Aparência', 'Appearance', 'Apariencia'], personalidade: ['Personalidade', 'Personality', 'Personalidad'], historia: ['História', 'Backstory', 'Historia'], notas: ['Notas', 'Notes', 'Notas'],
+  recursos: ['Recursos', 'Resources', 'Recursos'],
+  aEscolha: ['à escolha', 'of your choice', 'a elegir'],
+  // visual
+  corDestaque: ['Cor de destaque', 'Accent color', 'Color de acento'], corClasse: ['Cor da classe', 'Class color', 'Color de la clase'],
+  estiloCaixas: ['Estilo das caixas', 'Box style', 'Estilo de cajas'], cortado: ['Cortado', 'Cut', 'Cortado'], arredondado: ['Arredondado', 'Rounded', 'Redondeado'],
+  fundo: ['Fundo', 'Background', 'Fondo'], grade: ['Grade', 'Grid', 'Rejilla'], estrelas: ['Estrelas', 'Stars', 'Estrellas'], liso: ['Liso', 'Plain', 'Liso'], imagem: ['Imagem', 'Image', 'Imagen'],
+  escolherImg: ['Escolher imagem…', 'Choose image…', 'Elegir imagen…'], retrato: ['Retrato', 'Portrait', 'Retrato'], tirar: ['Tirar', 'Remove', 'Quitar'],
+  brilho: ['Brilho', 'Glow', 'Brillo'], fotoPerso: ['Foto do personagem', 'Character photo', 'Foto del personaje'],
+  fotoFundo: ['Foto de fundo', 'Background photo', 'Foto de fondo'], tirarFundo: ['Tirar fundo', 'Remove background', 'Quitar fondo'], tema: ['Tema', 'Theme', 'Tema'],
+  tema_lunar: ['Lunar', 'Lunar', 'Lunar'], tema_pergaminho: ['Pergaminho', 'Parchment', 'Pergamino'], tema_neon: ['Neon', 'Neon', 'Neón'], ligado: ['Ligado', 'On', 'Encendido'], desligado: ['Desligado', 'Off', 'Apagado'],
+  // export
+  exportD: ['Baixe a ficha em imagem (PNG, JPG ou GIF animado) ou em JSON pra importar depois. Pra importar, cole o texto aqui ou abra o arquivo.', 'Download the sheet as an image (PNG, JPG or animated GIF) or as JSON to import later. To import, paste the text here or open the file.', 'Descarga la hoja como imagen (PNG, JPG o GIF animado) o en JSON para importarla luego. Para importar, pega el texto aquí o abre el archivo.'],
+  copiar: ['Copiar', 'Copy', 'Copiar'], copiado: ['Copiado!', 'Copied!', '¡Copiado!'], baixar: ['Baixar .json', 'Download .json', 'Descargar .json'], importar: ['Importar', 'Import', 'Importar'],
+  abrirArquivo: ['Abrir arquivo…', 'Open file…', 'Abrir archivo…'], importErro: ['Esse texto não é uma ficha válida.', "That text isn't a valid character.", 'Ese texto no es una hoja válida.'],
+  importOk: ['Ficha importada!', 'Character imported!', '¡Hoja importada!'],
+  // rolagens
+  teste: ['teste', 'check', 'prueba'], salvaguarda: ['salvaguarda', 'save', 'salvación'], vant: ['Vantagem', 'Advantage', 'Ventaja'], desv: ['Desvantagem', 'Disadvantage', 'Desventaja'],
+  ataque: ['ataque', 'attack', 'ataque'], danoR: ['dano', 'damage', 'daño'], critico: ['CRÍTICO!', 'CRIT!', '¡CRÍTICO!'],
+  rodape: ['Regras do SRD 5.1 (CC-BY-4.0). Não é um produto oficial. Fichas salvas só neste navegador.', 'SRD 5.1 rules (CC-BY-4.0). Not an official product. Characters are saved in this browser only.', 'Reglas del SRD 5.1 (CC-BY-4.0). No es un producto oficial. Hojas guardadas solo en este navegador.'],
+}
+const AB = { str: ['FOR', 'STR', 'FUE'], dex: ['DES', 'DEX', 'DES'], con: ['CON', 'CON', 'CON'], int: ['INT', 'INT', 'INT'], wis: ['SAB', 'WIS', 'SAB'], cha: ['CAR', 'CHA', 'CAR'] }
+const ITENS = {
+  'explorers-pack': ['Pacote de Aventureiro', "Explorer's Pack", 'Equipo de explorador'], 'dungeoneers-pack': ['Pacote de Masmorra', "Dungeoneer's Pack", 'Equipo de explorador de mazmorras'],
+  'priests-pack': ['Pacote de Sacerdote', "Priest's Pack", 'Equipo de sacerdote'], 'diplomats-pack': ['Pacote de Diplomata', "Diplomat's Pack", 'Equipo de diplomático'],
+  'entertainers-pack': ['Pacote de Artista', "Entertainer's Pack", 'Equipo de artista'], 'burglars-pack': ['Pacote de Assaltante', "Burglar's Pack", 'Equipo de ladrón'],
+  'scholars-pack': ['Pacote de Estudioso', "Scholar's Pack", 'Equipo de erudito'], 'holy-symbol': ['Símbolo sagrado', 'Holy symbol', 'Símbolo sagrado'],
+  'druidic-focus': ['Foco druídico', 'Druidic focus', 'Canalizador druídico'], 'arcane-focus': ['Foco arcano', 'Arcane focus', 'Canalizador arcano'],
+  'component-pouch': ['Bolsa de componentes', 'Component pouch', 'Bolsa de componentes'], spellbook: ['Grimório', 'Spellbook', 'Libro de conjuros'],
+  'thieves-tools': ['Ferramentas de ladrão', "Thieves' tools", 'Herramientas de ladrón'], lute: ['Alaúde', 'Lute', 'Laúd'], flute: ['Flauta', 'Flute', 'Flauta'],
+  bolts: ['Virotes', 'Crossbow bolts', 'Virotes'], arrows: ['Flechas', 'Arrows', 'Flechas'], 'prayer-book': ['Livro de orações', 'Prayer book', 'Libro de oraciones'],
+  incense: ['Incenso', 'Incense', 'Incienso'], vestments: ['Vestes', 'Vestments', 'Vestiduras'], clothes: ['Roupas comuns', 'Common clothes', 'Ropa común'], pouch: ['Bolsa', 'Pouch', 'Bolsa'],
+}
+const PROF_NOMES = {
+  'light-armor': ['leves', 'light', 'ligeras'], 'medium-armor': ['médias', 'medium', 'medias'], 'heavy-armor': ['pesadas', 'heavy', 'pesadas'], 'all-armor': ['todas', 'all', 'todas'], shields: ['escudos', 'shields', 'escudos'],
+  'simple-weapons': ['simples', 'simple', 'sencillas'], 'martial-weapons': ['marciais', 'martial', 'marciales'],
+}
+
+// ============================================================ estado
+const LS = 'fichaLunar2'
+let R = null, TX = {}, idioma = 'pt'
+let fichas = [], atualId = null
+let ui = { aba: 'pericias', dlg: null }
+const LI = () => ({ pt: 0, en: 1, es: 2 }[idioma])
+const t = (k, v) => { let s = (UI[k] || [k])[LI()] || UI[k][0]; if (v) for (const [a, b] of Object.entries(v)) s = s.replace('{' + a + '}', b); return s }
+const nm = (cat, id) => (TX[cat + ':' + id] || [])[0] || String(id).replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
+const ds = (cat, id) => (TX[cat + ':' + id] || [])[1] || ''
+const ab3 = (a) => AB[a][LI()]
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+const sg = (n) => (n >= 0 ? '+' + n : '−' + Math.abs(n))
+const md = (v) => Math.floor((v - 10) / 2)
+const d = (n) => 1 + Math.floor(Math.random() * n)
+const uid = () => Math.random().toString(36).slice(2, 10)
+const ATR = ['str', 'dex', 'con', 'int', 'wis', 'cha']
+const atual = () => fichas.find((f) => f.id === atualId)
+
+function salvar() {
+  try { localStorage.setItem(LS, JSON.stringify({ fichas, atualId, idioma, ui: { aba: ui.aba, dlg: ui.dlg } })) } catch (e) { /* sem armazenamento: tudo bem */ }
+}
+function carregarLocal() {
+  try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s) return s } catch (e) {}
+  return window.claude?.hot?.data?.estado || null
+}
+window.claude?.hot?.snapshot?.(() => ({ estado: { fichas, atualId, idioma, ui: { aba: ui.aba, dlg: ui.dlg } } }))
+
+// ============================================================ regras
+const CORES = { barbarian: '#e8584a', bard: '#e46ad0', cleric: '#f0cf5a', druid: '#86c97a', fighter: '#ec8d45', monk: '#4fc7d4', paladin: '#f3d98a', ranger: '#5fcf8f', rogue: '#a596ff', sorcerer: '#ef6f9f', warlock: '#b07cff', wizard: '#62a2ff' }
+const SUG_ATR = {
+  barbarian: { str: 15, con: 14, dex: 13, wis: 12, cha: 10, int: 8 }, bard: { cha: 15, dex: 14, con: 13, wis: 12, int: 10, str: 8 },
+  cleric: { wis: 15, con: 14, str: 13, cha: 12, dex: 10, int: 8 }, druid: { wis: 15, con: 14, dex: 13, int: 12, cha: 10, str: 8 },
+  fighter: { str: 15, con: 14, dex: 13, wis: 12, cha: 10, int: 8 }, monk: { dex: 15, wis: 14, con: 13, str: 12, int: 10, cha: 8 },
+  paladin: { str: 15, cha: 14, con: 13, wis: 12, dex: 10, int: 8 }, ranger: { dex: 15, wis: 14, con: 13, str: 12, int: 10, cha: 8 },
+  rogue: { dex: 15, int: 14, con: 13, wis: 12, cha: 10, str: 8 }, sorcerer: { cha: 15, con: 14, dex: 13, wis: 12, int: 10, str: 8 },
+  warlock: { cha: 15, con: 14, dex: 13, wis: 12, int: 10, str: 8 }, wizard: { int: 15, con: 14, dex: 13, wis: 12, cha: 10, str: 8 },
+}
+const SUG_PER = {
+  barbarian: ['athletics', 'perception', 'intimidation', 'survival'], bard: ['persuasion', 'deception', 'performance', 'insight', 'perception', 'stealth'],
+  cleric: ['insight', 'medicine', 'persuasion', 'history', 'religion'], druid: ['perception', 'nature', 'survival', 'insight', 'medicine'],
+  fighter: ['athletics', 'perception', 'intimidation', 'survival'], monk: ['acrobatics', 'stealth', 'insight', 'athletics'],
+  paladin: ['athletics', 'persuasion', 'insight', 'intimidation'], ranger: ['perception', 'stealth', 'survival', 'nature', 'athletics'],
+  rogue: ['stealth', 'perception', 'sleight-of-hand', 'acrobatics', 'deception', 'investigation', 'insight'], sorcerer: ['arcana', 'persuasion', 'deception', 'insight'],
+  warlock: ['arcana', 'deception', 'intimidation', 'investigation'], wizard: ['arcana', 'investigation', 'history', 'insight'],
+}
+const SUG_MAG = {
+  bard: ['vicious-mockery', 'mage-hand', 'light', 'healing-word', 'cure-wounds', 'sleep', 'charm-person', 'faerie-fire', 'dissonant-whispers'],
+  cleric: ['sacred-flame', 'guidance', 'spare-the-dying', 'light', 'cure-wounds', 'bless', 'guiding-bolt', 'healing-word', 'shield-of-faith', 'sanctuary'],
+  druid: ['produce-flame', 'guidance', 'shillelagh', 'cure-wounds', 'entangle', 'faerie-fire', 'healing-word', 'thunderwave', 'goodberry'],
+  sorcerer: ['fire-bolt', 'ray-of-frost', 'mage-hand', 'light', 'prestidigitation', 'magic-missile', 'shield', 'burning-hands', 'sleep'],
+  warlock: ['eldritch-blast', 'mage-hand', 'minor-illusion', 'charm-person', 'protection-from-evil-and-good', 'expeditious-retreat'],
+  wizard: ['fire-bolt', 'mage-hand', 'light', 'magic-missile', 'shield', 'mage-armor', 'sleep', 'detect-magic', 'burning-hands', 'thunderwave'],
+  ranger: ['cure-wounds', 'hunters-mark', 'goodberry', 'fog-cloud'], paladin: ['cure-wounds', 'bless', 'shield-of-faith', 'divine-favor', 'heroism'],
+}
+const SUG_OPC = { 'fighter-fighting-style': 'fighter-fighting-style-defense', 'paladin-fighting-style': 'fighting-style-defense', 'ranger-fighting-style': 'fighting-style-archery' }
+const CONHECIDAS = {
+  bard: [4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 15, 16, 18, 19, 19, 20, 22, 22, 22],
+  sorcerer: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 15, 15],
+  warlock: [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15],
+  ranger: [0, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11],
+}
+const KITS = {
+  barbarian: { g: [[['w:greataxe'], ['w:greatsword']], [['w:handaxe*2'], ['w:spear']]], f: ['w:javelin*4', 'i:explorers-pack'] },
+  bard: { g: [[['w:rapier'], ['w:longsword'], ['w:shortsword']], [['i:diplomats-pack'], ['i:entertainers-pack']], [['i:lute'], ['i:flute']]], f: ['a:leather-armor', 'w:dagger'] },
+  cleric: { g: [[['w:mace'], ['w:warhammer']], [['a:scale-mail'], ['a:leather-armor'], ['a:chain-mail']], [['w:crossbow-light', 'i:bolts*20'], ['w:spear']], [['i:priests-pack'], ['i:explorers-pack']]], f: ['s', 'i:holy-symbol'] },
+  druid: { g: [[['s'], ['w:quarterstaff']], [['w:scimitar'], ['w:club']]], f: ['a:leather-armor', 'i:explorers-pack', 'i:druidic-focus'] },
+  fighter: { g: [[['a:chain-mail'], ['a:leather-armor', 'w:longbow', 'i:arrows*20']], [['w:longsword', 's'], ['w:greatsword'], ['w:longsword', 'w:shortsword']], [['w:crossbow-light', 'i:bolts*20'], ['w:handaxe*2']], [['i:dungeoneers-pack'], ['i:explorers-pack']]], f: [] },
+  monk: { g: [[['w:shortsword'], ['w:quarterstaff']], [['i:dungeoneers-pack'], ['i:explorers-pack']]], f: ['w:dart*10'] },
+  paladin: { g: [[['w:longsword', 's'], ['w:greatsword'], ['w:warhammer', 's']], [['w:javelin*5'], ['w:mace']], [['i:priests-pack'], ['i:explorers-pack']]], f: ['a:chain-mail', 'i:holy-symbol'] },
+  ranger: { g: [[['a:scale-mail'], ['a:leather-armor']], [['w:shortsword*2'], ['w:handaxe*2']], [['i:dungeoneers-pack'], ['i:explorers-pack']]], f: ['w:longbow', 'i:arrows*20'] },
+  rogue: { g: [[['w:rapier'], ['w:shortsword']], [['w:shortbow', 'i:arrows*20'], ['w:shortsword']], [['i:burglars-pack'], ['i:dungeoneers-pack'], ['i:explorers-pack']]], f: ['a:leather-armor', 'w:dagger*2', 'i:thieves-tools'] },
+  sorcerer: { g: [[['w:crossbow-light', 'i:bolts*20'], ['w:quarterstaff']], [['i:component-pouch'], ['i:arcane-focus']], [['i:dungeoneers-pack'], ['i:explorers-pack']]], f: ['w:dagger*2'] },
+  warlock: { g: [[['w:crossbow-light', 'i:bolts*20'], ['w:quarterstaff']], [['i:component-pouch'], ['i:arcane-focus']], [['i:scholars-pack'], ['i:dungeoneers-pack']]], f: ['a:leather-armor', 'w:dagger*2'] },
+  wizard: { g: [[['w:quarterstaff'], ['w:dagger']], [['i:component-pouch'], ['i:arcane-focus']], [['i:scholars-pack'], ['i:explorers-pack']]], f: ['i:spellbook'] },
+}
+const BG_ITENS = ['i:prayer-book', 'i:incense*5', 'i:vestments', 'i:clothes', 'i:pouch']
+const NOMES = { a: ['Ae', 'Bri', 'Cael', 'Da', 'El', 'Fen', 'Gal', 'Ha', 'Is', 'Ka', 'Lu', 'Mi', 'Na', 'Or', 'Ry', 'Se', 'Tha', 'Va', 'Ys', 'Zo'], b: ['ra', 'len', 'mir', 'dor', 'wyn', 'thas', 'ria', 'ven', 'lis', 'gar', 'nna', 'rin', 'sa', 'th', 'van'], c: ['', '', 'a', 'el', 'is', 'or', 'ys', 'iel'] }
+const pick = (a) => a[Math.floor(Math.random() * a.length)]
+
+const cls = (id) => R.classes.find((c) => c.id === id)
+const rac = (id) => R.races.find((r) => r.id === id)
+const arma = (id) => R.weapons.find((w) => w.id === id)
+const armad = (id) => R.armor.find((a) => a.id === id)
+const spl = (id) => R.spellMap[id]
+
+function novaFicha() {
+  const f = {
+    id: uid(), v: 2, criado: false, passo: 0, nome: '', raca: 'human', classe: 'fighter', sub: '', subNome: '', nivel: 1,
+    metodo: 'padrao', base: { ...SUG_ATR.fighter }, rolados: [], meio: [], racaPer: [], per: [], bg: 'acolyte', bgNome: '', bgPer: [], esp: [],
+    opc: {}, asi: {}, pvG: [], pvBonus: 0, pv: { a: null, t: 0 }, dvU: 0, mag: { c: [], k: [], p: [] }, slotU: [0, 0, 0, 0, 0, 0, 0, 0, 0], rec: {},
+    eq: { g: {}, armadura: '', escudo: false }, itens: [], moedas: { pc: 0, pp: 0, pe: 0, po: 15, pl: 0 },
+    notas: { aparencia: '', personalidade: '', historia: '', notas: '', idiomas: '' }, alin: '', insp: false, morte: { s: 0, f: 0 },
+    visual: { tema: 'lunar', cor: '', canto: 'redondo', fundo: 'estrelas', retrato: '', img: '', neon: true }, hist: [],
+  }
+  sugerirTudo(f)
+  return f
+}
+
+// ---------- sugestões automáticas (tudo pré-escolhido)
+function sugerirTudo(f) {
+  const c = cls(f.classe)
+  f.sub = c.subLvl <= f.nivel ? c.subs[0].id : ''
+  f.subNome = ''
+  if (f.metodo === 'padrao' || f.metodo === 'compra') f.base = { ...SUG_ATR[f.classe] }
+  if (f.metodo === 'rolar' && f.rolados.length) distribuir(f, f.rolados)
+  sugerirMeio(f); sugerirPericias(f); sugerirOpcoes(f); sugerirEquip(f); sugerirMagias(f)
+}
+function distribuir(f, nums) {
+  const ord = Object.entries(SUG_ATR[f.classe]).sort((a, b) => b[1] - a[1]).map((x) => x[0])
+  const s = [...nums].sort((a, b) => b - a)
+  ord.forEach((a, i) => (f.base[a] = s[i]))
+}
+function sugerirMeio(f) {
+  if (f.raca !== 'half-elf') { f.meio = []; return }
+  const ord = Object.entries(SUG_ATR[f.classe]).sort((a, b) => b[1] - a[1]).map((x) => x[0]).filter((a) => a !== 'cha')
+  f.meio = ord.slice(0, 2)
+}
+function perFixas(f) {
+  const s = new Set()
+  if (f.raca === 'half-orc') s.add('intimidation')
+  if (rac(f.raca).base === 'elf') s.add('perception')
+  for (const p of f.racaPer) s.add(p)
+  for (const p of (f.bg === 'acolyte' ? ['insight', 'religion'] : f.bgPer)) s.add(p)
+  return s
+}
+function sugerirPericias(f) {
+  const c = cls(f.classe)
+  if (f.bg === 'custom' && f.bgPer.length < 2) f.bgPer = ['perception', 'persuasion'].concat(f.bgPer).slice(0, 2)
+  if (f.raca === 'half-elf') f.racaPer = SUG_PER[f.classe].filter((p) => !c.sk.from.includes(p)).concat(['perception', 'persuasion']).filter((p, i, a) => a.indexOf(p) === i).slice(0, 2)
+  else f.racaPer = []
+  const fixas = perFixas(f)
+  const ordem = SUG_PER[f.classe].concat(c.sk.from).filter((p, i, a) => a.indexOf(p) === i && c.sk.from.includes(p) && !fixas.has(p))
+  f.per = ordem.slice(0, c.sk.n)
+  sugerirEsp(f)
+}
+function totalEsp(f) {
+  let n = 0
+  for (const fid of featsAte(f)) n += R.feat[fid]?.ex ? 2 : 0
+  return n
+}
+function sugerirEsp(f) {
+  const n = totalEsp(f)
+  const profs = todasPericias(f)
+  const pref = f.classe === 'rogue' ? ['stealth', 'perception', 'sleight-of-hand', 'acrobatics', 'deception', 'investigation'] : SUG_PER[f.classe]
+  const ok = f.esp.filter((p) => profs.has(p))
+  for (const p of pref.concat([...profs])) if (ok.length < n && profs.has(p) && !ok.includes(p)) ok.push(p)
+  f.esp = ok.slice(0, n)
+}
+function todasPericias(f) { const s = perFixas(f); for (const p of f.per) s.add(p); return s }
+function featsAte(f, ate = f.nivel) {
+  const c = cls(f.classe), out = []
+  for (let i = 1; i <= ate; i++) {
+    out.push(...c.L[i - 1].f)
+    const s = c.subs.find((x) => x.id === f.sub)
+    if (s && s.lv[i]) out.push(...s.lv[i])
+  }
+  return out
+}
+function opcoesPendentes(f, ate = f.nivel, desde = 1) {
+  const c = cls(f.classe), out = []
+  for (let i = desde; i <= ate; i++) {
+    const s = c.subs.find((x) => x.id === f.sub)
+    for (const fid of [...c.L[i - 1].f, ...((s && s.lv[i]) || [])]) {
+      const fe = R.feat[fid]
+      if (fe?.o) out.push({ fid, n: fe.n || 1, ops: fe.o })
+    }
+  }
+  if (f.classe === 'warlock') {
+    const n = c.L[ate - 1].x?.invocations_known || 0
+    const antes = desde > 1 ? (c.L[desde - 2].x?.invocations_known || 0) : 0
+    if (n > antes || (desde === 1 && n)) out.push({ fid: 'eldritch-invocations', n, ops: (R.feat['eldritch-invocations']?.inv || []).filter((x) => (R.feat[x]?.l || 1) <= ate) })
+  }
+  return out
+}
+function sugerirOpcoes(f) {
+  f.opc = {}
+  for (const o of opcoesPendentes(f)) f.opc[o.fid] = (SUG_OPC[o.fid] && o.ops.includes(SUG_OPC[o.fid]) ? [SUG_OPC[o.fid]] : []).concat(o.ops).filter((x, i, a) => a.indexOf(x) === i).slice(0, o.n)
+}
+function sugerirEquip(f) {
+  const k = KITS[f.classe]
+  f.eq.g = {}
+  k.g.forEach((grp, i) => { const ok = grp.findIndex((op) => op.every((it) => podeUsar(f, it))); f.eq.g[i] = ok < 0 ? 0 : ok })
+  aplicarEquip(f)
+}
+function aplicarEquip(f) {
+  const k = KITS[f.classe], codigos = []
+  k.g.forEach((grp, i) => codigos.push(...grp[f.eq.g[i] || 0]))
+  codigos.push(...k.f)
+  if (f.bg === 'acolyte') codigos.push(...BG_ITENS)
+  f.itens = []
+  f.eq.armadura = ''; f.eq.escudo = false
+  for (const cd of codigos) {
+    if (cd === 's') { f.eq.escudo = true; addItem(f, 'a:shield', 1); continue }
+    const [k2, q] = cd.split('*')
+    addItem(f, k2, +q || 1)
+    if (k2.startsWith('a:') && !f.eq.armadura) f.eq.armadura = k2.slice(2)
+  }
+  f.moedas.po = f.bg === 'acolyte' ? 15 : 10
+}
+function addItem(f, k, q) { const e = f.itens.find((x) => x.k === k); if (e) e.q += q; else f.itens.push({ k, q, id: uid() }) }
+function podeUsar(f, cd) {
+  if (cd === 's') return profArmadura(f, 'shield')
+  if (cd.startsWith('w:')) return profArma(f, arma(cd.slice(2).split('*')[0]))
+  if (cd.startsWith('a:')) return profArmadura(f, cd.slice(2))
+  return true
+}
+function maxNivelMagia(f) {
+  const c = cls(f.classe), s = c.L[f.nivel - 1].s
+  if (!s) return 0
+  let m = 0; s.forEach((v, i) => { if (v) m = i + 1 }); return m
+}
+function regraMagia(f) {
+  const c = cls(f.classe)
+  if (!c.ab) return null
+  const lv = f.nivel, L = c.L[lv - 1], mo = md(atrTotal(f)[c.ab])
+  const r = { ab: c.ab, truques: L.c || 0, max: maxNivelMagia(f), tipo: '', n: 0 }
+  if (CONHECIDAS[c.id]) { r.tipo = 'k'; r.n = CONHECIDAS[c.id][lv - 1] }
+  else if (c.id === 'wizard') { r.tipo = 'w'; r.n = 6 + 2 * (lv - 1); r.prep = Math.max(1, mo + lv) }
+  else if (c.id === 'paladin') { r.tipo = 'p'; r.n = lv >= 2 ? Math.max(1, mo + Math.floor(lv / 2)) : 0 }
+  else { r.tipo = 'p'; r.n = Math.max(1, mo + lv) }
+  if (!r.truques && !r.n && !r.max) return null
+  return r
+}
+function listaClasse(f, lvlMax) { return R.spells.filter((s) => s[2].includes(f.classe) && s[1] >= (lvlMax === 0 ? 0 : 1) && s[1] <= lvlMax) }
+function magiasDominio(f) {
+  const s = cls(f.classe).subs.find((x) => x.id === f.sub)
+  if (!s || !s.sp.length) return []
+  return s.sp.filter((x) => x.lvl <= f.nivel).map((x) => x.spell).filter((x) => spl(x))
+}
+function completarMagias(f) {
+  const r = regraMagia(f)
+  if (!r) return
+  const sug = SUG_MAG[f.classe] || [], dom = new Set(magiasDominio(f))
+  const completa = (atual, n, lista) => { const ids = new Set(lista.map((s) => s[0])); const out = atual.filter((x) => ids.has(x)); for (const id of sug.concat(lista.map((s) => s[0]))) if (out.length < n && ids.has(id) && !out.includes(id) && !dom.has(id)) out.push(id); return out }
+  const cant = R.spells.filter((s) => s[1] === 0 && s[2].includes(f.classe))
+  f.mag.c = completa(f.mag.c, r.truques, cant)
+  const lst = listaClasse(f, r.max).sort((a, b) => b[1] - a[1])
+  if (r.tipo === 'k' || r.tipo === 'w') f.mag.k = completa(f.mag.k, r.n, lst)
+  if (r.tipo === 'w') f.mag.p = completa(f.mag.p, r.prep, lst.filter((s) => f.mag.k.includes(s[0])))
+  if (r.tipo === 'p') f.mag.p = completa(f.mag.p, r.n, lst)
+}
+function sugerirMagias(f) {
+  const r = regraMagia(f)
+  f.mag = { c: [], k: [], p: [] }
+  if (!r) return
+  const sug = SUG_MAG[f.classe] || []
+  const enche = (lista, n, ids) => { const out = []; for (const id of sug.concat(lista.map((s) => s[0]))) if (out.length < n && ids.has(id) && !out.includes(id)) out.push(id); return out }
+  const cant = R.spells.filter((s) => s[1] === 0 && s[2].includes(f.classe))
+  f.mag.c = enche(cant, r.truques, new Set(cant.map((s) => s[0])))
+  const lst = listaClasse(f, r.max), ids = new Set(lst.map((s) => s[0])), dom = new Set(magiasDominio(f))
+  for (const x of dom) ids.delete(x)
+  if (r.tipo === 'k') f.mag.k = enche(lst, r.n, ids)
+  else if (r.tipo === 'w') { f.mag.k = enche(lst, r.n, ids); f.mag.p = f.mag.k.slice(0, r.prep) }
+  else f.mag.p = enche(lst, r.n, ids)
+}
+
+// ---------- contas da ficha
+function atrTotal(f) {
+  const r = rac(f.raca), o = {}
+  for (const a of ATR) {
+    let v = (f.base[a] || 10) + (r.bonus[a] || 0)
+    if (f.raca === 'half-elf' && f.meio.includes(a)) v += 1
+    for (const [lv, x] of Object.entries(f.asi)) if (+lv <= f.nivel && x.a) v += x.a[a] || 0
+    o[a] = Math.min(v, Math.max(20, f.base[a] || 0))
+  }
+  return o
+}
+function profArma(f, w) {
+  if (!w) return false
+  const c = cls(f.classe)
+  const pid = { 'crossbow-light': 'crossbows-light', 'crossbow-heavy': 'crossbows-heavy', 'crossbow-hand': 'hand-crossbows' }[w.id] || w.id + 's'
+  if (c.profs.includes(w.cat + '-weapons') || c.profs.includes(pid)) return true
+  const b = rac(f.raca).base
+  if (b === 'dwarf' && ['battleaxe', 'handaxe', 'light-hammer', 'warhammer'].includes(w.id)) return true
+  if (f.raca === 'high-elf' && ['longsword', 'shortsword', 'shortbow', 'longbow'].includes(w.id)) return true
+  return false
+}
+function profArmadura(f, id) {
+  const a = armad(id), c = cls(f.classe)
+  if (!a) return false
+  if (a.cat === 'shield') return c.profs.includes('shields')
+  if (a.cat === 'heavy' && f.sub === 'life') return true
+  return c.profs.includes(a.cat + '-armor') || c.profs.includes('all-armor')
+}
+function calc(f) {
+  const c = cls(f.classe), r = rac(f.raca), lv = f.nivel, L = c.L[lv - 1]
+  const A = atrTotal(f), M = {}; for (const a of ATR) M[a] = md(A[a])
+  const prof = L.p, feats = featsAte(f), temFeat = (x) => feats.includes(x)
+  const opc = Object.values(f.opc).flat()
+  const per = todasPericias(f)
+  // PV
+  let pvMax = c.hd + M.con
+  f.pvG.slice(0, lv - 1).forEach((g) => (pvMax += Math.max(1, g + M.con)))
+  if (f.raca === 'hill-dwarf') pvMax += lv
+  if (temFeat('draconic-resilience')) pvMax += lv
+  pvMax = Math.max(1, pvMax + (+f.pvBonus || 0))
+  // CA
+  const arm = f.eq.armadura ? armad(f.eq.armadura) : null
+  const temEscudo = f.eq.escudo && f.itens.some((i) => i.k === 'a:shield')
+  let ca, caNota
+  if (arm) { ca = arm.b + (arm.dex ? (arm.max ? Math.min(arm.max, M.dex) : M.dex) : 0); caNota = nm('ar', arm.id) }
+  else if (f.classe === 'barbarian') { ca = 10 + M.dex + M.con; caNota = nm('fe', 'barbarian-unarmored-defense') }
+  else if (f.classe === 'monk' && !temEscudo) { ca = 10 + M.dex + M.wis; caNota = nm('fe', 'monk-unarmored-defense') }
+  else if (temFeat('draconic-resilience')) { ca = 13 + M.dex; caNota = nm('fe', 'draconic-resilience') }
+  else { ca = 10 + M.dex; caNota = '' }
+  if (temEscudo) { ca += 2; caNota += (caNota ? ' + ' : '') + t('escudo') }
+  if (arm && opc.some((o) => /fighting-style-defense$/.test(o))) ca += 1
+  // deslocamento
+  let desl = r.speed
+  if (f.classe === 'monk' && !arm && !temEscudo) desl += L.x?.unarmored_movement || 0
+  if (f.classe === 'barbarian' && lv >= 5 && arm?.cat !== 'heavy') desl += 10
+  // perícias
+  const pericias = R.skills.map((s) => {
+    const p = per.has(s.id), e = p && f.esp.includes(s.id)
+    let v = M[s.ab] + (e ? prof * 2 : p ? prof : (f.classe === 'bard' && lv >= 2 ? Math.floor(prof / 2) : 0))
+    return { id: s.id, ab: s.ab, v, p, e }
+  })
+  const percep = 10 + pericias.find((s) => s.id === 'perception').v
+  // ataques
+  const ataques = []
+  const vistos = new Set()
+  for (const it of f.itens) {
+    if (!it.k?.startsWith('w:')) continue
+    const w = arma(it.k.slice(2)); if (!w || vistos.has(w.id)) continue
+    vistos.add(w.id)
+    const ranged = w.rg === 'Ranged', fin = w.pr.includes('finesse')
+    const monge = f.classe === 'monk' && (w.id === 'shortsword' || (w.cat === 'simple' && !ranged && !w.pr.includes('two-handed') && !w.pr.includes('heavy')))
+    let atr = ranged ? 'dex' : 'str'
+    if (fin || monge) atr = M.dex > M.str ? 'dex' : 'str'
+    const pf = profArma(f, w)
+    let bon = M[atr] + (pf ? prof : 0) + (ranged && opc.some((o) => /archery$/.test(o)) ? 2 : 0)
+    let dado = w.d
+    if (monge && L.x?.ma) { const [a1, b1] = L.x.ma.split('d'); const [a2, b2] = w.d.split('d'); if (+b1 > +b2) dado = L.x.ma }
+    let dmg = M[atr] + (!ranged && !w.pr.includes('two-handed') && opc.some((o) => /dueling$/.test(o)) ? 2 : 0)
+    const props = w.pr.filter((p) => p !== 'monk').map((p) => nm('pr', p)).concat(w.r && ranged ? [w.r[0] + '/' + w.r[1] + ' ft'] : [])
+    ataques.push({ id: w.id, n: nm('we', w.id), bon, dado, dmg, tipo: nm('da', w.t), props: props.join(' · '), pf })
+  }
+  const desD = f.classe === 'monk' && L.x?.ma ? L.x.ma : null
+  ataques.push({ id: 'unarmed', n: t('desarmado'), bon: Math.max(M.str, desD ? M.dex : -9) + prof, dado: desD, dmg: desD ? Math.max(M.str, M.dex) : 1 + M.str, tipo: nm('da', 'bludgeoning'), props: '' })
+  // magia
+  const rm = regraMagia(f)
+  let mag = null
+  if (rm) {
+    const mo = M[rm.ab]
+    mag = { ...rm, cd: 8 + prof + mo, atq: prof + mo, slots: L.s || [], dom: magiasDominio(f) }
+  }
+  // recursos
+  const rec = []
+  const add = (id, nome, max, desc, curto) => max > 0 && rec.push({ id, nome, max, desc, curto })
+  const x = L.x || {}
+  if (f.classe === 'barbarian') add('rage', nm('fe', 'rage'), lv >= 20 ? 99 : x.rage_count, '+' + x.rage_damage_bonus + ' ' + t('danoR'), false)
+  if (f.classe === 'bard') add('bardic', nm('fe', 'bardic-inspiration-d6'.replace('d6', 'd' + (x.bardic_inspiration_die || 6))) || 'Inspiração', Math.max(1, M.cha), 'd' + (x.bardic_inspiration_die || 6), lv >= 5)
+  if (x.channel_divinity_charges) add('cd', nm('fe', f.classe === 'cleric' ? 'channel-divinity-1-rest' : 'channel-divinity'), x.channel_divinity_charges, '', true)
+  if (f.classe === 'paladin' && lv >= 3) add('cd', nm('fe', 'channel-divinity'), 1, '', true)
+  if (f.classe === 'druid' && lv >= 2) add('ws', nm('fe', 'wild-shape-cr-1-4-or-below-no-flying-or-swim-speed'), lv >= 20 ? 99 : 2, '', true)
+  if (f.classe === 'fighter') { add('sw', nm('fe', 'second-wind'), 1, '1d10+' + lv, true); add('as', nm('fe', 'action-surge-1-use'), x.action_surges, '', true) }
+  if (f.classe === 'fighter' && lv >= 9) add('ind', nm('fe', 'indomitable-1-use'), lv >= 17 ? 3 : lv >= 13 ? 2 : 1, '', false)
+  if (x.ki_points) add('ki', nm('fe', 'ki'), x.ki_points, 'CD ' + (8 + prof + M.wis), true)
+  if (x.sorcery_points) add('sp', nm('fe', 'font-of-magic'), x.sorcery_points, '', false)
+  if (f.classe === 'paladin') { add('loh', nm('fe', 'lay-on-hands'), lv * 5, '', false); add('ds', nm('fe', 'divine-sense'), 1 + M.cha, '', false) }
+  if (f.classe === 'wizard') add('ar', nm('fe', 'arcane-recovery'), 1, '', false)
+  return { A, M, prof, pvMax, ca, caNota, desl, ini: M.dex, pericias, percep, ataques, mag, rec, feats, c, r, saves: c.saves }
+}
+
+// ============================================================ desenho da ficha
+const ICONES = {
+  pasta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+}
+function corDe(f) { return f.visual.cor || CORES[f.classe] || '#ff8a3d' }
+function aplicaVisual(f) {
+  const b = document.body
+  b.style.setProperty('--cor', corDe(f))
+  if (!f.visual.tema) Object.assign(f.visual, { tema: 'lunar', canto: 'redondo', fundo: 'estrelas' }) // fichas antigas
+  b.className = 't-' + f.visual.tema + ' f-' + (f.visual.fundo || 'estrelas') + ' ' + (f.visual.canto === 'redondo' ? 'redondo' : 'cortes') + (f.visual.neon !== false ? ' neon' : '')
+  if (f.visual.fundo === 'imagem' && f.visual.img) b.style.setProperty('--img', 'url(' + f.visual.img + ')')
+}
+function nomeClasse(f) { return nm('cl', f.classe) + ' ' + f.nivel }
+function nomeSub(f) { return f.subNome || (f.sub ? nm('sc', f.sub) : '') }
+
+function desenhaFicha() {
+  const f = atual(); if (!f) return
+  const k = calc(f)
+  if (f.pv.a == null || f.pv.a > k.pvMax) f.pv.a = k.pvMax
+  aplicaVisual(f)
+  const pvPct = Math.max(0, Math.min(100, (f.pv.a / k.pvMax) * 100))
+  const nomeTopo = f.nome || t('semNome')
+  const retrato = f.visual.retrato ? `style="background-image:url(${f.visual.retrato})"` : ''
+  const abas = ['pericias', 'ataques', ...(k.mag ? ['magias'] : []), 'tracos', 'itens', 'notas']
+  if (!abas.includes(ui.aba)) ui.aba = 'pericias'
+  const abaNome = { pericias: 'abaPericias', ataques: 'abaAtaques', magias: 'abaMagias', tracos: 'abaTracos', itens: 'abaItens', notas: 'abaNotas' }
+  document.getElementById('app').innerHTML = `
+  <header class="topo">
+    <div class="topo-ret" data-a="retrato" ${retrato}>${f.visual.retrato ? '' : esc((f.nome || '?')[0])}</div>
+    <h1>${esc(nomeTopo)}</h1>
+    <button class="ico" data-a="lista" aria-label="${t('minhasFichas')}">${ICONES.pasta}</button>
+    <button class="ico" data-a="menu" aria-label="${t('menu')}">${ICONES.menu}</button>
+  </header>
+  <main class="folha">
+    <div class="cab">
+      <button class="foto" data-a="retrato" aria-label="${t('fotoPerso')}" ${retrato}>${f.visual.retrato ? '' : `<b>+</b><small>${t('fotoPerso')}</small>`}</button>
+      <div class="cab-d">
+        <div class="chips">
+          <button class="chip" data-a="nomeDlg">${esc(f.nome || t('nome'))}</button>
+          <button class="chip" data-a="subir">${f.criado ? esc(nomeClasse(f)) : t('nivel')}</button>
+        </div>
+        <div class="faixa" style="margin:0">
+          <button class="tag" data-a="img">🖼 ${t('fotoFundo')}</button>
+          ${f.visual.img && f.visual.fundo === 'imagem' ? `<button class="tag" data-a="tirarFundo">${t('tirarFundo')}</button>` : ''}
+        </div>
+      </div>
+    </div>
+    <div class="linha1">
+      <button class="caixa lateral" data-a="rolar" data-r="ini"><b>${t('iniciativa')}</b><strong>${sg(k.ini)}</strong></button>
+      <button class="caixa pv ${f.pv.a <= 0 && f.criado ? 'caido' : ''}" data-a="pvDlg"><b>${t('pv')}</b><strong>${f.pv.a}</strong>${f.pv.t ? `<span class="temp">+${f.pv.t}</span>` : ''}<div class="barra"><i style="width:${pvPct}%"></i></div><small>${t('maximo')} ${k.pvMax}</small></button>
+      <div class="caixa lateral"><b>${t('desl')}</b><strong>${idioma === 'en' ? k.desl : String(Math.round(k.desl * 0.3 * 10) / 10).replace('.', ',')}</strong><small>${idioma === 'en' ? 'ft' : 'm · ' + k.desl + ' ft'}</small></div>
+    </div>
+    <div class="grupo">
+      <div class="linha2">
+        <button class="caixa" data-a="descanso" data-t="curto"><b>${t('dv')}</b><strong>${f.nivel - f.dvU}d${k.c.hd}</strong><small>${f.dvU ? f.nivel + 'd' + k.c.hd + ' ' + t('maximo') : '&nbsp;'}</small></button>
+        <div class="caixa"><b>${t('ca')}</b><strong>${k.ca}</strong><small>${k.caNota ? esc(k.caNota) : '&nbsp;'}</small></div>
+        <div class="caixa"><b>${t('prof')}</b><strong>${sg(k.prof)}</strong><small>&nbsp;</small></div>
+      </div>
+    </div>
+    <div class="grupo">
+      <div class="atrs">${ATR.map((a) => {
+        const sv = k.M[a] + (k.saves.includes(a) ? k.prof : 0)
+        return `<div class="atr"><button data-a="rolar" data-r="at:${a}"><h3>${esc(nm('ab', a))}</h3>
+          <span>${t('valor')}</span><span>${t('mod')}</span><span>${t('salv')}</span>
+          <strong>${k.A[a]}</strong><strong class="m">${sg(k.M[a])}</strong></button>
+          <button data-a="rolar" data-r="sv:${a}"><strong class="sv ${k.saves.includes(a) ? 'prof' : ''}">${sg(sv)}</strong></button></div>`
+      }).join('')}</div>
+    </div>
+    <div class="faixa">
+      <button class="tag ${f.insp ? 'on' : ''}" data-a="insp">✦ ${t('inspiracao')}</button>
+      <span class="tag">${t('percPassiva')} <b>${k.percep}</b></span>
+      ${nomeSub(f) ? `<span class="tag">${esc(nomeSub(f))}</span>` : ''}
+      <span class="tag">${esc(nm('ra', f.raca))}</span>
+    </div>
+    <nav class="abas">${abas.map((a) => `<button class="${ui.aba === a ? 'on' : ''}" data-a="aba" data-v="${a}">${t(abaNome[a])}</button>`).join('')}</nav>
+    ${desenhaAba(f, k)}
+    <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr<br>${t('rodape')}</p>
+  </main>`
+}
+function desenhaAba(f, k) {
+  if (ui.aba === 'pericias') return `<section class="painel"><h2>${t('abaPericias')}</h2><div class="lst">${k.pericias.map((s) =>
+    `<button class="it" data-a="rolar" data-r="pe:${s.id}"><i class="bol ${s.e ? 'e' : s.p ? 'p' : ''}"></i><span class="nm">${esc(nm('sk', s.id))} <small>${ab3(s.ab)}</small></span><span class="vl">${sg(s.v)}</span></button>`).join('')}</div></section>`
+  if (ui.aba === 'ataques') return `<section class="painel"><h2>${t('abaAtaques')}</h2><div class="lst">${k.ataques.map((a, i) =>
+    `<button class="it" data-a="rolar" data-r="ak:${i}"><span class="nm">${esc(a.n)}<small>${esc((a.dado ? a.dado + sg(a.dmg) : a.dmg) + ' ' + a.tipo)}${a.props ? ' · ' + esc(a.props) : ''}${a.pf === false ? ' · ' + t('semProf') : ''}</small></span><span class="vl c">${sg(a.bon)}</span></button>`).join('')}</div></section>
+    ${desenhaRecursos(f, k)}`
+  if (ui.aba === 'magias') return desenhaMagias(f, k)
+  if (ui.aba === 'tracos') return desenhaRecursos(f, k) + desenhaTracos(f, k)
+  if (ui.aba === 'itens') return desenhaItens(f, k)
+  return desenhaNotas(f, k)
+}
+function bolas(id, max, usados, tipo) {
+  if (max > 12) return `<div class="contador"><button data-a="${tipo}" data-id="${id}" data-d="1" aria-label="-">−</button><output>${max - usados}/${max}</output><button data-a="${tipo}" data-id="${id}" data-d="-1" aria-label="+">+</button></div>`
+  return `<div class="bolas">${Array.from({ length: max }, (_, i) => `<button class="${i < max - usados ? '' : 'g'}" data-a="${tipo}" data-id="${id}" data-i="${i}" aria-label="${i + 1}"></button>`).join('')}</div>`
+}
+function desenhaRecursos(f, k) {
+  if (!k.rec.length) return ''
+  return `<section class="painel"><h2>${t('recursos')}</h2><div class="recs">${k.rec.map((r) => `<div class="rec"><span>${esc(r.nome)}<small>${esc(r.desc)}${r.desc ? ' · ' : ''}${r.curto ? t('descCurto') : t('descLongo')}</small></span>${r.max >= 99 ? '<b>∞</b>' : bolas(r.id, r.max, Math.min(r.max, f.rec[r.id] || 0), 'rec')}</div>`).join('')}</div></section>`
+}
+function desenhaTracos(f, k) {
+  const r = rac(f.raca)
+  const rt = r.traits.map((x) => tr(nm('tr', x), ds('tr', x), nm('ra', f.raca)))
+  const visto = new Set(), ct = []
+  for (let i = 1; i <= f.nivel; i++) {
+    const s = k.c.subs.find((x) => x.id === f.sub)
+    for (const fid of [...k.c.L[i - 1].f, ...((s && s.lv[i]) || [])]) {
+      if (visto.has(fid) || /^ability-score-improvement/.test(fid) || /^(domain-spells|circle-spells)/.test(fid)) continue
+      visto.add(fid)
+      let nome = nm('fe', fid)
+      const esc2 = f.opc[fid]
+      ct.push(tr(nome, ds('fe', fid), t('nivel') + ' ' + i))
+      if (esc2) for (const o of esc2) ct.push(tr('↳ ' + nm('fe', o), ds('fe', o), ''))
+    }
+    const a = f.asi[i]
+    if (a?.talento) ct.push(tr(t('talento') + ': ' + a.talento, '', t('nivel') + ' ' + i))
+  }
+  const bg = f.bg === 'acolyte' ? tr(nm('bg', 'acolyte'), ds('bg', 'acolyte'), t('antecedente')) : (f.bgNome ? tr(f.bgNome, '', t('antecedente')) : '')
+  return `<section class="painel"><h2>${esc(nm('cl', f.classe))}${nomeSub(f) ? ' · ' + esc(nomeSub(f)) : ''}</h2>${ct.join('')}</section>
+  <section class="painel"><h2>${esc(nm('ra', f.raca))}</h2>${rt.join('')}${bg}</section>`
+}
+function tr(nome, desc, extra) { return `<details class="tr"><summary>${esc(nome)}<small>${esc(extra)}</small></summary>${desc ? `<p>${esc(desc)}</p>` : ''}</details>` }
+function desenhaMagias(f, k) {
+  const m = k.mag
+  const slots = m.slots.map((n, i) => (n ? `<div class="slot"><b>${t('nv')} ${i + 1}</b>${bolas(i, n, Math.min(n, f.slotU[i] || 0), 'slot')}</div>` : '')).join('')
+  const ids = [...new Set([...f.mag.c, ...(m.tipo === 'k' ? f.mag.k : m.tipo === 'w' ? f.mag.k : f.mag.p), ...m.dom])]
+  const porNv = {}
+  for (const id of ids) { const s = spl(id); if (s) (porNv[s[1]] = porNv[s[1]] || []).push(s) }
+  const lista = Object.keys(porNv).sort((a, b) => a - b).map((nv) => `<div class="mg-nv">${+nv ? t('nivelN', { n: nv }) : t('truques')}</div>
+    ${porNv[nv].sort((a, b) => nm('sp', a[0]).localeCompare(nm('sp', b[0]))).map((s) => {
+      const dom = m.dom.includes(s[0]), prep = m.tipo === 'w' && f.mag.p.includes(s[0])
+      return `<button class="it" data-a="magia" data-id="${s[0]}"><span class="nm">${esc(nm('sp', s[0]))}<small>${esc(trad(s[4]))} · ${esc(trad(s[5]))}${s[8] ? ' · ' + t('conc') : ''}${s[9] ? ' · ' + t('ritual') : ''}</small></span>${dom ? `<span class="prep">${t('dominio')}</span>` : prep ? `<span class="prep">${t('preparadas')}</span>` : ''}</button>`
+    }).join('')}`).join('')
+  return `<section class="painel"><h2>${t('abaMagias')}<small>${esc(nm('ab', m.ab))}</small></h2>
+    <div class="mag-topo"><div class="caixa"><b>${t('cd')}</b><strong>${m.cd}</strong></div><div class="caixa"><b>${t('ataqueMag')}</b><strong>${sg(m.atq)}</strong></div><div class="caixa"><b>${t('atributoMag')}</b><strong>${ab3(m.ab)}</strong></div></div>
+    ${slots ? `<div class="slots">${slots}</div>` : ''}
+    <button class="bt pri" style="width:100%" data-a="gerMag">${t('gerenciarMag')}</button>
+    ${lista || `<p class="nota">${t('semMagias')}</p>`}</section>`
+}
+function nomeItem(it) {
+  if (it.n) return it.n
+  const [tp, id] = it.k.split(':')
+  if (tp === 'w') return nm('we', id)
+  if (tp === 'a') return nm('ar', id)
+  return (ITENS[id] || [id])[LI()]
+}
+function desenhaItens(f, k) {
+  const arms = f.itens.filter((i) => i.k?.startsWith('a:') && i.k !== 'a:shield')
+  return `<section class="painel"><h2>${t('abaItens')}</h2>
+    <div class="campo"><span>${t('vestindo')}</span><select class="sel" data-in="armadura"><option value="">${t('nenhuma')}</option>${arms.map((i) => `<option value="${i.k.slice(2)}" ${f.eq.armadura === i.k.slice(2) ? 'selected' : ''}>${esc(nomeItem(i))}</option>`).join('')}</select></div>
+    ${f.itens.some((i) => i.k === 'a:shield') ? `<button class="op cx" role="checkbox" aria-checked="${!!f.eq.escudo}" data-a="escudo"><i class="bola"></i><span class="nm">${t('escudo')} (+2 ${t('ca')})</span></button>` : ''}
+    <div class="lst" style="margin-top:8px">${f.itens.map((i) => `<div class="it"><span class="nm">${esc(nomeItem(i))}</span>
+      <button class="mini" data-a="qtd" data-id="${i.id}" data-d="-1" aria-label="-">−</button><span class="qtd">${i.q}</span><button class="mini" data-a="qtd" data-id="${i.id}" data-d="1" aria-label="+">+</button></div>`).join('')}</div>
+    <div class="campo" style="margin-top:12px"><span>${t('addItem')}</span><input class="ent" id="novoItem" placeholder="${t('nomeItem')}" data-enter="addItem"></div>
+    <select class="sel" data-in="addLivro"><option value="">${t('addArma')}</option>
+      <optgroup label="${t('armas')}">${R.weapons.map((w) => `<option value="w:${w.id}">${esc(nm('we', w.id))}</option>`).join('')}</optgroup>
+      <optgroup label="${t('armaduras')}">${R.armor.map((a) => `<option value="a:${a.id}">${esc(nm('ar', a.id))}</option>`).join('')}</optgroup></select>
+  </section>
+  <section class="painel"><h2>${t('moedas')}</h2><div class="moedas">${['pc', 'pp', 'pe', 'po', 'pl'].map((m, i) => `<label>${['PC', 'PP', 'PE', 'PO', 'PL'][i]}<input class="ent" type="number" inputmode="numeric" id="moeda-${m}" data-in="moeda:${m}" value="${f.moedas[m] || 0}"></label>`).join('')}</div></section>`
+}
+function desenhaNotas(f, k) {
+  const r = rac(f.raca), c = k.c
+  const profNome = (p) => (PROF_NOMES[p] ? PROF_NOMES[p][LI()] : TX['to:' + p] ? nm('to', p) : arma(p.replace(/s$/, '')) ? nm('we', p.replace(/s$/, '')) : p === 'crossbows-light' ? nm('we', 'crossbow-light') : p === 'hand-crossbows' ? nm('we', 'crossbow-hand') : nm('to', p))
+  const arm = c.profs.filter((p) => /armor|shields/.test(p)).concat(f.sub === 'life' ? ['heavy-armor'] : [])
+  const wep = c.profs.filter((p) => !/armor|shields/.test(p) && (/weapons$/.test(p) || arma(p.replace(/s$/, '')) || /crossbows/.test(p)))
+  const tools = c.profs.filter((p) => !arm.includes(p) && !wep.includes(p))
+  const extra = f.raca === 'human' || f.raca === 'high-elf' || f.raca === 'half-elf' ? 1 : 0
+  const nExtra = extra + (f.bg === 'acolyte' ? 2 : 0)
+  return `<section class="painel"><h2>${t('profs')}</h2>
+    <p><b>${t('armaduras')}:</b> ${esc(arm.map(profNome).join(', ') || '—')}<br><b>${t('armas')}:</b> ${esc(wep.map(profNome).join(', ') || '—')}${tools.length ? `<br><b>${t('ferramentas')}:</b> ${esc(tools.map(profNome).join(', '))}` : ''}<br>
+    <b>${t('idiomas')}:</b> ${esc(r.langs.map((l) => nm('la', l)).join(', '))}${nExtra ? ` + ${nExtra} ${t('aEscolha')}` : ''}</p>
+    <div class="campo"><span>${t('idiomasExtra')}</span><input class="ent" id="n-idiomas" data-in="nota:idiomas" value="${esc(f.notas.idiomas)}"></div></section>
+  <section class="painel"><h2>${t('abaNotas')}</h2>
+    <div class="campo"><span>${t('alinhamento')}</span><select class="sel" data-in="alin"><option value="">—</option>${Object.keys(TX).filter((x) => x.startsWith('al:')).map((x) => `<option value="${x.slice(3)}" ${f.alin === x.slice(3) ? 'selected' : ''}>${esc(TX[x][0])}</option>`).join('')}</select></div>
+    ${['aparencia', 'personalidade', 'historia', 'notas'].map((n) => `<div class="campo"><span>${t(n)}</span><textarea class="ent" id="n-${n}" data-in="nota:${n}">${esc(f.notas[n])}</textarea></div>`).join('')}</section>`
+}
+
+// ============================================================ janelas
+// Cada janela é um objeto { passos?, titulo, dica, corpo(), botoes() }. ui.dlg guarda { tipo, i, dados }.
+const op = (sel, nome, sub, extra, attrs = '', cx = false, oc = '', dis = false) =>
+  `<button class="op ${cx ? 'cx' : ''}" role="${cx ? 'checkbox' : 'radio'}" aria-checked="${!!sel}" ${attrs} ${oc ? `style="--oc:${oc}"` : ''} ${dis ? 'disabled' : ''}><i class="bola"></i><span class="nm">${esc(nome)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>${extra ? `<span class="ex">${esc(extra)}</span>` : ''}</button>`
+// "1 action", "30 feet", "Up to 1 minute"... em PT/ES (pés viram metros)
+const TERMOS = [
+  [/(\d+) bonus actions?/i, ['$1 ação bônus', '$1 acción adicional']], [/(\d+) actions?/i, ['$1 ação', '$1 acción']], [/(\d+) reactions?/i, ['$1 reação', '$1 reacción']],
+  [/Up to /i, ['Até ', 'Hasta ']], [/Instantaneous/i, ['Instantânea', 'Instantáneo']], [/Until dispelled or triggered/i, ['Até ser dissipada ou ativada', 'Hasta disiparse o activarse']],
+  [/Until dispelled/i, ['Até ser dissipada', 'Hasta disiparse']], [/Special/i, ['Especial', 'Especial']], [/Self/i, ['Pessoal', 'Personal']], [/Touch/i, ['Toque', 'Toque']],
+  [/Sight/i, ['Visão', 'Vista']], [/Unlimited/i, ['Ilimitado', 'Ilimitado']], [/(\d+) rounds?/i, ['$1 rodada(s)', '$1 asalto(s)']], [/(\d+) minutes?/i, ['$1 minuto(s)', '$1 minuto(s)']],
+  [/(\d+) hours?/i, ['$1 hora(s)', '$1 hora(s)']], [/(\d+) days?/i, ['$1 dia(s)', '$1 día(s)']], [/(\d+) miles?/i, ['$1 milha(s)', '$1 milla(s)']],
+  [/(\d+) (feet|foot)/i, (m, n) => String(Math.round(+n * 0.3 * 10) / 10).replace('.', ',') + ' m'],
+]
+function trad(s) {
+  if (idioma === 'en' || !s) return s
+  let o = s
+  for (const [re, v] of TERMOS) o = o.replace(new RegExp(re.source, 'gi'), typeof v === 'function' ? v : v[idioma === 'pt' ? 0 : 1])
+  return o
+}
+const curto = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s)
+const bonusTxt = (b) => Object.entries(b).map(([a, v]) => sg(v) + ' ' + ab3(a)).join(' ')
+
+const CRIAR = {
+  raca: {
+    t: 'cRaca', d: 'cRacaD', corpo: (f) => `<div class="ops">${R.races.map((r) => op(f.raca === r.id, nm('ra', r.id), '', r.id === 'half-elf' ? sg(2) + ' ' + ab3('cha') + ' +1 +1' : bonusTxt(r.bonus), `data-a="set" data-k="raca" data-v="${r.id}"`)).join('')}</div>
+      <p class="nota">${esc(ds('ra', f.raca) || ds('ra', rac(f.raca).base))}</p>`,
+  },
+  classe: {
+    t: 'cClasse', d: 'cClasseD', corpo: (f) => `<div class="ops">${R.classes.map((c) => op(f.classe === c.id, nm('cl', c.id), f.classe === c.id ? ds('cl', c.id) : '', 'd' + c.hd, `data-a="set" data-k="classe" data-v="${c.id}"`, false, CORES[c.id])).join('')}</div>`,
+  },
+  sub: {
+    t: 'cSub', d: 'cSubD', se: (f) => cls(f.classe).subLvl <= f.nivel || opcoesPendentes(f).length > 0,
+    corpo: (f) => corpoSubOpcoes(f, 1, f.nivel),
+  },
+  atr: { t: 'cAtr', d: 'cAtrD', corpo: (f) => corpoAtributos(f) },
+  per: { t: 'cPer', d: 'cPerD', corpo: (f) => corpoPericias(f) },
+  eq: {
+    t: 'cEq', d: 'cEqD', corpo: (f) => {
+      const k = KITS[f.classe]
+      const nomeOp = (o) => o.map((cd) => { if (cd === 's') return t('escudo'); const [a, q] = cd.split('*'); return (q ? q + '× ' : '') + nomeItem({ k: a }) }).join(' + ')
+      return k.g.map((grp, gi) => `<div class="grp-t">• ${gi + 1}</div><div class="ops">${grp.map((o, oi) => op((f.eq.g[gi] || 0) === oi, nomeOp(o), o.every((c) => podeUsar(f, c)) ? '' : t('semProf'), '', `data-a="eq" data-g="${gi}" data-v="${oi}"`)).join('')}</div>`).join('') +
+        `<p class="nota"><b>${t('fixo')}:</b> ${esc(k.f.concat(f.bg === 'acolyte' ? BG_ITENS : []).map((c) => nomeOp([c])).join(', ') || '—')}</p>`
+    },
+  },
+  mag: { t: 'cMag', d: 'cMagD', se: (f) => !!regraMagia(f) && (regraMagia(f).truques || regraMagia(f).n), corpo: (f) => corpoMagias(f, false) },
+  nome: {
+    t: 'cNome', d: 'cNomeD', corpo: (f) => `<div class="campo"><span>${t('nome')}</span><input class="ent" id="c-nome" data-in="nome" value="${esc(f.nome)}" autocomplete="off" data-enter="prox"></div>
+      <button class="bt" style="width:100%" data-a="sortear">🎲 ${t('sortear')}</button>
+      <div class="seg" style="margin-top:8px"><button data-a="retrato">${f.visual.retrato ? '✓ ' : '+ '}${t('fotoPerso')}</button><button data-a="img">${f.visual.img ? '✓ ' : '+ '}${t('fotoFundo')}</button></div>
+      <div class="campo" style="margin-top:12px"><span>${t('alinhamento')}</span><select class="sel" data-in="alin"><option value="">—</option>${Object.keys(TX).filter((x) => x.startsWith('al:')).map((x) => `<option value="${x.slice(3)}" ${f.alin === x.slice(3) ? 'selected' : ''}>${esc(TX[x][0])}</option>`).join('')}</select></div>`,
+  },
+}
+function passosCriar(f) { return Object.keys(CRIAR).filter((k) => !CRIAR[k].se || CRIAR[k].se(f)) }
+
+function corpoSubOpcoes(f, desde, ate) {
+  const c = cls(f.classe)
+  let h = ''
+  if (c.subLvl >= desde && c.subLvl <= ate) {
+    h += `<div class="grp-t">${esc(nm('cl', f.classe))}</div><div class="ops">${c.subs.map((s) => op(f.sub === s.id && !f.subNome, nm('sc', s.id), '', '', `data-a="sub" data-v="${s.id}"`)).join('')}
+      ${op(!!f.subNome || f.sub === '_', t('outraSub'), '', '', 'data-a="sub" data-v="_"')}</div>
+      ${f.sub === '_' ? `<div class="campo" style="margin-top:8px"><input class="ent" id="c-subnome" data-in="subNome" value="${esc(f.subNome)}" placeholder="${t('outraSub')}"></div>` : ''}`
+  }
+  for (const o of opcoesPendentes(f, ate, desde)) {
+    const sel = f.opc[o.fid] || []
+    h += `<div class="grp-t"><span>${esc(nm('fe', o.fid))}</span><span class="${sel.length === o.n ? 'ok' : 'falta'}">${sel.length}/${o.n}</span></div><div class="ops">${o.ops.map((x) => op(sel.includes(x), nm('fe', x), ds('fe', x), '', `data-a="opc" data-f="${o.fid}" data-v="${x}" data-n="${o.n}"`, o.n > 1, '', !sel.includes(x) && sel.length >= o.n && o.n > 1)).join('')}</div>`
+  }
+  return h || `<p class="nota">—</p>`
+}
+function corpoAtributos(f) {
+  const r = rac(f.raca), A = atrTotal(f)
+  const met = ['padrao', 'compra', 'rolar', 'livre']
+  let h = `<div class="seg">${met.map((m) => `<button class="${f.metodo === m ? 'on' : ''}" data-a="metodo" data-v="${m}">${t(m)}</button>`).join('')}</div>`
+  if (f.metodo === 'compra') {
+    const custo = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }
+    const gasto = ATR.reduce((s, a) => s + (custo[f.base[a]] ?? 0), 0)
+    h += `<p class="nota" style="margin:0 0 10px">${t('pontosRest')}: <b>${27 - gasto}</b> / 27</p>`
+  }
+  if (f.metodo === 'rolar') h += `<button class="bt" style="width:100%;margin-bottom:10px" data-a="rolarAtr">🎲 ${t('rolarDeNovo')}</button>`
+  const valores = f.metodo === 'padrao' ? [15, 14, 13, 12, 10, 8] : f.metodo === 'rolar' ? [...f.rolados].sort((a, b) => b - a) : null
+  h += `<div class="atr-ed">${ATR.map((a) => {
+    let ctl
+    if (valores) ctl = `<select class="sel" data-in="troca:${a}" id="atr-${a}">${valores.map((v, i) => `<option value="${i}" ${f.base[a] === v && valorIdx(f, a, valores) === i ? 'selected' : ''}>${v}</option>`).join('')}</select>`
+    else if (f.metodo === 'compra') ctl = `<div class="passo-n"><button data-a="pt" data-k="${a}" data-d="-1" ${f.base[a] <= 8 ? 'disabled' : ''} aria-label="-">−</button><output>${f.base[a]}</output><button data-a="pt" data-k="${a}" data-d="1" ${f.base[a] >= 15 ? 'disabled' : ''} aria-label="+">+</button></div>`
+    else ctl = `<input class="ent" type="number" inputmode="numeric" min="1" max="30" id="atr-${a}" data-in="livre:${a}" value="${f.base[a]}">`
+    const bon = (r.bonus[a] || 0) + (f.raca === 'half-elf' && f.meio.includes(a) ? 1 : 0)
+    return `<label><span class="n">${esc(nm('ab', a))}</span>${ctl}<span class="tot">${A[a]}<small>${sg(md(A[a]))}</small></span>${bon ? `<span class="nota" style="margin:0">${sg(bon)}</span>` : ''}</label>`
+  }).join('')}</div>`
+  if (f.raca === 'half-elf') h += `<div class="grp-t" style="margin-top:14px"><span>${t('meioElfo')}</span><span class="${f.meio.length === 2 ? 'ok' : 'falta'}">${f.meio.length}/2</span></div><div class="seg">${ATR.filter((a) => a !== 'cha').map((a) => `<button class="${f.meio.includes(a) ? 'on' : ''}" data-a="meio" data-v="${a}">${ab3(a)}</button>`).join('')}</div>`
+  h += `<p class="nota"><b>${t('bonusRaca')}:</b> ${esc(nm('ra', f.raca))} ${f.raca === 'half-elf' ? sg(2) + ' ' + ab3('cha') + ' +1 +1' : bonusTxt(r.bonus)}</p>`
+  return h
+}
+// qual posição da lista (padrão/rolado) cada atributo está usando — lida com valores repetidos
+function valorIdx(f, a, valores) {
+  const usados = new Set()
+  for (const b of ATR) {
+    const i = valores.findIndex((v, j) => v === f.base[b] && !usados.has(j))
+    usados.add(i)
+    if (b === a) return i
+  }
+  return -1
+}
+function corpoPericias(f) {
+  const c = cls(f.classe)
+  const fixas = perFixas(f)
+  let h = `<div class="grp-t">${t('antecedente')}</div><div class="seg"><button class="${f.bg === 'acolyte' ? 'on' : ''}" data-a="bg" data-v="acolyte">${esc(nm('bg', 'acolyte'))}</button><button class="${f.bg === 'custom' ? 'on' : ''}" data-a="bg" data-v="custom">${t('bgCustom')}</button></div>`
+  if (f.bg === 'custom') {
+    h += `<div class="campo"><input class="ent" id="c-bgnome" data-in="bgNome" value="${esc(f.bgNome)}" placeholder="${t('bgNome')}"></div>
+    <div class="grp-t"><span>${t('doBg')}</span><span class="${f.bgPer.length === 2 ? 'ok' : 'falta'}">${f.bgPer.length}/2</span></div>
+    <div class="ops">${R.skills.map((s) => op(f.bgPer.includes(s.id), nm('sk', s.id), '', ab3(s.ab), `data-a="bgPer" data-v="${s.id}"`, true, '', !f.bgPer.includes(s.id) && f.bgPer.length >= 2)).join('')}</div>`
+  } else h += `<p class="nota" style="margin-top:0">${t('doBg')}: <b>${esc(nm('sk', 'insight'))}, ${esc(nm('sk', 'religion'))}</b></p>`
+  if (f.raca === 'half-elf') {
+    h += `<div class="grp-t"><span>${t('daRaca')} · ${esc(nm('ra', 'half-elf'))}</span><span class="${f.racaPer.length === 2 ? 'ok' : 'falta'}">${f.racaPer.length}/2</span></div>
+    <div class="ops">${R.skills.map((s) => op(f.racaPer.includes(s.id), nm('sk', s.id), '', ab3(s.ab), `data-a="racaPer" data-v="${s.id}"`, true, '', !f.racaPer.includes(s.id) && f.racaPer.length >= 2)).join('')}</div>`
+  } else if (fixas.size && (f.raca === 'half-orc' || rac(f.raca).base === 'elf')) h += `<p class="nota" style="margin-top:0">${t('daRaca')}: <b>${esc(nm('sk', f.raca === 'half-orc' ? 'intimidation' : 'perception'))}</b></p>`
+  h += `<div class="grp-t"><span>${t('daClasse')} · ${t('escolhaN', { n: c.sk.n })}</span><span class="${f.per.length === c.sk.n ? 'ok' : 'falta'}">${f.per.length}/${c.sk.n}</span></div>
+    <div class="ops">${c.sk.from.map((s) => { const fx = fixas.has(s); return op(f.per.includes(s) || fx, nm('sk', s), fx ? t('doBg') : '', ab3(R.skills.find((x) => x.id === s).ab), `data-a="per" data-v="${s}"`, true, '', fx || (!f.per.includes(s) && f.per.length >= c.sk.n)) }).join('')}</div>`
+  return h + corpoEsp(f)
+}
+function corpoEsp(f) {
+  const ne = totalEsp(f)
+  if (!ne) return ''
+  return `<div class="grp-t"><span>${t('especialista')}</span><span class="${f.esp.length === ne ? 'ok' : 'falta'}">${f.esp.length}/${ne}</span></div>
+    <div class="ops">${[...todasPericias(f)].map((s) => op(f.esp.includes(s), nm('sk', s), '', '', `data-a="esp" data-v="${s}" data-n="${ne}"`, true, '', !f.esp.includes(s) && f.esp.length >= ne)).join('')}</div>`
+}
+// lista de escolha de magias (criação, subir nível e gerenciar)
+function corpoMagias(f, gerenciar, filtro = '') {
+  const r = regraMagia(f)
+  if (!r) return ''
+  const q = filtro.toLowerCase()
+  const dom = new Set(magiasDominio(f))
+  const linha = (s, alvo, n, sel) => op(sel.includes(s[0]) || dom.has(s[0]), nm('sp', s[0]), curto(ds('sp', s[0]), 150), s[1] ? t('nv') + ' ' + s[1] : '', `data-a="mg" data-l="${alvo}" data-v="${s[0]}" data-n="${n}"`, true, '', dom.has(s[0]) || (!sel.includes(s[0]) && sel.length >= n))
+  const filtra = (l) => (q ? l.filter((s) => nm('sp', s[0]).toLowerCase().includes(q)) : l)
+  let h = gerenciar ? `<input class="ent busca" id="busca-mag" placeholder="${t('buscar')}" data-in="buscaMag" value="${esc(filtro)}">` : ''
+  if (r.truques) {
+    const cant = R.spells.filter((s) => s[1] === 0 && s[2].includes(f.classe)).sort((a, b) => nm('sp', a[0]).localeCompare(nm('sp', b[0])))
+    h += `<div class="grp-t"><span>${t('truques')}</span><span class="${f.mag.c.length === r.truques ? 'ok' : 'falta'}">${f.mag.c.length}/${r.truques}</span></div><div class="ops">${filtra(cant).map((s) => linha(s, 'c', r.truques, f.mag.c)).join('')}</div>`
+  }
+  if (r.max) {
+    const lst = listaClasse(f, r.max).sort((a, b) => a[1] - b[1] || nm('sp', a[0]).localeCompare(nm('sp', b[0])))
+    const alvo = r.tipo === 'p' ? 'p' : 'k', sel = f.mag[alvo]
+    h += `<div class="grp-t"><span>${r.tipo === 'k' ? t('conhecidas') : r.tipo === 'w' ? t('grimorio') : t('preparadas')}</span><span class="${sel.length === r.n ? 'ok' : 'falta'}">${sel.length}/${r.n}</span></div><div class="ops">${filtra(lst).map((s) => linha(s, alvo, r.n, sel)).join('')}</div>`
+    if (r.tipo === 'w' && gerenciar) {
+      const book = lst.filter((s) => f.mag.k.includes(s[0]))
+      h += `<div class="grp-t"><span>${t('preparadas')}</span><span class="${f.mag.p.length <= r.prep ? 'ok' : 'falta'}">${f.mag.p.length}/${r.prep}</span></div><div class="ops">${filtra(book).map((s) => linha(s, 'p', r.prep, f.mag.p)).join('')}</div>`
+    }
+  }
+  return h
+}
+
+// ---------- montagem e controle das janelas
+function janela({ passos, i, titulo, dica, corpo, botoes, menu }) {
+  return `<div class="veu" data-a="fora"><div class="jan ${menu ? 'menu' : ''}" role="dialog" aria-modal="true" aria-labelledby="jan-t">
+    <div class="jan-cab">${passos ? `<div class="passos">${Array.from({ length: passos }, (_, j) => `<i class="${j < i ? 'f' : j === i ? 'a' : ''}"></i>`).join('')}</div>` : ''}
+    <h2 id="jan-t">${esc(titulo)}</h2>${dica ? `<p>${esc(dica)}</p>` : ''}</div>
+    <div class="jan-corpo">${corpo}</div>${botoes ? `<div class="jan-pe">${botoes}</div>` : ''}</div></div>`
+}
+function desenhaJanela() {
+  const el = document.getElementById('dlg')
+  const corpoAntes = el.querySelector('.jan-corpo')
+  const rolagem = corpoAntes ? corpoAntes.scrollTop : 0
+  const foco = document.activeElement?.id
+  const D = ui.dlg, f = atual()
+  if (!D || !f) { el.innerHTML = ''; return }
+  let h = ''
+  if (D.tipo === 'criar') {
+    const ps = passosCriar(f)
+    if (D.i >= ps.length) D.i = ps.length - 1
+    if (D.fim) {
+      h = janela({ titulo: t('concluirQ'), corpo: `<div class="resumo"><strong>${esc(f.nome || t('semNome'))}</strong><span>${esc(nm('ra', f.raca))} · ${esc(nm('cl', f.classe))} ${f.nivel}${nomeSub(f) ? ' · ' + esc(nomeSub(f)) : ''}<br>${esc(f.bg === 'acolyte' ? nm('bg', 'acolyte') : f.bgNome || t('bgCustom'))}</span></div>`,
+        botoes: `<button class="bt" data-a="cFimVoltar">${t('voltar')}</button><span class="esp"></span><button class="bt pri" data-a="cConcluir">✦ ${t('concluir')}</button>` })
+    } else {
+      const P = CRIAR[ps[D.i]]
+      const ultimo = D.i === ps.length - 1
+      h = janela({ passos: ps.length, i: D.i, titulo: t(P.t), dica: t(P.d), corpo: P.corpo(f),
+        botoes: `<button class="bt" data-a="cVoltar">${t('voltar')}</button><span class="esp"></span>${ultimo ? '' : `<button class="bt link" data-a="cPular">${t('pular')}</button>`}<button class="bt pri" data-a="cProx">${ultimo ? t('pronto') : t('proximo') + ' →'}</button>` })
+    }
+  } else if (D.tipo === 'subir') h = janelaSubir(f, D)
+  else if (JANELAS[D.tipo]) h = JANELAS[D.tipo](f, D)
+  el.innerHTML = h
+  if (el._d === D) el.firstElementChild?.classList.add('sem-anim') // só anima quando a janela abre
+  el._d = D
+  const corpo = el.querySelector('.jan-corpo')
+  if (corpo) corpo.scrollTop = rolagem
+  if (foco && document.getElementById(foco)) { const e = document.getElementById(foco); e.focus(); if (e.setSelectionRange && e.type === 'text') e.setSelectionRange(e.value.length, e.value.length) }
+}
+
+// ---------- subir de nível
+function passosSubir(f, D) {
+  const c = cls(f.classe), n = f.nivel + 1, ps = ['conf', 'pv']
+  if (c.L[n - 1].a !== c.L[n - 2].a) ps.push('asi')
+  const g = { ...f, nivel: n, sub: f.sub || (c.subLvl === n ? c.subs[0].id : '') }
+  if (c.subLvl === n || opcoesPendentes(g, n, n).length) ps.push('sub')
+  if (totalEsp(g) > totalEsp(f)) ps.push('esp')
+  const r0 = regraMagia(f), r1 = regraMagia(g)
+  if (r1 && ((r1.truques || 0) > (r0?.truques || 0) || (r1.tipo !== 'p' && r1.n > (r0?.n || 0)))) ps.push('mag')
+  return ps
+}
+function janelaSubir(f, D) {
+  const c = cls(f.classe), n = f.nivel + 1, ps = D.ps, id = ps[D.i]
+  const g = D.g
+  const bt = (ult) => `<button class="bt" data-a="${D.i ? 'sVoltar' : 'fechar'}">${D.i ? t('voltar') : t('cancelar')}</button><span class="esp"></span><button class="bt pri" data-a="sProx">${ult ? t('aplicar') : t('proximo') + ' →'}</button>`
+  const ult = D.i === ps.length - 1
+  if (id === 'conf') {
+    const novas = featsAte(g, n).filter((x) => !featsAte(f).includes(x) && !/^ability-score/.test(x)).map((x) => nm('fe', x))
+    return janela({ passos: ps.length, i: D.i, titulo: t('subirQ', { n: f.nome || t('semNome') }), corpo: `<div class="ops">${op(true, nm('cl', f.classe) + ' ' + f.nivel + ' → ' + n, '', '', '')}${op(false, 'Multiclasse', t('multiAviso'), '', '', false, '', true)}</div>
+      ${novas.length ? `<div class="grp-t">${t('novidades')}</div><p class="nota" style="margin:0">${esc(novas.join(' · '))}</p>` : ''}`, botoes: bt(ult) })
+  }
+  if (id === 'pv') {
+    const k = calc(f), mo = md(atrTotal(g).con), extra = (f.raca === 'hill-dwarf' ? 1 : 0) + (featsAte(g).includes('draconic-resilience') ? 1 : 0)
+    const v = D.pv ?? Math.floor(c.hd / 2) + 1
+    return janela({ passos: ps.length, i: D.i, titulo: t('pvT'), corpo: `<div class="grande"><div class="dupla"><div><span>${t('atual')}</span><strong>${k.pvMax}</strong></div><div><span>${t('proxNivel')}</span><strong>${k.pvMax + Math.max(1, v + mo) + extra}</strong></div></div></div>
+      <div class="grande"><strong style="color:var(--txt)">${v}</strong><span>d${c.hd} ${t('dado')}</span></div>
+      <div class="trio"><button class="${D.pvm === 'max' ? 'on' : ''}" data-a="sPv" data-v="max">${t('max')}</button><button class="${(D.pvm || 'media') === 'media' ? 'on' : ''}" data-a="sPv" data-v="media">${t('media')}</button><button class="${D.pvm === 'rolar' ? 'on' : ''}" data-a="sPv" data-v="rolar">🎲 ${t('rolar')}</button></div>
+      <p class="nota">${t('modCon')}: <b>${sg(mo)}</b>${extra ? ' · +' + extra : ''}</p>`, botoes: bt(ult) })
+  }
+  if (id === 'asi') {
+    const a = D.asi || { a: {} }
+    const sel = Object.keys(a.a || {})
+    const A = atrTotal(f)
+    return janela({ passos: ps.length, i: D.i, titulo: t('asiT'), dica: t('asiD'), corpo: `<div class="ops">${ATR.map((x) => op(sel.includes(x), nm('ab', x), '', A[x] + ' (' + sg(md(A[x])) + ')' + (sel.includes(x) ? ' → ' + Math.min(20, A[x] + a.a[x]) : ''), `data-a="sAsi" data-v="${x}"`, true, '', A[x] >= 20 || (!sel.includes(x) && sel.length >= 2))).join('')}</div>
+      <div class="grp-t">${t('talento')}</div><input class="ent" id="s-talento" data-in="sTalento" placeholder="${t('nomeTalento')}" value="${esc(a.talento || '')}">`, botoes: bt(ult) })
+  }
+  if (id === 'sub') return janela({ passos: ps.length, i: D.i, titulo: t('cSub'), corpo: corpoSubOpcoes(g, n, n), botoes: bt(ult) })
+  if (id === 'esp') return janela({ passos: ps.length, i: D.i, titulo: t('especialista'), corpo: corpoEsp(g), botoes: bt(ult) })
+  if (id === 'mag') return janela({ passos: ps.length, i: D.i, titulo: t('novasMagias'), corpo: corpoMagias(g, false), botoes: bt(ult) })
+  return ''
+}
+function aplicarSubir(f, D) {
+  const g = D.g
+  f.hist = (f.hist || []).slice(-4).concat([JSON.stringify({ ...f, hist: [] })])
+  const c = cls(f.classe)
+  const mod = D.pvm || 'media'
+  f.pvG[f.nivel - 1] = mod === 'max' ? c.hd : mod === 'rolar' ? D.pv : Math.floor(c.hd / 2) + 1
+  if (D.ps.includes('asi')) f.asi[f.nivel + 1] = D.asi || { a: {} }
+  f.sub = g.sub; f.subNome = g.subNome; f.opc = g.opc; f.esp = g.esp; f.mag = g.mag
+  const antes = calc(f).pvMax
+  f.nivel += 1
+  const depois = calc(f).pvMax
+  f.pv.a = Math.min(depois, (f.pv.a ?? antes) + (depois - antes))
+}
+
+// ---------- outras janelas
+const JANELAS = {
+  menu: (f) => janela({ titulo: f.nome || t('semNome'), menu: true, corpo: `<div class="ops">${[
+    ['subir', t('subirNivel')], ['descanso" data-t="curto', t('descCurto')], ['descanso" data-t="longo', t('descLongo')], ['visual', t('personalizar')], ['export', t('exportar')],
+    ...(f.hist?.length ? [['desfazer', t('desfazerNivel')]] : []), ['refazer', t('editarCriacao')], ['nova', t('novaFicha')], ['apagarQ', t('apagar')],
+  ].map(([a, n]) => `<button class="op" data-a="${a}"><i class="bola"></i><span class="nm">${n}</span></button>`).join('')}</div>
+    <div class="grp-t">${t('idioma')}</div><div class="seg">${['pt', 'en', 'es'].map((l) => `<button class="${idioma === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l.toUpperCase()}</button>`).join('')}</div>`,
+    botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
+  lista: () => janela({ titulo: t('minhasFichas'), corpo: `<div class="ops">${fichas.filter((x) => x.criado || x.id === atualId).map((x) => op(x.id === atualId, x.nome || t('semNome'), nm('ra', x.raca) + ' · ' + nm('cl', x.classe) + ' ' + x.nivel, '', `data-a="abrir" data-v="${x.id}"`, false, x.visual.cor || CORES[x.classe])).join('')}</div>`,
+    botoes: `<button class="bt" data-a="nova">+ ${t('novaFicha')}</button><span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
+  nomeDlg: (f) => janela({ titulo: t('nome'), corpo: `<input class="ent" id="d-nome" data-in="nome" value="${esc(f.nome)}" autocomplete="off" data-enter="fechar">`, botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
+  pvDlg: (f, D) => {
+    const k = calc(f)
+    return janela({ titulo: t('pvT'), corpo: `<div class="grande"><div class="dupla"><div><span>${t('atual')}</span><strong>${f.pv.a}</strong></div><div><span>${t('maximo')}</span><strong style="color:var(--txt)">${k.pvMax}</strong></div></div>${f.pv.t ? `<span>${t('temp')} +${f.pv.t}</span>` : ''}</div>
+      <div class="campo"><span>${t('quanto')}</span><input class="ent" type="number" inputmode="numeric" id="pv-qtd" data-in="pvQtd" value="${D.q || ''}" placeholder="0"></div>
+      <div class="danos"><button class="bt d" data-a="pvMudar" data-v="d">− ${t('dano')}</button><button class="bt c" data-a="pvMudar" data-v="c">+ ${t('cura')}</button><button class="bt t" data-a="pvMudar" data-v="t">${t('temp')}</button></div>
+      ${f.pv.a <= 0 ? `<div class="grp-t" style="margin-top:14px">${t('salvMorte')}</div><div class="morte"><div>${t('sucesso')} ${bolas('s', 3, 3 - f.morte.s, 'morte')}</div><div>${t('falha')} ${bolas('f', 3, 3 - f.morte.f, 'morte')}</div></div>` : ''}
+      <div class="campo" style="margin-top:14px"><span>${t('ajustarMax')}</span><input class="ent" type="number" inputmode="numeric" id="pv-bonus" data-in="pvBonus" value="${f.pvBonus || 0}"></div>`,
+      botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` })
+  },
+  descanso: (f, D) => {
+    const k = calc(f)
+    if (D.t === 'longo') return janela({ titulo: t('descLongo'), dica: t('longoD'), corpo: '', botoes: `<button class="bt" data-a="fechar">${t('cancelar')}</button><span class="esp"></span><button class="bt pri" data-a="longo">${t('aplicar')}</button>` })
+    return janela({ titulo: t('descCurto'), dica: t('curtoD'), corpo: `<div class="grande"><div class="dupla"><div><span>${t('pv')}</span><strong>${f.pv.a}/${k.pvMax}</strong></div><div><span>${t('dv')}</span><strong style="color:var(--txt)">${f.nivel - f.dvU}</strong></div></div></div>
+      <button class="bt" style="width:100%" data-a="gastarDv" ${f.nivel - f.dvU <= 0 || f.pv.a >= k.pvMax ? 'disabled' : ''}>🎲 ${t('gastarDado', { d: 'd' + k.c.hd + sg(k.M.con) })}</button>
+      ${D.log ? `<p class="nota">${esc(D.log)}</p>` : ''}`, botoes: `<button class="bt" data-a="fechar">${t('cancelar')}</button><span class="esp"></span><button class="bt pri" data-a="curto">${t('aplicar')}</button>` })
+  },
+  magia: (f, D) => {
+    const s = spl(D.id)
+    return janela({ titulo: nm('sp', s[0]), dica: (s[1] ? t('nivelN', { n: s[1] }) : t('truque')) + ' · ' + nm('sc', s[3]) + (s[9] ? ' · ' + t('ritual') : ''), corpo: `<p class="nota" style="margin-top:0"><b>${t('tempo')}:</b> ${esc(trad(s[4]))}<br><b>${t('alcance')}:</b> ${esc(trad(s[5]))}<br><b>${t('comp')}:</b> ${esc(s[6])}<br><b>${t('duracao')}:</b> ${esc(trad(s[7]))}${s[8] ? ' (' + t('conc') + ')' : ''}</p><p>${esc(ds('sp', s[0]))}</p>`,
+      botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('fechar')}</button>` })
+  },
+  gerMag: (f, D) => janela({ titulo: t('gerenciarMag'), corpo: corpoMagias(f, true, D.q || ''), botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
+  visual: (f) => {
+    const cores = Object.values(CORES).concat(['#e6e4de'])
+    return janela({ titulo: t('personalizar'), corpo: `<div class="grp-t">${t('corDestaque')}</div>
+      <div class="cores">${cores.map((c) => `<button class="${corDe(f) === c && f.visual.cor ? 'on' : ''}" style="--c:${c}" data-a="vis" data-k="cor" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>
+      <div class="seg" style="margin-top:6px"><button class="${!f.visual.cor ? 'on' : ''}" data-a="vis" data-k="cor" data-v="">${t('corClasse')}</button><label class="bt" style="display:grid;place-items:center;min-height:42px;padding:0">🎨 <input type="color" id="v-cor" data-in="visCor" value="${corDe(f)}" style="position:absolute;opacity:0;width:1px"></label></div>
+      <div class="grp-t">${t('tema')}</div><div class="seg">${['lunar', 'pergaminho', 'neon'].map((x) => `<button class="${(f.visual.tema || 'lunar') === x ? 'on' : ''}" data-a="tema" data-v="${x}">${t('tema_' + x)}</button>`).join('')}</div>
+      <div class="grp-t">${t('estiloCaixas')}</div><div class="seg"><button class="${f.visual.canto !== 'redondo' ? 'on' : ''}" data-a="vis" data-k="canto" data-v="corte">${t('cortado')}</button><button class="${f.visual.canto === 'redondo' ? 'on' : ''}" data-a="vis" data-k="canto" data-v="redondo">${t('arredondado')}</button></div>
+      <div class="grp-t">${t('fundo')}</div><div class="seg">${['grade', 'estrelas', 'liso', 'imagem'].map((x) => `<button class="${(f.visual.fundo || 'grade') === x ? 'on' : ''}" data-a="${x === 'imagem' ? 'img' : 'vis'}" data-k="fundo" data-v="${x}">${t(x)}</button>`).join('')}</div>
+      <div class="grp-t">${t('brilho')}</div><div class="seg"><button class="${f.visual.neon !== false ? 'on' : ''}" data-a="vis" data-k="neon" data-v="1">${t('ligado')}</button><button class="${f.visual.neon === false ? 'on' : ''}" data-a="vis" data-k="neon" data-v="0">${t('desligado')}</button></div>
+      <div class="grp-t">${t('retrato')}</div><div class="seg"><button data-a="retrato">${t('escolherImg')}</button>${f.visual.retrato ? `<button data-a="vis" data-k="retrato" data-v="">${t('tirar')}</button>` : ''}</div>`,
+      botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` })
+  },
+  export: (f, D) => janela({ titulo: t('exportar'), dica: t('exportD'), corpo: `<textarea class="ent" id="exp-txt" data-in="expTxt" style="min-height:90px;font:12px ui-monospace,monospace">${esc(D.txt ?? JSON.stringify({ ...f, hist: [] }))}</textarea>
+      ${D.msg ? `<p class="nota">${esc(D.msg)}</p>` : ''}
+      <div class="grp-t">${t('baixarComo')}</div>
+      <div class="seg">${['png', 'jpg', 'gif', 'json'].map((x) => `<button data-a="baixarF" data-v="${x}">${x.toUpperCase()}</button>`).join('')}</div>
+      ${D.gerando ? `<p class="nota">${t('gerando')}</p>` : ''}
+      <div class="grp-t">${t('ou')}</div>
+      <div class="seg"><button data-a="copiar">${t('copiar')}</button></div>
+      <div class="seg"><button data-a="importar">${t('importar')}</button><button data-a="abrirJson">${t('abrirArquivo')}</button></div>`,
+    botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
+  apagarQ: (f) => janela({ titulo: t('apagar'), dica: t('apagarQ', { n: f.nome || t('semNome') }), corpo: '', botoes: `<button class="bt" data-a="fechar">${t('cancelar')}</button><span class="esp"></span><button class="bt perigo" data-a="apagar">${t('apagar')}</button>` }),
+  refazer: () => janela({ titulo: t('editarCriacao'), dica: t('refazerQ'), corpo: '', botoes: `<button class="bt" data-a="fechar">${t('cancelar')}</button><span class="esp"></span><button class="bt pri" data-a="refazerSim">${t('aplicar')}</button>` }),
+}
+
+// ============================================================ rolagens
+let ultimaRol = null
+function rolar(cfg, modo = '') {
+  ultimaRol = cfg
+  const a = d(20), b = d(20)
+  const nat = modo === 'v' ? Math.max(a, b) : modo === 'd' ? Math.min(a, b) : a
+  const total = nat + cfg.bon
+  let txt = (modo ? `[${a}, ${b}] → ` : '') + nat + ' ' + sg(cfg.bon) + ' = ' + total
+  let dano = ''
+  if (cfg.dado) {
+    const crit = nat === 20
+    const [q, f] = cfg.dado.split('d').map(Number)
+    let s = 0; const rs = []
+    for (let i = 0; i < q * (crit ? 2 : 1); i++) { const x = d(f); rs.push(x); s += x }
+    dano = ` · ${t('danoR')} ${(crit ? q * 2 : q) + 'd' + f}${sg(cfg.dmg)} = ${s + cfg.dmg}`
+  } else if (cfg.dmgFixo != null) dano = ` · ${t('danoR')} ${cfg.dmgFixo}`
+  document.getElementById('rol').innerHTML = `<div class="rol" role="status"><div class="tt ${nat === 20 ? 'crit' : nat === 1 ? 'fal' : ''}">${total}</div>
+    <div class="tx"><b>${esc(cfg.nome)}${nat === 20 ? ' · ' + t('critico') : ''}</b><span>${esc(txt + dano)}</span></div>
+    <div class="vd"><button data-a="rolModo" data-v="v">${t('vant')}</button><button data-a="rolModo" data-v="d">${t('desv')}</button></div></div>`
+  clearTimeout(rolar.tm); rolar.tm = setTimeout(() => (document.getElementById('rol').innerHTML = ''), 9000)
+}
+function cfgRol(f, r) {
+  const k = calc(f)
+  const [tp, id] = r.split(':')
+  if (r === 'ini') return { nome: t('iniciativa'), bon: k.ini }
+  if (tp === 'at') return { nome: nm('ab', id) + ' · ' + t('teste'), bon: k.M[id] }
+  if (tp === 'sv') return { nome: nm('ab', id) + ' · ' + t('salvaguarda'), bon: k.M[id] + (k.saves.includes(id) ? k.prof : 0) }
+  if (tp === 'pe') { const s = k.pericias.find((x) => x.id === id); return { nome: nm('sk', id), bon: s.v } }
+  if (tp === 'ak') { const a = k.ataques[+id]; return { nome: a.n + ' · ' + t('ataque'), bon: a.bon, dado: a.dado, dmg: a.dmg, dmgFixo: a.dado ? null : a.dmg } }
+}
+
+// ============================================================ ações
+const ACOES = {
+  fora: (e) => { if (e.target.classList.contains('veu') && ui.dlg?.tipo !== 'criar') fechar() },
+  fechar: () => fechar(),
+  menu: () => abrir({ tipo: 'menu' }), lista: () => abrir({ tipo: 'lista' }), nomeDlg: () => abrir({ tipo: 'nomeDlg' }), pvDlg: () => abrir({ tipo: 'pvDlg' }),
+  visual: () => abrir({ tipo: 'visual' }), export: () => abrir({ tipo: 'export' }), apagarQ: () => abrir({ tipo: 'apagarQ' }), refazer: () => abrir({ tipo: 'refazer' }),
+  descanso: (e, ds2) => abrir({ tipo: 'descanso', t: ds2.t }),
+  gerMag: () => abrir({ tipo: 'gerMag' }), magia: (e, ds2) => abrir({ tipo: 'magia', id: ds2.id }),
+  aba: (e, ds2) => { ui.aba = ds2.v; render() },
+  insp: (f) => { f.insp = !f.insp },
+  rolar: (e, ds2, f) => rolar(cfgRol(f, ds2.r)),
+  rolModo: (e, ds2) => ultimaRol && rolar(ultimaRol, ds2.v),
+  idioma: (e, ds2) => trocarIdioma(ds2.v),
+  abrir: (e, ds2) => { atualId = ds2.v; fechar() },
+  nova: () => { const f = novaFicha(); fichas.push(f); atualId = f.id; ui.dlg = { tipo: 'criar', i: 0 } },
+  apagar: (e, ds2, f) => { fichas = fichas.filter((x) => x.id !== f.id); atualId = fichas[0]?.id; if (!atualId) ACOES.nova(); else fechar() },
+  refazerSim: (e, ds2, f) => { const n = novaFicha(); n.id = f.id; n.nome = f.nome; n.visual = f.visual; n.notas = f.notas; n.criado = true; Object.assign(f, n); ui.dlg = { tipo: 'criar', i: 0 } },
+  desfazer: (e, ds2, f) => { const h = f.hist.pop(); if (h) { const o = JSON.parse(h); o.hist = f.hist; Object.assign(f, o) } fechar() },
+  // criação
+  set: (e, ds2, f) => { f[ds2.k] = ds2.v; sugerirTudo(f) },
+  sub: (e, ds2, f) => { f.sub = ds2.v; if (ds2.v !== '_') f.subNome = ''; if (ui.dlg?.tipo !== 'subir') { sugerirOpcoes(f); sugerirMagias(f) } },
+  opc: (e, ds2, f) => { const n = +ds2.n, l = f.opc[ds2.f] || []; f.opc[ds2.f] = n === 1 ? [ds2.v] : l.includes(ds2.v) ? l.filter((x) => x !== ds2.v) : l.concat(ds2.v).slice(0, n) },
+  metodo: (e, ds2, f) => { f.metodo = ds2.v; if (ds2.v === 'rolar' && !f.rolados.length) rolarAtrs(f); if (ds2.v === 'padrao' || ds2.v === 'compra') f.base = { ...SUG_ATR[f.classe] }; if (ds2.v === 'rolar') distribuir(f, f.rolados); afterAtr(f) },
+  rolarAtr: (e, ds2, f) => { rolarAtrs(f); distribuir(f, f.rolados); afterAtr(f) },
+  pt: (e, ds2, f) => { const custo = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }; const v = f.base[ds2.k] + +ds2.d; if (v < 8 || v > 15) return; const g = ATR.reduce((s, a) => s + custo[a === ds2.k ? v : f.base[a]], 0); if (g > 27) return; f.base[ds2.k] = v; afterAtr(f) },
+  meio: (e, ds2, f) => { f.meio = f.meio.includes(ds2.v) ? f.meio.filter((x) => x !== ds2.v) : f.meio.concat(ds2.v).slice(-2) },
+  bg: (e, ds2, f) => { f.bg = ds2.v; sugerirPericias(f); aplicarEquip(f) },
+  bgPer: (e, ds2, f) => { f.bgPer = f.bgPer.includes(ds2.v) ? f.bgPer.filter((x) => x !== ds2.v) : f.bgPer.concat(ds2.v).slice(0, 2); f.per = f.per.filter((p) => !perFixas(f).has(p)); sugerirEsp(f) },
+  racaPer: (e, ds2, f) => { f.racaPer = f.racaPer.includes(ds2.v) ? f.racaPer.filter((x) => x !== ds2.v) : f.racaPer.concat(ds2.v).slice(0, 2); f.per = f.per.filter((p) => !perFixas(f).has(p)); sugerirEsp(f) },
+  per: (e, ds2, f) => { const c = cls(f.classe); f.per = f.per.includes(ds2.v) ? f.per.filter((x) => x !== ds2.v) : f.per.concat(ds2.v).slice(0, c.sk.n); f.esp = f.esp.filter((p) => todasPericias(f).has(p)) },
+  esp: (e, ds2, f) => { const n = +ds2.n; f.esp = f.esp.includes(ds2.v) ? f.esp.filter((x) => x !== ds2.v) : f.esp.concat(ds2.v).slice(0, n) },
+  eq: (e, ds2, f) => { f.eq.g[ds2.g] = +ds2.v; aplicarEquip(f) },
+  mg: (e, ds2, f) => { const l = f.mag[ds2.l], n = +ds2.n; f.mag[ds2.l] = l.includes(ds2.v) ? l.filter((x) => x !== ds2.v) : l.length < n ? l.concat(ds2.v) : l; if (ds2.l === 'k' && f.classe === 'wizard') f.mag.p = f.mag.p.filter((x) => f.mag.k.includes(x)) },
+  sortear: (e, ds2, f) => { f.nome = pick(NOMES.a) + pick(NOMES.b) + pick(NOMES.c) },
+  cProx: (e, ds2, f) => { const ps = passosCriar(f); if (ui.dlg.i >= ps.length - 1) ui.dlg.fim = true; else ui.dlg.i++ },
+  cVoltar: (e, ds2, f) => {
+    if (ui.dlg.i > 0) { ui.dlg.i--; return }
+    if (f.criado) { ui.dlg = null; return } // refazendo uma ficha que já existia: fecha
+    const outra = fichas.find((x) => x.criado && x.id !== f.id)
+    if (outra) { fichas = fichas.filter((x) => x.id !== f.id); atualId = outra.id; ui.dlg = null }
+  },
+  cPular: (e, ds2, f) => { ui.dlg.i = passosCriar(f).length - 1 },
+  cFimVoltar: () => { ui.dlg.fim = false },
+  cConcluir: (e, ds2, f) => { f.criado = true; f.pv.a = null; ui.aba = 'pericias'; fechar() },
+  // subir de nível
+  subir: (e, ds2, f) => {
+    if (!f.criado) return
+    if (f.nivel >= 20) return
+    const g = JSON.parse(JSON.stringify({ ...f, hist: [] }))
+    g.nivel = f.nivel + 1
+    const c = cls(f.classe)
+    if (c.subLvl === g.nivel && !g.sub) g.sub = c.subs[0].id
+    // novas opções sugeridas
+    for (const o of opcoesPendentes(g, g.nivel, g.nivel)) {
+      const ant = g.opc[o.fid] || []
+      const sug = SUG_OPC[o.fid] && o.ops.includes(SUG_OPC[o.fid]) ? [SUG_OPC[o.fid]] : []
+      g.opc[o.fid] = ant.concat(sug, o.ops).filter((x, i, a) => a.indexOf(x) === i && o.ops.includes(x)).slice(0, o.n)
+    }
+    sugerirEsp(g)
+    // aumento de atributo pré-escolhido: +2 no principal (ou +1/+1 se ele já estiver em 19)
+    const D = { tipo: 'subir', i: 0, g }
+    if (c.L[g.nivel - 1].a !== c.L[g.nivel - 2].a) {
+      const A = atrTotal(f), ord = Object.entries(SUG_ATR[f.classe]).sort((a, b) => b[1] - a[1]).map((x) => x[0]).filter((a) => A[a] < 20)
+      D.asi = { a: ord.length ? (A[ord[0]] <= 18 ? { [ord[0]]: 2 } : { [ord[0]]: 1, ...(ord[1] ? { [ord[1]]: 1 } : {}) }) : {} }
+      g.asi[g.nivel] = D.asi
+    }
+    completarMagias(g)
+    D.ps = passosSubir(f, D)
+    ui.dlg = D
+  },
+  sVoltar: () => { ui.dlg.i-- },
+  sProx: (e, ds2, f) => { const D = ui.dlg; if (D.i < D.ps.length - 1) { D.i++; return } aplicarSubir(f, D); ui.dlg = null; avisar(t('subiu', { n: f.nivel })) },
+  sPv: (e, ds2, f) => { const D = ui.dlg, c = cls(f.classe); D.pvm = ds2.v; D.pv = ds2.v === 'max' ? c.hd : ds2.v === 'rolar' ? d(c.hd) : Math.floor(c.hd / 2) + 1 },
+  sAsi: (e, ds2) => {
+    const D = ui.dlg; const a = D.asi || { a: {} }; const sel = Object.keys(a.a)
+    if (sel.includes(ds2.v)) delete a.a[ds2.v]; else if (sel.length < 2) a.a[ds2.v] = 1
+    const ks = Object.keys(a.a); for (const k of ks) a.a[k] = ks.length === 1 ? 2 : 1
+    if (ks.length) delete a.talento
+    D.asi = a; D.g.asi[D.g.nivel] = a
+  },
+  // ficha
+  rec: (e, ds2, f) => { const r = calc(f).rec.find((x) => x.id === ds2.id); const u = Math.min(r.max, f.rec[ds2.id] || 0); f.rec[ds2.id] = ds2.d ? Math.max(0, Math.min(r.max, u + +ds2.d)) : alterna(u, r.max, +ds2.i) },
+  slot: (e, ds2, f) => { const i = +ds2.id, n = calc(f).mag.slots[i]; f.slotU[i] = alterna(Math.min(n, f.slotU[i] || 0), n, +ds2.i) },
+  morte: (e, ds2, f) => { const marcadas = f.morte[ds2.id]; f.morte[ds2.id] = 3 - alterna(3 - marcadas, 3, +ds2.i) },
+  pvMudar: (e, ds2, f) => {
+    const q = Math.abs(+ui.dlg.q || 0); if (!q) return
+    const k = calc(f)
+    if (ds2.v === 'd') { let r = q; if (f.pv.t) { const x = Math.min(f.pv.t, r); f.pv.t -= x; r -= x } f.pv.a = Math.max(0, f.pv.a - r) }
+    if (ds2.v === 'c') { if (f.pv.a <= 0) f.morte = { s: 0, f: 0 }; f.pv.a = Math.min(k.pvMax, f.pv.a + q) }
+    if (ds2.v === 't') f.pv.t = Math.max(f.pv.t, q)
+    ui.dlg.q = ''
+  },
+  gastarDv: (e, ds2, f) => { const k = calc(f); if (f.nivel - f.dvU <= 0) return; const r = d(k.c.hd), g = Math.max(0, r + k.M.con); f.dvU++; f.pv.a = Math.min(k.pvMax, f.pv.a + g); ui.dlg.log = `d${k.c.hd}: ${r} ${sg(k.M.con)} = +${g} ${t('pv')}` },
+  curto: (e, ds2, f) => { const k = calc(f); for (const r of k.rec) if (r.curto) f.rec[r.id] = 0; if (f.classe === 'warlock') f.slotU = [0, 0, 0, 0, 0, 0, 0, 0, 0]; fechar(); avisar(t('descansou')) },
+  longo: (e, ds2, f) => { const k = calc(f); f.pv.a = k.pvMax; f.pv.t = 0; f.rec = {}; f.slotU = [0, 0, 0, 0, 0, 0, 0, 0, 0]; f.dvU = Math.max(0, f.dvU - Math.max(1, Math.floor(f.nivel / 2))); f.morte = { s: 0, f: 0 }; fechar(); avisar(t('descansou')) },
+  escudo: (e, ds2, f) => { f.eq.escudo = !f.eq.escudo },
+  qtd: (e, ds2, f) => { const it = f.itens.find((x) => x.id === ds2.id); if (!it) return; it.q += +ds2.d; if (it.q <= 0) { f.itens = f.itens.filter((x) => x !== it); if (it.k === 'a:' + f.eq.armadura) f.eq.armadura = ''; if (it.k === 'a:shield') f.eq.escudo = false } },
+  addItem: (e, ds2, f) => { const el = document.getElementById('novoItem'); const v = el?.value.trim(); if (v) { f.itens.push({ n: v, q: 1, id: uid() }); el.value = '' } },
+  tirarFundo: (e, ds2, f) => { f.visual.img = ''; f.visual.fundo = { lunar: 'estrelas', pergaminho: 'liso', neon: 'grade' }[f.visual.tema || 'lunar'] },
+  tema: (e, ds2, f) => { Object.assign(f.visual, { tema: ds2.v, ...{ lunar: { canto: 'redondo', fundo: 'estrelas' }, pergaminho: { canto: 'redondo', fundo: 'liso' }, neon: { canto: 'corte', fundo: 'grade' } }[ds2.v] }) },
+  vis: (e, ds2, f) => { f.visual[ds2.k] = ds2.k === 'neon' ? ds2.v === '1' : ds2.v },
+  img: () => escolherArquivo('fundo'), retrato: () => escolherArquivo('retrato'), abrirJson: () => escolherArquivo('json'),
+  copiar: async () => { const v = document.getElementById('exp-txt').value; try { await navigator.clipboard.writeText(v); ui.dlg.msg = t('copiado') } catch (x) { document.getElementById('exp-txt').select(); document.execCommand?.('copy'); ui.dlg.msg = t('copiado') } render() },
+  baixarF: async (e, ds2) => {
+    const D = ui.dlg; D.gerando = true; D.msg = ''; desenhaJanela()
+    try { await window.FichaLunar.baixar(ds2.v); D.msg = t('baixado') } catch (x) { D.msg = x?.code === 'declined' ? '' : t('erroBaixar') + (x?.message ? ' (' + x.message + ')' : '') }
+    D.gerando = false; if (ui.dlg === D) desenhaJanela()
+  },
+  baixar: (e, ds2, f) => { try { const b = new Blob([JSON.stringify({ ...f, hist: [] }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (f.nome || 'ficha').replace(/[^\w\- ]+/g, '') + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (x) {} },
+  importar: () => importarTexto(document.getElementById('exp-txt').value),
+}
+function afterAtr(f) { sugerirMagias(f) }
+// bolinhas: 'usados' de 'max'; tocar numa cheia gasta uma, numa vazia devolve uma
+function alterna(usados, max, i) { return i < max - usados ? usados + 1 : Math.max(0, usados - 1) }
+function rolarAtrs(f) { f.rolados = Array.from({ length: 6 }, () => { const r = [d(6), d(6), d(6), d(6)].sort((a, b) => a - b); return r[1] + r[2] + r[3] }) }
+function importarTexto(txt) {
+  try {
+    const o = JSON.parse(txt)
+    if (!o || !o.classe || !cls(o.classe) || !o.raca || !rac(o.raca)) throw 0
+    const base = novaFicha()
+    const f = { ...base, ...o, id: uid(), criado: true, visual: { ...base.visual, ...(o.visual || {}) }, notas: { ...base.notas, ...(o.notas || {}) }, mag: { ...base.mag, ...(o.mag || {}) }, eq: { ...base.eq, ...(o.eq || {}) } }
+    fichas.push(f); atualId = f.id; fechar(); avisar(t('importOk'))
+  } catch (x) { ui.dlg.msg = t('importErro'); render() }
+}
+let alvoArquivo = ''
+function escolherArquivo(tipo) { alvoArquivo = tipo; const i = document.getElementById('arquivo'); i.accept = tipo === 'json' ? '.json,application/json' : 'image/*'; i.value = ''; i.click() }
+function reduzirImagem(file, lado, cb) {
+  const img = new Image(), url = URL.createObjectURL(file)
+  img.onload = () => {
+    const s = Math.min(1, lado / Math.max(img.width, img.height))
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s)
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+    URL.revokeObjectURL(url); cb(c.toDataURL('image/jpeg', 0.82))
+  }
+  img.src = url
+}
+function avisar(msg) {
+  document.getElementById('rol').innerHTML = `<div class="rol" role="status"><div class="tt">✦</div><div class="tx"><b>${esc(msg)}</b></div></div>`
+  clearTimeout(rolar.tm); rolar.tm = setTimeout(() => (document.getElementById('rol').innerHTML = ''), 2600)
+}
+function abrir(D) { ui.dlg = D; document.getElementById('rol').innerHTML = ''; render() }
+function fechar() { ui.dlg = null; render() }
+function render() { desenhaFicha(); desenhaJanela(); salvar() }
+
+// eventos (delegação)
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]')
+  if (!el || el.disabled) return
+  const a = el.dataset.a, fn = ACOES[a], f = atual()
+  if (a === 'fora' && e.target !== el) return
+  if (!fn) return
+  // na criação e no subir, as mudanças vão para a ficha certa
+  const alvo = ui.dlg?.tipo === 'subir' && ['sub', 'opc', 'esp', 'mg'].includes(a) ? ui.dlg.g : f
+  const r = fn(e, el.dataset, alvo)
+  if (r instanceof Promise) return
+  if (['rolar', 'rolModo', 'idioma', 'img', 'retrato', 'abrirJson', 'copiar', 'baixar', 'importar'].includes(a)) return
+  render()
+})
+document.addEventListener('input', (e) => {
+  const el = e.target, k = el.dataset.in, f = atual()
+  if (!k || !f) return
+  const [tp, sub] = k.split(':')
+  const v = el.value
+  const so = (fn) => { fn(); desenhaFicha(); salvar() }
+  if (tp === 'nome') return so(() => (f.nome = v))
+  if (tp === 'subNome') return so(() => ((ui.dlg?.tipo === 'subir' ? ui.dlg.g : f).subNome = v))
+  if (tp === 'bgNome') return so(() => (f.bgNome = v))
+  if (tp === 'nota') return so(() => (f.notas[sub] = v))
+  if (tp === 'moeda') return so(() => (f.moedas[sub] = +v || 0))
+  if (tp === 'pvQtd') { ui.dlg.q = v; return }
+  if (tp === 'pvBonus') return so(() => (f.pvBonus = +v || 0))
+  if (tp === 'sTalento') { ui.dlg.asi = v.trim() ? { talento: v, a: {} } : { a: {} }; desenhaJanela(); return }
+  if (tp === 'buscaMag') { ui.dlg.q = v; desenhaJanela(); return }
+  if (tp === 'expTxt') { ui.dlg.txt = v; return }
+  if (tp === 'livre') return so(() => { f.base[sub] = Math.max(1, Math.min(30, +v || 1)); afterAtr(f) })
+})
+document.addEventListener('change', (e) => {
+  const el = e.target, k = el.dataset.in, f = atual()
+  if (el.id === 'arquivo') {
+    const file = el.files[0]; if (!file || !f) return
+    if (alvoArquivo === 'json') { file.text().then(importarTexto); return }
+    reduzirImagem(file, alvoArquivo === 'retrato' ? 320 : 1100, (url) => { if (alvoArquivo === 'retrato') f.visual.retrato = url; else { f.visual.img = url; f.visual.fundo = 'imagem' } render() })
+    return
+  }
+  if (!k || !f) return
+  const [tp, sub] = k.split(':')
+  if (tp === 'troca') {
+    const valores = f.metodo === 'padrao' ? [15, 14, 13, 12, 10, 8] : [...f.rolados].sort((a, b) => b - a)
+    const i = +el.value, novo = valores[i], antigo = f.base[sub]
+    const outro = ATR.find((a) => a !== sub && valorIdx(f, a, valores) === i)
+    f.base[sub] = novo; if (outro) f.base[outro] = antigo
+    afterAtr(f); render(); return
+  }
+  if (tp === 'armadura') { f.eq.armadura = el.value; render(); return }
+  if (tp === 'alin') { f.alin = el.value; salvar(); return }
+  if (tp === 'visCor') { f.visual.cor = el.value; render(); return }
+  if (tp === 'addLivro') { if (el.value) { addItem(f, el.value, 1); if (el.value.startsWith('a:') && el.value !== 'a:shield' && !f.eq.armadura) f.eq.armadura = el.value.slice(2) } render(); return }
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && ui.dlg && ui.dlg.tipo !== 'criar') { fechar(); return }
+  if (e.key === 'Enter' && e.target.dataset?.enter) { e.preventDefault(); const a = e.target.dataset.enter; if (a === 'prox') ACOES.cProx(e, {}, atual()); else if (a === 'addItem') ACOES.addItem(e, {}, atual()); else fechar(); render() }
+})
+
+// ============================================================ idioma e início
+async function carregarTexto(l) {
+  const r = await fetch('texto-' + l + '.json'); TX = await r.json()
+}
+async function trocarIdioma(l) {
+  idioma = l; document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[l]
+  await carregarTexto(l); render()
+}
+async function iniciar() {
+  const salvo = carregarLocal()
+  idioma = salvo?.idioma || (/^es/.test(navigator.language) ? 'es' : /^en/.test(navigator.language) ? 'en' : 'pt')
+  document.getElementById('prog').textContent = t('carregando')
+  const [rr] = await Promise.all([fetch('regras.json').then((r) => r.json()), carregarTexto(idioma)])
+  R = rr
+  R.spellMap = {}; for (const s of R.spells) R.spellMap[s[0]] = s
+  if (salvo?.fichas?.length) {
+    fichas = salvo.fichas.filter((f) => f && cls(f.classe) && rac(f.raca))
+    atualId = fichas.some((f) => f.id === salvo.atualId) ? salvo.atualId : fichas[0]?.id
+    ui.aba = salvo.ui?.aba || 'pericias'
+    if (salvo.ui?.dlg && ['criar', 'subir'].includes(salvo.ui.dlg.tipo)) ui.dlg = salvo.ui.dlg
+  }
+  if (!fichas.length) ACOES.nova()
+  const f = atual()
+  if (f && !f.criado && !ui.dlg) ui.dlg = { tipo: 'criar', i: f.passo || 0 }
+  render()
+}
+window.FichaLunar = { atual, calc, t, nm, sg, nomeSub, ATR, idioma: () => idioma }
+iniciar().catch((e) => { document.getElementById('prog').textContent = 'Erro: ' + e.message })
+}
