@@ -30,6 +30,8 @@ No repositório: **Settings → Pages → Deploy from branch → `main` / `/docs
 | Imagem/GIF da ficha para baixar | `docs/exportar.js` |
 | Dados do SRD e traduções | `docs/regras.json`, `docs/texto-*.json` (gerados por `ferramentas/montar_dados.py`) |
 
+Termos de uso e privacidade: [TERMOS.md](TERMOS.md) (também dentro do site).
+
 A versão anterior do site está no ramo `versao-antiga`.
 
 ## Créditos

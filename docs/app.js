@@ -49,7 +49,13 @@ const UI = {
   menu: ['Menu', 'Menu', 'Menú'], subirNivel: ['Subir de nível', 'Level Up', 'Subir de nivel'], descCurto: ['Descanso curto', 'Short Rest', 'Descanso corto'], descLongo: ['Descanso longo', 'Long Rest', 'Descanso largo'],
   personalizar: ['Personalizar visual', 'Customize look', 'Personalizar aspecto'], exportar: ['Baixar / Importar', 'Download / Import', 'Descargar / Importar'],
   salvs: ['Salvaguardas', 'Saving Throws', 'Salvaciones'],
-  avisos: ['Avisos', 'Notices', 'Avisos'], entendi: ['Entendi, escolher imagem', 'Got it, choose image', 'Entendido, elegir imagen'],
+  avisos: ['Avisos', 'Notices', 'Avisos'], editar: ['Editar ficha', 'Edit sheet', 'Editar hoja'],
+  modoEdD: ['Modo edição: toque em qualquer número para mudar', 'Edit mode: tap any number to change it', 'Modo edición: toca cualquier número para cambiarlo'],
+  editarD: ['Deixe vazio para usar o valor calculado.', 'Leave empty to use the calculated value.', 'Déjalo vacío para usar el valor calculado.'],
+  automatico: ['Automático', 'Automatic', 'Automático'], salvar: ['Salvar', 'Save', 'Guardar'], proficiente: ['Proficiente', 'Proficient', 'Competente'],
+  proficiencia: ['Proficiência', 'Proficiency', 'Competencia'], bonusExtra: ['Bônus extra (item mágico, talento…)', 'Extra bonus (magic item, feat…)', 'Bono extra (objeto mágico, dote…)'],
+  valorFinal: ['Valor agora', 'Current value', 'Valor actual'], bonusAtaque: ['Bônus de ataque', 'Attack bonus', 'Bono de ataque'], ajusteMaxT: ['PV máximo', 'Max HP', 'PG máximos'],
+  termos: ['Termos de Uso e Privacidade', 'Terms of Use & Privacy', 'Términos de uso y privacidad'], termosData: ['Última atualização: 21 de dezembro de 2026.', 'Last updated: December 21, 2026.', 'Última actualización: 21 de diciembre de 2026.'], entendi: ['Entendi, escolher imagem', 'Got it, choose image', 'Entendido, elegir imagen'],
   avisoImgT: ['Antes de enviar a imagem', 'Before you add an image', 'Antes de subir la imagen'],
   avisoImg: ['Use só imagens que você tem o direito de usar: desenhos seus, artes que você comprou ou encomendou, ou imagens com permissão do artista. Não use arte de outra pessoa sem autorização, principalmente se for postar a imagem da ficha. A imagem fica só no seu aparelho — não é enviada pra nenhum servidor.', 'Only use images you have the right to use: your own drawings, art you bought or commissioned, or images the artist allowed. Don\'t use someone else\'s art without permission, especially if you will post the sheet image. The image stays on your device — it is not uploaded anywhere.', 'Usa solo imágenes que tengas derecho a usar: dibujos tuyos, arte que compraste o encargaste, o imágenes con permiso del artista. No uses arte ajena sin permiso, sobre todo si vas a publicar la imagen de la hoja. La imagen queda solo en tu dispositivo: no se sube a ningún servidor.'],
   avisoLista: [[
@@ -148,6 +154,40 @@ const INFO = {
   recursos: [['Recursos', 'Resources', 'Recursos'], ['Poderes da classe com usos limitados. Toque num ◆ cheio quando usar; eles voltam no descanso indicado (curto ou longo).', 'Class powers with limited uses. Tap a filled ◆ when you use one; they come back on the rest shown (short or long).', 'Poderes de clase con usos limitados. Toca un ◆ lleno al usarlo; vuelven con el descanso indicado (corto o largo).']],
   nivel: [['Subir de nível', 'Level up', 'Subir de nivel'], ['Quando o mestre disser que vocês subiram de nível, toque em Subir de nível: escolha os PV e as novidades da classe já vêm sugeridas. Errou? Menu → Desfazer último nível.', 'When the DM says you level up, tap Level Up: HP and new class features come pre-picked. Made a mistake? Menu → Undo last level.', 'Cuando el máster diga que subís de nivel, toca Subir de nivel: los PG y las novedades de la clase vienen sugeridas. ¿Te equivocaste? Menú → Deshacer último nivel.']],
 }
+const TERMOS_USO = [[
+  ['1. Aceitação', 'Ao usar a Ficha Lunar você concorda com estes termos. Se não concordar, não use o site.'],
+  ['2. O serviço', 'A Ficha Lunar é um site gratuito da Lunar Neko (@lunarnekobr) para criar e usar fichas de personagem de RPG de mesa. Ele é oferecido "como está", sem garantia de funcionamento contínuo, de que os cálculos estejam sempre certos ou de que os dados nunca se percam. Confira os números com o mestre da sua mesa.'],
+  ['3. Suas fichas e dados', 'Tudo o que você cria (fichas, fotos, anotações) fica salvo só no seu navegador, no seu aparelho. A Lunar Neko não recebe, não guarda e não tem acesso a esses dados. Se você limpar os dados do navegador, usar aba anônima ou trocar de aparelho, as fichas podem ser perdidas — faça backup pelo botão Baixar → JSON.'],
+  ['4. Imagens e conteúdo que você coloca', 'Você é o único responsável pelas imagens e textos que coloca na ficha. Só use imagens que você tem o direito de usar (criação sua, compradas, encomendadas ou com autorização do autor). É proibido usar o site para conteúdo ilegal, ofensivo, que viole direitos de terceiros ou que envolva menores de forma inadequada. Ao compartilhar a imagem da ficha, você responde por ela.'],
+  ['5. Privacidade', 'O site não tem contas, não usa cookies de rastreamento e não coleta dados pessoais. Ele é hospedado no GitHub Pages e carrega fontes do Google Fonts; esses serviços podem registrar dados técnicos da conexão (como endereço IP), conforme as políticas de privacidade do GitHub e do Google.'],
+  ['6. Regras e marcas', 'As regras vêm do System Reference Document 5.1 (SRD 5.1) da Wizards of the Coast, usado sob a licença Creative Commons Atribuição 4.0 (CC-BY-4.0). A Ficha Lunar não é um produto oficial e não tem ligação, patrocínio ou aprovação da Wizards of the Coast. Dungeons & Dragons e D&D são marcas da Wizards of the Coast.'],
+  ['7. Uso do site', 'Você pode usar o site e as imagens geradas das suas fichas livremente, inclusive em lives e vídeos. O código, o visual e a marca Ficha Lunar / Lunar Neko pertencem à Lunar Neko; não copie o site para apresentar como seu.'],
+  ['8. Responsabilidade', 'Na medida permitida pela lei, a Lunar Neko não se responsabiliza por perdas de dados, erros de cálculo ou qualquer dano decorrente do uso do site. Nada aqui limita direitos que a lei garante a você como consumidor.'],
+  ['9. Mudanças', 'Estes termos podem mudar. A data da última atualização fica no topo. Continuar usando o site depois de uma mudança significa que você concorda com a nova versão.'],
+  ['10. Contato', 'Dúvidas ou pedidos: @lunarnekobr ou lunarneko.com.br.'],
+], [
+  ['1. Acceptance', 'By using Ficha Lunar you agree to these terms. If you do not agree, do not use the site.'],
+  ['2. The service', 'Ficha Lunar is a free site by Lunar Neko (@lunarnekobr) to create and use tabletop RPG character sheets. It is provided "as is", with no guarantee of continuous availability, that the math is always right, or that data will never be lost. Check numbers with your DM.'],
+  ['3. Your characters and data', 'Everything you create (sheets, photos, notes) is saved only in your browser, on your device. Lunar Neko does not receive, store or have access to it. Clearing browser data, using a private window or changing devices can lose your sheets — back up with Download → JSON.'],
+  ['4. Images and content you add', 'You alone are responsible for the images and text you add. Only use images you have the right to use (your own, bought, commissioned or with the author\'s permission). Do not use the site for illegal or offensive content, content that infringes others\' rights, or that involves minors inappropriately. When you share a sheet image, you are responsible for it.'],
+  ['5. Privacy', 'The site has no accounts, no tracking cookies and collects no personal data. It is hosted on GitHub Pages and loads fonts from Google Fonts; those services may log technical connection data (such as IP address) under GitHub\'s and Google\'s privacy policies.'],
+  ['6. Rules and trademarks', 'Rules come from Wizards of the Coast\'s System Reference Document 5.1 (SRD 5.1), used under the Creative Commons Attribution 4.0 license (CC-BY-4.0). Ficha Lunar is not an official product and is not affiliated with, sponsored or endorsed by Wizards of the Coast. Dungeons & Dragons and D&D are trademarks of Wizards of the Coast.'],
+  ['7. Using the site', 'You may freely use the site and the images generated from your sheets, including in streams and videos. The code, design and the Ficha Lunar / Lunar Neko brand belong to Lunar Neko; do not copy the site and present it as yours.'],
+  ['8. Liability', 'To the extent the law allows, Lunar Neko is not liable for data loss, calculation errors or any damage from using the site. Nothing here limits rights the law gives you as a consumer.'],
+  ['9. Changes', 'These terms may change. The last update date is shown at the top. Continuing to use the site after a change means you accept the new version.'],
+  ['10. Contact', 'Questions or requests: @lunarnekobr or lunarneko.com.br.'],
+], [
+  ['1. Aceptación', 'Al usar Ficha Lunar aceptas estos términos. Si no estás de acuerdo, no uses el sitio.'],
+  ['2. El servicio', 'Ficha Lunar es un sitio gratuito de Lunar Neko (@lunarnekobr) para crear y usar hojas de personaje de rol. Se ofrece "tal cual", sin garantía de funcionamiento continuo, de que los cálculos sean siempre correctos ni de que los datos nunca se pierdan. Revisa los números con tu máster.'],
+  ['3. Tus hojas y datos', 'Todo lo que creas (hojas, fotos, notas) se guarda solo en tu navegador, en tu dispositivo. Lunar Neko no lo recibe, no lo guarda y no tiene acceso. Si borras los datos del navegador, usas una ventana privada o cambias de dispositivo, puedes perder las hojas: haz copia con Descargar → JSON.'],
+  ['4. Imágenes y contenido que añades', 'Eres el único responsable de las imágenes y textos que añades. Usa solo imágenes que tengas derecho a usar (tuyas, compradas, encargadas o con permiso del autor). No uses el sitio para contenido ilegal u ofensivo, que vulnere derechos de terceros o que involucre a menores de forma inapropiada. Al compartir la imagen de la hoja, respondes por ella.'],
+  ['5. Privacidad', 'El sitio no tiene cuentas, no usa cookies de rastreo y no recoge datos personales. Está alojado en GitHub Pages y carga fuentes de Google Fonts; esos servicios pueden registrar datos técnicos de la conexión (como la IP) según las políticas de privacidad de GitHub y Google.'],
+  ['6. Reglas y marcas', 'Las reglas vienen del System Reference Document 5.1 (SRD 5.1) de Wizards of the Coast, usado bajo la licencia Creative Commons Atribución 4.0 (CC-BY-4.0). Ficha Lunar no es un producto oficial ni está afiliada, patrocinada o aprobada por Wizards of the Coast. Dungeons & Dragons y D&D son marcas de Wizards of the Coast.'],
+  ['7. Uso del sitio', 'Puedes usar libremente el sitio y las imágenes de tus hojas, también en directos y vídeos. El código, el diseño y la marca Ficha Lunar / Lunar Neko pertenecen a Lunar Neko; no copies el sitio para presentarlo como tuyo.'],
+  ['8. Responsabilidad', 'En la medida que permita la ley, Lunar Neko no se hace responsable de pérdidas de datos, errores de cálculo ni daños derivados del uso del sitio. Nada de esto limita los derechos que la ley te da como consumidor.'],
+  ['9. Cambios', 'Estos términos pueden cambiar. La fecha de la última actualización aparece arriba. Seguir usando el sitio tras un cambio significa que aceptas la nueva versión.'],
+  ['10. Contacto', 'Dudas o pedidos: @lunarnekobr o lunarneko.com.br.'],
+]]
 const AB = { str: ['FOR', 'STR', 'FUE'], dex: ['DES', 'DEX', 'DES'], con: ['CON', 'CON', 'CON'], int: ['INT', 'INT', 'INT'], wis: ['SAB', 'WIS', 'SAB'], cha: ['CAR', 'CHA', 'CAR'] }
 const ITENS = {
   'explorers-pack': ['Pacote de Aventureiro', "Explorer's Pack", 'Equipo de explorador'], 'dungeoneers-pack': ['Pacote de Masmorra', "Dungeoneer's Pack", 'Equipo de explorador de mazmorras'],
@@ -451,8 +491,9 @@ function profArmadura(f, id) {
 }
 function calc(f) {
   const c = cls(f.classe), r = rac(f.raca), lv = f.nivel, L = c.L[lv - 1]
-  const A = atrTotal(f), M = {}; for (const a of ATR) M[a] = md(A[a])
-  const prof = L.p, feats = featsAte(f), temFeat = (x) => feats.includes(x)
+  const ov = f.ov || {}, num = (v) => v !== '' && v != null && !isNaN(+v)
+  const A = atrTotal(f), M = {}; for (const a of ATR) { if (num(ov['atr:' + a])) A[a] = +ov['atr:' + a]; M[a] = md(A[a]) }
+  const prof = num(ov.prof) ? +ov.prof : L.p, feats = featsAte(f), temFeat = (x) => feats.includes(x)
   const opc = Object.values(f.opc).flat()
   const per = todasPericias(f)
   // PV
@@ -478,10 +519,18 @@ function calc(f) {
   if (f.classe === 'barbarian' && lv >= 5 && arm?.cat !== 'heavy') desl += 10
   // perícias
   const pericias = R.skills.map((s) => {
-    const p = per.has(s.id), e = p && f.esp.includes(s.id)
-    let v = M[s.ab] + (e ? prof * 2 : p ? prof : (f.classe === 'bard' && lv >= 2 ? Math.floor(prof / 2) : 0))
-    return { id: s.id, ab: s.ab, v, p, e }
+    const o = ov['pe:' + s.id] || {}
+    let p = per.has(s.id), e = p && f.esp.includes(s.id)
+    if (o.n) { p = o.n !== 'n'; e = o.n === 'e' }
+    let v = M[s.ab] + (e ? prof * 2 : p ? prof : (f.classe === 'bard' && lv >= 2 ? Math.floor(prof / 2) : 0)) + (+o.b || 0)
+    return { id: s.id, ab: s.ab, v, p, e, ed: !!(o.n || +o.b) }
   })
+  const sv = {}
+  for (const a of ATR) {
+    const o = ov['sv:' + a] || {}
+    const p = o.p === 's' ? true : o.p === 'n' ? false : c.saves.includes(a)
+    sv[a] = { p, v: M[a] + (p ? prof : 0) + (+o.b || 0), ed: !!(o.p || +o.b) }
+  }
   const percep = 10 + pericias.find((s) => s.id === 'perception').v
   // ataques
   const ataques = []
@@ -509,7 +558,7 @@ function calc(f) {
   let mag = null
   if (rm) {
     const mo = M[rm.ab]
-    mag = { ...rm, cd: 8 + prof + mo, atq: prof + mo, slots: L.s || [], dom: magiasDominio(f) }
+    mag = { ...rm, cd: num(ov.cd) ? +ov.cd : 8 + prof + mo, atq: num(ov.atq) ? +ov.atq : prof + mo, slots: L.s || [], dom: magiasDominio(f) }
   }
   // recursos
   const rec = []
@@ -526,12 +575,23 @@ function calc(f) {
   if (x.sorcery_points) add('sp', nm('fe', 'font-of-magic'), x.sorcery_points, '', false)
   if (f.classe === 'paladin') { add('loh', nm('fe', 'lay-on-hands'), lv * 5, '', false); add('ds', nm('fe', 'divine-sense'), 1 + M.cha, '', false) }
   if (f.classe === 'wizard') add('ar', nm('fe', 'arcane-recovery'), 1, '', false)
-  return { A, M, prof, pvMax, ca, caNota, desl, ini: M.dex, pericias, percep, ataques, mag, rec, feats, c, r, saves: c.saves }
+  // ataques editados à mão
+  for (const at of ataques) {
+    const o = ov['ak:' + at.id]; if (!o) continue
+    if (o.n) at.n = o.n
+    if (num(o.bon)) at.bon = +o.bon
+    if (o.d && /^\s*\d+d\d+\s*([+-]\s*\d+)?\s*$/i.test(o.d)) { const m = o.d.replace(/\s/g, '').toLowerCase().match(/^(\d+d\d+)([+-]\d+)?$/); at.dado = m[1]; at.dmg = +(m[2] || 0) }
+    at.ed = true
+  }
+  const ed = (k) => num(ov[k])
+  return { A, M, prof, pvMax: ed('pvMax') ? Math.max(1, +ov.pvMax) : pvMax, ca: ed('ca') ? +ov.ca : ca, caNota: ed('ca') ? '✎' : caNota, desl: ed('desl') ? +ov.desl : desl,
+    ini: ed('ini') ? +ov.ini : M.dex, pericias, percep: 10 + pericias.find((s) => s.id === 'perception').v, ataques, mag, rec, feats, c, r, saves: ATR.filter((x) => sv[x].p), sv, ov }
 }
 
 // ============================================================ desenho da ficha
 const ICONES = {
   pasta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg>',
+  lapis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   baixar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
 }
@@ -562,11 +622,13 @@ function desenhaFicha() {
   <header class="topo">
     <div class="topo-ret" data-a="retrato" ${retrato}>${f.visual.retrato ? '' : esc((f.nome || '?')[0])}</div>
     <h1>${esc(nomeTopo)}</h1>
+    <button class="ico ${ui.editar ? 'ligado' : ''}" data-a="modoEditar" aria-pressed="${!!ui.editar}" aria-label="${t('editar')}">${ICONES.lapis}</button>
     <button class="ico" data-a="export" aria-label="${t('baixarImg')}">${ICONES.baixar}</button>
     <button class="ico" data-a="lista" aria-label="${t('minhasFichas')}">${ICONES.pasta}</button>
     <button class="ico" data-a="menu" aria-label="${t('menu')}">${ICONES.menu}</button>
   </header>
-  <main class="folha">
+  ${ui.editar ? `<div class="modo-ed"><span>✎ ${t('modoEdD')}</span><button class="bt pri" data-a="modoEditar">${t('pronto')}</button></div>` : ''}
+  <main class="folha ${ui.editar ? 'editando' : ''}">
     <div class="cab">
       <button class="foto" data-a="retrato" aria-label="${t('fotoPerso')}" ${retrato}>${f.visual.retrato ? '' : `<b>+</b><small>${t('fotoPerso')}</small>`}</button>
       <div class="cab-d">
@@ -583,25 +645,25 @@ function desenhaFicha() {
       </div>
     </div>
     <div class="linha1">
-      <button class="caixa lateral" data-a="rolar" data-r="ini">${ii('ini')}<b>${t('iniciativa')}</b><strong>${sg(k.ini)}</strong></button>
-      <button class="caixa pv ${f.pv.a <= 0 && f.criado ? 'caido' : ''}" data-a="pvDlg">${ii('pv')}<b>${t('pv')}</b><strong>${f.pv.a}</strong>${f.pv.t ? `<span class="temp">+${f.pv.t}</span>` : ''}<div class="barra"><i style="width:${pvPct}%"></i></div><small>${t('maximo')} ${k.pvMax}</small></button>
-      <div class="caixa lateral">${ii('desl')}<b>${t('desl')}</b><strong>${idioma === 'en' ? k.desl : String(Math.round(k.desl * 0.3 * 10) / 10).replace('.', ',')}</strong><small>${idioma === 'en' ? 'ft' : 'm · ' + k.desl + ' ft'}</small></div>
+      <button class="caixa lateral ${k.ov.ini != null && k.ov.ini !== '' ? 'edt' : ''}" data-a="rolar" data-r="ini" data-ed="ini">${ii('ini')}<b>${t('iniciativa')}</b><strong>${sg(k.ini)}</strong></button>
+      <button class="caixa pv ${f.pv.a <= 0 && f.criado ? 'caido' : ''}" data-a="pvDlg" data-ed="pvMax">${ii('pv')}<b>${t('pv')}</b><strong>${f.pv.a}</strong>${f.pv.t ? `<span class="temp">+${f.pv.t}</span>` : ''}<div class="barra"><i style="width:${pvPct}%"></i></div><small>${t('maximo')} ${k.pvMax}</small></button>
+      <button class="caixa lateral" data-ed="desl">${ii('desl')}<b>${t('desl')}</b><strong>${idioma === 'en' ? k.desl : String(Math.round(k.desl * 0.3 * 10) / 10).replace('.', ',')}</strong><small>${idioma === 'en' ? 'ft' : 'm · ' + k.desl + ' ft'}</small></button>
     </div>
     <div class="grupo">
       <div class="linha2">
         <button class="caixa" data-a="descanso" data-t="curto">${ii('dv')}<b>${t('dv')}</b><strong>${f.nivel - f.dvU}d${k.c.hd}</strong><small>${f.dvU ? f.nivel + 'd' + k.c.hd + ' ' + t('maximo') : '&nbsp;'}</small></button>
-        <div class="caixa">${ii('ca')}<b>${t('ca')}</b><strong>${k.ca}</strong><small>${k.caNota ? esc(k.caNota) : '&nbsp;'}</small></div>
-        <div class="caixa">${ii('prof')}<b>${t('prof')}</b><strong>${sg(k.prof)}</strong><small>&nbsp;</small></div>
+        <button class="caixa" data-ed="ca">${ii('ca')}<b>${t('ca')}</b><strong>${k.ca}</strong><small>${k.caNota ? esc(k.caNota) : '&nbsp;'}</small></button>
+        <button class="caixa" data-ed="prof">${ii('prof')}<b>${t('prof')}</b><strong>${sg(k.prof)}</strong><small>&nbsp;</small></button>
       </div>
     </div>
     <div class="grupo">
       <div class="grupo-t"><span>${t('cAtr')}</span>${ii('atr')}</div>
       <div class="atrs">${ATR.map((a) => {
-        const sv = k.M[a] + (k.saves.includes(a) ? k.prof : 0)
-        return `<div class="atr">${ii(a)}<button data-a="rolar" data-r="at:${a}"><h3>${esc(nm('ab', a))}</h3>
+        const sv = k.sv[a].v
+        return `<div class="atr">${ii(a)}<button data-a="rolar" data-r="at:${a}" data-ed="atr:${a}"><h3>${esc(nm('ab', a))}</h3>
           <span>${t('valor')}</span><span>${t('mod')}</span><span>${t('salv')}</span>
           <strong>${k.A[a]}</strong><strong class="m">${sg(k.M[a])}</strong></button>
-          <button data-a="rolar" data-r="sv:${a}"><strong class="sv ${k.saves.includes(a) ? 'prof' : ''}">${sg(sv)}</strong></button></div>`
+          <button data-a="rolar" data-r="sv:${a}" data-ed="sv:${a}"><strong class="sv ${k.sv[a].p ? 'prof' : ''} ${k.sv[a].ed ? 'edt' : ''}">${sg(sv)}</strong></button></div>`
       }).join('')}</div>
     </div>
     <div class="faixa">
@@ -612,15 +674,15 @@ function desenhaFicha() {
     </div>
     <nav class="abas">${abas.map((a) => `<button class="${ui.aba === a ? 'on' : ''}" data-a="aba" data-v="${a}">${t(abaNome[a])}</button>`).join('')}</nav>
     ${desenhaAba(f, k)}
-    <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr<br>${t('rodape')} <button class="link-av" data-a="avisos">${t('avisos')}</button></p>
+    <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr<br>${t('rodape')} <button class="link-av" data-a="avisos">${t('avisos')}</button> · <button class="link-av" data-a="termos">${t('termos')}</button></p>
   </main>`
 }
 function desenhaAba(f, k) {
   if (ui.aba === 'pericias') return `<section class="painel"><h2>${t('abaPericias')}${ii('pericias')}</h2>${ATR.filter((a) => k.pericias.some((s) => s.ab === a)).map((a) =>
     `<div class="per-grupo"><div class="per-cab"><b>${esc(nm('ab', a))}</b><span>${sg(k.M[a])}</span></div><div class="lst">${k.pericias.filter((s) => s.ab === a).map((s) =>
-    `<button class="it" data-a="rolar" data-r="pe:${s.id}"><i class="bol ${s.e ? 'e' : s.p ? 'p' : ''}"></i><span class="nm">${esc(nm('sk', s.id))}</span><span class="vl">${sg(s.v)}</span></button>`).join('')}</div></div>`).join('')}</section>`
+    `<button class="it" data-a="rolar" data-r="pe:${s.id}" data-ed="pe:${s.id}"><i class="bol ${s.e ? 'e' : s.p ? 'p' : ''}"></i><span class="nm">${esc(nm('sk', s.id))}${s.ed ? ' <small class="lap">✎</small>' : ''}</span><span class="vl">${sg(s.v)}</span></button>`).join('')}</div></div>`).join('')}</section>`
   if (ui.aba === 'ataques') return `<section class="painel"><h2>${t('abaAtaques')}${ii('ataques')}</h2><div class="lst">${k.ataques.map((a, i) =>
-    `<button class="it" data-a="rolar" data-r="ak:${i}"><span class="nm">${esc(a.n)}<small>${esc((a.dado ? a.dado + sg(a.dmg) : a.dmg) + ' ' + a.tipo)}${a.props ? ' · ' + esc(a.props) : ''}${a.pf === false ? ' · ' + t('semProf') : ''}</small></span><span class="vl c">${sg(a.bon)}</span></button>`).join('')}</div></section>
+    `<button class="it" data-a="rolar" data-r="ak:${i}" data-ed="ak:${a.id}"><span class="nm">${esc(a.n)}${a.ed ? ' ✎' : ''}<small>${esc((a.dado ? a.dado + sg(a.dmg) : a.dmg) + ' ' + a.tipo)}${a.props ? ' · ' + esc(a.props) : ''}${a.pf === false ? ' · ' + t('semProf') : ''}</small></span><span class="vl c">${sg(a.bon)}</span></button>`).join('')}</div></section>
     ${desenhaRecursos(f, k)}`
   if (ui.aba === 'magias') return desenhaMagias(f, k)
   if (ui.aba === 'tracos') return desenhaRecursos(f, k) + desenhaTracos(f, k)
@@ -669,7 +731,7 @@ function desenhaMagias(f, k) {
       return `<button class="it" data-a="magia" data-id="${s[0]}"><span class="nm">${esc(nm('sp', s[0]))}<small>${esc(trad(s[4]))} · ${esc(trad(s[5]))}${s[8] ? ' · ' + t('conc') : ''}${s[9] ? ' · ' + t('ritual') : ''}</small></span>${dom ? `<span class="prep">${t('dominio')}</span>` : prep ? `<span class="prep">${t('preparadas')}</span>` : ''}</button>`
     }).join('')}`).join('')
   return `<section class="painel"><h2>${t('abaMagias')}${ii('magias')}<small>${esc(nm('ab', m.ab))}</small></h2>
-    <div class="mag-topo"><div class="caixa"><b>${t('cd')}</b><strong>${m.cd}</strong></div><div class="caixa"><b>${t('ataqueMag')}</b><strong>${sg(m.atq)}</strong></div><div class="caixa"><b>${t('atributoMag')}</b><strong>${ab3(m.ab)}</strong></div></div>
+    <div class="mag-topo"><button class="caixa" data-ed="cd"><b>${t('cd')}</b><strong>${m.cd}</strong></button><button class="caixa" data-ed="atq"><b>${t('ataqueMag')}</b><strong>${sg(m.atq)}</strong></button><div class="caixa"><b>${t('atributoMag')}</b><strong>${ab3(m.ab)}</strong></div></div>
     ${slots ? `<div class="slots">${slots}</div>` : ''}
     <button class="bt pri" style="width:100%" data-a="gerMag">${t('gerenciarMag')}</button>
     ${lista || `<p class="nota">${t('semMagias')}</p>`}</section>`
@@ -909,6 +971,36 @@ function passosSubir(f, D) {
   if (r1 && ((r1.truques || 0) > (r0?.truques || 0) || (r1.tipo !== 'p' && r1.n > (r0?.n || 0)))) ps.push('mag')
   return ps
 }
+// editar um valor direto na ficha (vazio = automático)
+function janelaEditar(f, D) {
+  const k = calcSemOv(f), kk = calc(f), ov = f.ov || {}, key = D.k, [tp, id] = key.split(':')
+  const campoNum = (rot, auto, val) => `<div class="campo"><span>${esc(rot)}</span><input class="ent" type="number" inputmode="numeric" id="ed-v" value="${esc(val ?? '')}" placeholder="${esc(String(auto))}"></div>
+    <p class="nota" style="margin-top:0">${t('automatico')}: <b>${esc(String(auto))}</b></p>`
+  let titulo = '', corpo = ''
+  if (['ini', 'ca', 'desl', 'prof', 'pvMax', 'cd', 'atq'].includes(key)) {
+    const nomes = { ini: 'iniciativa', ca: 'ca', desl: 'desl', prof: 'prof', pvMax: 'ajusteMaxT', cd: 'cd', atq: 'ataqueMag' }
+    const auto = { ini: k.ini, ca: k.ca, desl: k.desl, prof: k.prof, pvMax: k.pvMax, cd: k.mag?.cd, atq: k.mag?.atq }[key]
+    titulo = t(nomes[key]); corpo = campoNum(titulo + (key === 'desl' ? ' (ft)' : ''), auto, ov[key])
+  } else if (tp === 'atr') {
+    titulo = nm('ab', id); corpo = campoNum(t('valor'), k.A[id], ov[key])
+  } else if (tp === 'sv' || tp === 'pe') {
+    const o = ov[key] || {}
+    titulo = tp === 'sv' ? nm('ab', id) + ' · ' + t('salvaguarda') : nm('sk', id)
+    const ops = tp === 'sv' ? [['', t('automatico')], ['s', t('proficiente')], ['n', t('nenhuma')]] : [['', t('automatico')], ['n', t('nenhuma')], ['p', t('proficiente')], ['e', t('especialista').split(' (')[0]]]
+    const atual = tp === 'sv' ? (o.p || '') : (o.n || '')
+    corpo = `<div class="grp-t">${t('proficiencia')}</div><div class="seg">${ops.map(([v, n]) => `<button class="${atual === v ? 'on' : ''}" data-a="edOp" data-v="${v}">${esc(n)}</button>`).join('')}</div>
+      <div class="campo"><span>${t('bonusExtra')}</span><input class="ent" type="number" inputmode="numeric" id="ed-b" value="${esc(o.b ?? '')}" placeholder="0"></div>
+      <p class="nota" style="margin-top:0">${t('valorFinal')}: <b>${sg(tp === 'sv' ? kk.sv[id].v : kk.pericias.find((s) => s.id === id).v)}</b></p>`
+  } else if (tp === 'ak') {
+    const o = ov[key] || {}, a0 = k.ataques.find((x) => x.id === id) || {}
+    titulo = a0.n || id
+    corpo = `<div class="campo"><span>${t('nome')}</span><input class="ent" id="ed-n" value="${esc(o.n || '')}" placeholder="${esc(a0.n || '')}"></div>
+      <div class="campo"><span>${t('bonusAtaque')}</span><input class="ent" type="number" inputmode="numeric" id="ed-v" value="${esc(o.bon ?? '')}" placeholder="${sg(a0.bon || 0)}"></div>
+      <div class="campo"><span>${t('danoR')} (ex.: 1d8+3)</span><input class="ent" id="ed-d" value="${esc(o.d || '')}" placeholder="${esc(a0.dado ? a0.dado + sg(a0.dmg) : String(a0.dmg ?? ''))}"></div>`
+  }
+  return janela({ titulo: '✎ ' + titulo, dica: t('editarD'), corpo, botoes: `<button class="bt" data-a="edAuto">${t('automatico')}</button><span class="esp"></span><button class="bt pri" data-a="edSalvar">${t('salvar')}</button>` })
+}
+function calcSemOv(f) { return calc({ ...f, ov: {} }) }
 function janelaSubir(f, D) {
   const c = cls(f.classe), n = f.nivel + 1, ps = D.ps, id = ps[D.i]
   const g = D.g
@@ -957,7 +1049,7 @@ function aplicarSubir(f, D) {
 const JANELAS = {
   menu: (f) => janela({ titulo: f.nome || t('semNome'), menu: true, corpo: `<div class="ops">${[
     ['subir', t('subirNivel')], ['descanso" data-t="curto', t('descCurto')], ['descanso" data-t="longo', t('descLongo')], ['visual', t('personalizar')], ['export', t('exportar')],
-    ...(f.hist?.length ? [['desfazer', t('desfazerNivel')]] : []), ['refazer', t('editarCriacao')], ['nova', t('novaFicha')], ['avisos', '⚠ ' + t('avisos')], ['apagarQ', t('apagar')],
+    ...(f.hist?.length ? [['desfazer', t('desfazerNivel')]] : []), ['refazer', t('editarCriacao')], ['nova', t('novaFicha')], ['modoEditar" data-x="', '✎ ' + t('editar')], ['avisos', '⚠ ' + t('avisos')], ['termos', '📜 ' + t('termos')], ['apagarQ', t('apagar')],
   ].map(([a, n]) => `<button class="op" data-a="${a}"><i class="bola"></i><span class="nm">${n}</span></button>`).join('')}</div>
     <div class="grp-t">${t('idioma')}</div><div class="seg">${['pt', 'en', 'es'].map((l) => `<button class="${idioma === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l.toUpperCase()}</button>`).join('')}</div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
@@ -1012,6 +1104,8 @@ const JANELAS = {
       <div class="seg"><button data-a="copiar">${t('copiar')}</button></div>
       <div class="seg"><button data-a="importar">${t('importar')}</button><button data-a="abrirJson">${t('abrirArquivo')}</button></div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
+  editar: (f, D) => janelaEditar(f, D),
+  termos: () => janela({ titulo: t('termos'), corpo: `<p class="nota" style="margin-top:0">${t('termosData')}</p>` + TERMOS_USO[LI()].map(([a, b]) => `<div class="aviso"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join(''), botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
   info: (f, D) => janela({ titulo: INFO[D.id][0][LI()], corpo: `<p style="margin:0">${esc(INFO[D.id][1][LI()])}</p>`, botoes: `<span class="esp"></span><button class="bt pri" data-a="voltarInfo">${t('pronto')}</button>` }),
   avisoImg: (f, D) => janela({ titulo: t('avisoImgT'), corpo: `<p style="margin:0">${esc(t('avisoImg'))}</p>`, botoes: `<button class="bt" data-a="voltarInfo">${t('cancelar')}</button><span class="esp"></span><button class="bt pri" data-a="aceitarImg" data-v="${D.v}">${t('entendi')}</button>` }),
   avisos: () => janela({ titulo: t('avisos'), corpo: UI.avisoLista[LI()].map(([a, b]) => `<div class="aviso"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join(''), botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
@@ -1045,7 +1139,7 @@ function cfgRol(f, r) {
   const [tp, id] = r.split(':')
   if (r === 'ini') return { nome: t('iniciativa'), bon: k.ini }
   if (tp === 'at') return { nome: nm('ab', id) + ' · ' + t('teste'), bon: k.M[id] }
-  if (tp === 'sv') return { nome: nm('ab', id) + ' · ' + t('salvaguarda'), bon: k.M[id] + (k.saves.includes(id) ? k.prof : 0) }
+  if (tp === 'sv') return { nome: nm('ab', id) + ' · ' + t('salvaguarda'), bon: k.sv[id].v }
   if (tp === 'pe') { const s = k.pericias.find((x) => x.id === id); return { nome: nm('sk', id), bon: s.v } }
   if (tp === 'ak') { const a = k.ataques[+id]; return { nome: a.n + ' · ' + t('ataque'), bon: a.bon, dado: a.dado, dmg: a.dmg, dmgFixo: a.dado ? null : a.dmg } }
 }
@@ -1154,6 +1248,25 @@ const ACOES = {
   vis: (e, ds2, f) => { f.visual[ds2.k] = ds2.k === 'neon' ? ds2.v === '1' : ds2.v },
   img: () => pedirImagem('fundo'), retrato: () => pedirImagem('retrato'),
   aceitarImg: (e, ds2) => { try { localStorage.setItem(LS + '.avisoImg', '1') } catch (x) {} avisoImgOk = true; const tipo = ui.dlg?.volta; ui.dlg = ui.dlg?.antes || null; escolherArquivo(ds2.v); render(); return Promise.resolve() },
+  modoEditar: () => { ui.editar = !ui.editar; if (ui.dlg?.tipo === 'menu') ui.dlg = null },
+  edOp: (e, ds2) => { ui.dlg.op = ds2.v; const b = document.querySelectorAll('.jan .seg button'); b.forEach((x) => x.classList.toggle('on', x.dataset.v === ds2.v)); return Promise.resolve() },
+  edAuto: (e, ds2, f) => { f.ov = f.ov || {}; delete f.ov[ui.dlg.k]; ui.dlg = null },
+  edSalvar: (e, ds2, f) => {
+    f.ov = f.ov || {}
+    const key = ui.dlg.k, [tp] = key.split(':'), val = (id) => document.getElementById(id)?.value.trim() ?? ''
+    if (tp === 'sv' || tp === 'pe') {
+      const o = { ...(f.ov[key] || {}) }
+      if (ui.dlg.op !== undefined) o[tp === 'sv' ? 'p' : 'n'] = ui.dlg.op
+      o.b = val('ed-b')
+      if (!o.p && !o.n && !+o.b) delete f.ov[key]; else f.ov[key] = o
+    } else if (tp === 'ak') {
+      const o = { n: val('ed-n'), bon: val('ed-v'), d: val('ed-d') }
+      if (!o.n && o.bon === '' && !o.d) delete f.ov[key]; else f.ov[key] = o
+    } else { const v = val('ed-v'); if (v === '') delete f.ov[key]; else f.ov[key] = v }
+    if (key === 'pvMax') f.pv.a = Math.min(f.pv.a, calc(f).pvMax)
+    ui.dlg = null
+  },
+  termos: () => abrir({ tipo: 'termos' }),
   info: (e, ds2) => { e.stopPropagation(); abrir({ tipo: 'info', id: ds2.v, antes: ui.dlg }) },
   avisos: () => abrir({ tipo: 'avisos' }), abrirJson: () => escolherArquivo('json'),
   copiar: async () => { const v = document.getElementById('exp-txt').value; try { await navigator.clipboard.writeText(v); ui.dlg.msg = t('copiado') } catch (x) { document.getElementById('exp-txt').select(); document.execCommand?.('copy'); ui.dlg.msg = t('copiado') } render() },
@@ -1213,8 +1326,11 @@ function render() { desenhaFicha(); desenhaJanela(); salvar() }
 
 // eventos (delegação)
 document.addEventListener('click', (e) => {
+  if (ui.editar && !ui.dlg && !e.target.closest('[data-a=info]')) { const ed = e.target.closest('[data-ed]'); if (ed) { abrir({ tipo: 'editar', k: ed.dataset.ed }); return } }
   const el = e.target.closest('[data-a]')
   if (!el || el.disabled) return
+  const edEl = ui.editar && !ui.dlg && e.target.closest('[data-ed]')
+  if (edEl && el.dataset.a !== 'info') { abrir({ tipo: 'editar', k: edEl.dataset.ed }); return }
   const a = el.dataset.a, fn = ACOES[a], f = atual()
   if (a === 'fora' && e.target !== el) return
   if (!fn) return

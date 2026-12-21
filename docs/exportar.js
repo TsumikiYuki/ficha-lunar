@@ -118,8 +118,7 @@ function pagina1(ctx, P, t) {
     texto(ctx, T('valor'), x + 60, y + 88, `600 20px ${B}`, C.mudo); texto(ctx, T('mod'), x + aw / 2, y + 88, `600 20px ${B}`, C.mudo); texto(ctx, T('salv'), x + aw - 55, y + 88, `600 20px ${B}`, C.mudo)
     texto(ctx, k.A[a], x + 60, y + 160, `700 60px ${D}`, C.txt)
     texto(ctx, sg(k.M[a]), x + aw / 2, y + 160, `700 60px ${D}`, C.corT)
-    const sv = k.M[a] + (k.saves.includes(a) ? k.prof : 0)
-    texto(ctx, sg(sv), x + aw - 55, y + 160, `700 44px ${D}`, k.saves.includes(a) ? C.ok : C.txt2)
+    texto(ctx, sg(k.sv[a].v), x + aw - 55, y + 160, `700 44px ${D}`, k.sv[a].p ? C.ok : C.txt2)
   })
   // faixa de resumo
   const y4 = 1530
@@ -164,9 +163,9 @@ function pagina2(ctx, P) {
   painel(ctx, P, 610, 270, 410, 400)
   texto(ctx, '✦ ' + T('salvs'), 640, 325, `700 34px ${D}`, C.corT, 'left', 360)
   FL.ATR.forEach((a, i) => {
-    const y = 385 + i * 47, pr = k.saves.includes(a)
+    const y = 385 + i * 47, pr = k.sv[a].p
     texto(ctx, nm('ab', a), 640, y, `${pr ? 700 : 500} 29px ${B}`, pr ? C.txt : C.txt2, 'left', 260)
-    texto(ctx, sg(k.M[a] + (pr ? k.prof : 0)), 995, y, `700 32px ${B}`, pr ? C.ok : C.txt, 'right')
+    texto(ctx, sg(k.sv[a].v), 995, y, `700 32px ${B}`, pr ? C.ok : C.txt, 'right')
   })
   texto(ctx, T('percPassiva') + ' ' + (10 + k.pericias.find((s) => s.id === 'perception').v), 640, 660 - 6, `600 24px ${B}`, C.txt2, 'left', 360)
   // ataques
