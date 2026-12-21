@@ -34,6 +34,7 @@ export default function Inicio() {
         <p className="heroi-texto">{T.t('inicio.texto')}</p>
         <div className="heroi-acoes">
           <button className="botao grande" onClick={nova}>✦ {T.t('inicio.criar')}</button>
+          <button className="botao fantasma" onClick={() => { adicionar(); ir('/editar') }}>{T.t('inicio.guiado')}</button>
           <button className="botao fantasma" onClick={() => arq.current?.click()}>{T.t('inicio.importar')}</button>
           <input ref={arq} type="file" accept=".json,application/json" hidden onChange={importar} />
         </div>
@@ -57,7 +58,7 @@ export default function Inicio() {
                 </div>
                 <div className="cf-acoes">
                   <button className="botao pequeno" onClick={() => abrir(f, '/ficha')}>{T.t('inicio.abrir')}</button>
-                  <button className="botao pequeno fantasma" onClick={() => abrir(f, '/criar')}>{T.t('inicio.editar')}</button>
+                  <button className="botao pequeno fantasma" onClick={() => abrir(f, '/editar')}>{T.t('inicio.editar')}</button>
                 </div>
               </article>
             ))}

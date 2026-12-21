@@ -176,7 +176,7 @@ export function PassoMagias({ f, alterar, calc }) {
 }
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i)
 
-function SeletorMagias({ titulo, total, escolhidas, mudar, niveis, classe: cid, limitar, excluir = [], dicaTotal }) {
+export function SeletorMagias({ titulo, total, escolhidas, mudar, niveis, classe: cid, limitar, excluir = [], dicaTotal }) {
   const T = useT()
   const [nivel, setNivel] = useState(niveis[0])
   const [busca, setBusca] = useState('')

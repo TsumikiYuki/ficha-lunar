@@ -53,7 +53,7 @@ export function pendencias(f, calc) {
     if (f.nivel >= c.subLvl && !f.subclasse) add('classe', 'p.subclasse')
     for (const o of opcoesDeClasse(f)) {
       const esc = o.livre ? (f.classeEsc.livres[o.fid] || '').trim() : (f.classeEsc.opcoes[o.fid] || []).length
-      if (o.livre ? !esc : esc < o.n) add('classe', 'p.opcao', { fid: o.fid })
+      if (o.livre ? !esc : esc < o.n) add('classe', 'p.opcao', { fid: o.fid }, o.livre)
     }
   }
 

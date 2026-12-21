@@ -3,12 +3,15 @@ import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import { useT, setIdioma, IDIOMAS_SITE } from './i18n.js'
 import Inicio from './pages/Inicio.jsx'
 import Criar from './pages/Criar.jsx'
+import Rapido from './pages/Rapido.jsx'
 import Ficha from './pages/Ficha.jsx'
 import Sobre from './pages/Sobre.jsx'
+import { useFichas } from './ficha/guardar.js'
 
 export default function App() {
   const T = useT()
   const loc = useLocation()
+  const { adicionar } = useFichas()
   useEffect(() => { document.documentElement.lang = T.l === 'pt' ? 'pt-BR' : T.l }, [T.l])
   useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])
   return (
@@ -21,7 +24,7 @@ export default function App() {
         </Link>
         <nav className="topo-nav">
           <NavLink to="/" end>{T.t('nav.inicio')}</NavLink>
-          <NavLink to="/criar">{T.t('nav.criar')}</NavLink>
+          <NavLink to="/criar" onClick={() => adicionar()}>{T.t('nav.criar')}</NavLink>
           <NavLink to="/ficha">{T.t('nav.ficha')}</NavLink>
         </nav>
         <div className="idiomas" role="group" aria-label={T.t('nav.idioma')}>
@@ -33,7 +36,8 @@ export default function App() {
       <main className="principal">
         <Routes>
           <Route path="/" element={<Inicio />} />
-          <Route path="/criar" element={<Criar />} />
+          <Route path="/criar" element={<Rapido />} />
+          <Route path="/editar" element={<Criar />} />
           <Route path="/ficha" element={<Ficha />} />
           <Route path="/sobre" element={<Sobre />} />
           <Route path="*" element={<Inicio />} />

@@ -117,7 +117,7 @@ export function PassoAtributos({ f, alterar, calc }) {
   )
 }
 
-function EscolhaASI({ n, f, alterar }) {
+export function EscolhaASI({ n, f, alterar }) {
   const T = useT()
   const e = f.asi[n] || { tipo: 'atrib', atrib: {} }
   const set = (v) => alterar({ asi: { ...f.asi, [n]: v } })

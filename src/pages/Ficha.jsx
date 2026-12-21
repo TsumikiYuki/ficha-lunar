@@ -80,7 +80,7 @@ export default function Ficha() {
           {lista.map((f) => <option key={f.id} value={f.id}>{(f.nome || T.t('ficha.semNome')) + (f.classe ? ' · ' + T.nome('classes', f.classe) + ' ' + f.nivel : '')}</option>)}
         </select>
         <div className="barra-botoes">
-          <Link to="/criar" className="botao pequeno">✎ {T.t('ficha.editar')}</Link>
+          <Link to="/editar" className="botao pequeno">✎ {T.t('ficha.editar')}</Link>
           <button className="botao pequeno" onClick={() => setSubindo(true)} disabled={atual.nivel >= 20 || !atual.classe}>▲ {T.t('ficha.subirNivel')}</button>
           <button className="botao pequeno fantasma" onClick={() => setExportando('png')} disabled={!!exportando}>↓ PNG</button>
           <button className="botao pequeno fantasma" onClick={() => setExportando('jpg')} disabled={!!exportando}>↓ JPG</button>

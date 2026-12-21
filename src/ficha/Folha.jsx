@@ -264,7 +264,7 @@ function Parte2({ f, calc, alterar, exportar }) {
           {[...feats.map((x) => ['features', x.id, x.lvl]), ...opcoes.map((x) => ['features', x]), ...traits.map((t) => ['traits', t])].map(([sec, id, lvl]) => (
             <div key={sec + id} className="carac">
               <button className="carac-nome" onClick={() => !exportar && setAberta(aberta === id ? null : id)} disabled={exportar}>
-                {T.nome(sec, id)}{lvl ? <small> · {T.t('c.nivelN', { n: lvl })}</small> : sec === 'traits' ? <small> · {T.t('ficha.racial')}</small> : null}
+                {T.nome(sec, id)}{sec === 'features' && f.classeEsc.livres[id] ? ': ' + f.classeEsc.livres[id] : ''}{lvl ? <small> · {T.t('c.nivelN', { n: lvl })}</small> : sec === 'traits' ? <small> · {T.t('ficha.racial')}</small> : null}
               </button>
               {(T.resumo(sec, id) || aberta === id) && <p>{T.resumo(sec, id) || T.srd(sec, id)}</p>}
             </div>
