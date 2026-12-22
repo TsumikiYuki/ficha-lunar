@@ -5,7 +5,7 @@
 
 // ============================================================ apoio
 // Coloque aqui o link de apoio (Livepix, apoia.se, Ko-fi…). Vazio = o botão não aparece.
-const APOIO = { url: '', nome: '' }
+const APOIO = { url: 'https://livepix.gg/tsumiki', nome: 'Livepix' }
 // Contador de visitas (GoatCounter: grátis, sem cookies). Coloque o código da sua conta, ex.: 'lunarneko'. Vazio = desligado.
 const CONTADOR = ''
 
