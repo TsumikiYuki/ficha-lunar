@@ -232,6 +232,7 @@ const blobDe = (c, tipo, q) => new Promise((ok) => c.toBlob(ok, tipo, q))
 
 // salva pelo Claude (quando o site roda dentro do claude.ai) ou baixa direto (GitHub Pages)
 async function salvarArquivo(nome, dados) {
+  if (FL.nativo) return FL.nativo.guardar(nome, dados)   // app Android: junta e compartilha no fim
   const dl = window.claude?.use ? await Promise.race([window.claude.use('downloads'), new Promise((r) => setTimeout(() => r(null), 4000))]) : null
   if (dl) { await dl.save({ filename: nome, data: dados }); return }
   const url = URL.createObjectURL(dados instanceof Blob ? dados : new Blob([dados]))
@@ -268,6 +269,9 @@ FL.previa = async function (pag) {
   return c.toDataURL('image/jpeg', 0.8)
 }
 FL.baixar = async function (formato, pag = 1) {
+  try { return await baixarTudo(formato, pag) } finally { if (FL.nativo) await FL.nativo.enviar() }
+}
+async function baixarTudo(formato, pag) {
   const f = FL.atual()
   let base = (f.nome || 'ficha').normalize('NFC').replace(/[^\p{L}\p{N} _.-]+/gu, '').trim() || 'ficha'
   if (formato === 'json') return salvarArquivo(base + '.json', JSON.stringify({ ...f, hist: [] }, null, 1))

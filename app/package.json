@@ -1,0 +1,30 @@
+{
+  "name": "ficha-lunar-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App Android da Ficha Lunar (Capacitor). O site em ../docs é copiado para www/ e empacotado.",
+  "scripts": {
+    "web": "node scripts/copiar-web.mjs",
+    "sync": "npm run web && npx cap sync android",
+    "apk": "npm run sync && cd android && ./gradlew assembleRelease",
+    "aab": "npm run sync && cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/browser": "^8.0.0",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "8.7.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1"
+  }
+}

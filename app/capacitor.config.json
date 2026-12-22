@@ -1,0 +1,13 @@
+{
+  "appId": "br.com.lunarneko.ficha",
+  "appName": "Ficha Lunar",
+  "webDir": "www",
+  "backgroundColor": "#0d0c17",
+  "android": {
+    "backgroundColor": "#0d0c17",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "StatusBar": { "backgroundColor": "#0d0c17", "style": "DARK", "overlaysWebView": false }
+  }
+}

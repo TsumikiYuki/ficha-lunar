@@ -72,23 +72,24 @@ const UI = {
   magiasPers: ['Magias personalizadas', 'Custom spells', 'Conjuros personalizados'], exMagia: ['ex.: Raio Estelar', 'e.g. Star Ray', 'ej.: Rayo Estelar'],
   semMagiaClasse: ['Sua classe não conjura magias, mas você pode criar magias personalizadas abaixo.', "Your class doesn't cast spells, but you can create custom spells below.", 'Tu clase no lanza conjuros, pero puedes crear conjuros personalizados abajo.'],
   dicaEditarExtra: ['Pra mudar ou apagar um ataque personalizado, use o modo edição (✎).', 'To change or delete a custom attack, use edit mode (✎).', 'Para cambiar o borrar un ataque personalizado, usa el modo edición (✎).'],
+  appAndroid: ['Baixar app Android', 'Download Android app', 'Descargar app Android'], appAndroidD: ['APK · funciona sem internet', 'APK · works offline', 'APK · funciona sin internet'],
   apoiar: ['Apoiar', 'Support', 'Apoyar'], apoioD: ['A Ficha Lunar é grátis e sem anúncios. Se ela te ajudou, dá uma força pra manter o projeto vivo ✦', 'Ficha Lunar is free and ad-free. If it helped you, chip in to keep the project alive ✦', 'Ficha Lunar es gratis y sin anuncios. Si te ayudó, échale una mano al proyecto ✦'],
   sobreT: ['Sobre a Ficha Lunar', 'About Ficha Lunar', 'Sobre Ficha Lunar'],
   tituloSite: ['Ficha Lunar · Criador de ficha de D&D 5e grátis, rápido e no celular', 'Ficha Lunar · Free, fast D&D 5e character sheet maker for mobile', 'Ficha Lunar · Creador de hojas de D&D 5e gratis, rápido y en el móvil'],
   faq: [[
     ['O que é a Ficha Lunar?', 'Um criador e ficha de personagem de D&D 5ª edição feito pra ser rápido no celular: tudo já vem pré-escolhido e você só ajusta o que quiser. Depois é só jogar — a ficha calcula, rola os dados e sobe de nível.'],
     ['É grátis? Precisa de conta?', 'É grátis, sem cadastro e sem anúncios.'],
-    ['Dá pra instalar como app?', 'Sim. No celular, abra o menu do navegador e toque em "Adicionar à tela inicial" (ou "Instalar app"). Depois da primeira visita ela funciona até sem internet.'],
+    ['Tem app pra Android?', 'Tem! Menu (⋮) → Baixar app Android. Ele funciona sem internet. No iPhone, use o menu do navegador → "Adicionar à tela inicial".'],
     ['Posso usar raças e classes de outros livros?', 'As regras prontas são as abertas do SRD 5.1. Pra coisas de outros livros, use o arquétipo "Outro", os itens livres e o modo edição (✎) pra ajustar qualquer número.'],
   ], [
     ['What is Ficha Lunar?', 'A D&D 5th edition character builder and sheet made to be fast on your phone: everything comes pre-picked and you only tweak what you want. Then just play — the sheet does the math, rolls dice and levels up.'],
     ['Is it free? Do I need an account?', 'It is free, with no sign-up and no ads.'],
-    ['Can I install it as an app?', 'Yes. On your phone, open the browser menu and tap "Add to Home screen" (or "Install app"). After the first visit it even works offline.'],
+    ['Is there an Android app?', 'Yes! Menu (⋮) → Download Android app. It works offline. On iPhone, use the browser menu → "Add to Home Screen".'],
     ['Can I use races and classes from other books?', 'The built-in rules are the open SRD 5.1. For other books, use the "Other" archetype, free items and edit mode (✎) to change any number.'],
   ], [
     ['¿Qué es Ficha Lunar?', 'Un creador y hoja de personaje de D&D 5ª edición hecho para ser rápido en el móvil: todo viene preelegido y solo ajustas lo que quieras. Luego a jugar: la hoja calcula, tira los dados y sube de nivel.'],
     ['¿Es gratis? ¿Necesito cuenta?', 'Es gratis, sin registro y sin anuncios.'],
-    ['¿Se puede instalar como app?', 'Sí. En el móvil, abre el menú del navegador y toca "Añadir a pantalla de inicio" (o "Instalar app"). Tras la primera visita funciona incluso sin internet.'],
+    ['¿Hay app para Android?', '¡Sí! Menú (⋮) → Descargar app Android. Funciona sin internet. En iPhone, usa el menú del navegador → "Añadir a pantalla de inicio".'],
     ['¿Puedo usar razas y clases de otros libros?', 'Las reglas incluidas son las abiertas del SRD 5.1. Para otros libros, usa el arquetipo "Otro", los objetos libres y el modo edición (✎) para cambiar cualquier número.'],
   ]], editar: ['Editar ficha', 'Edit sheet', 'Editar hoja'],
   modoEdD: ['Modo edição: toque em qualquer número para mudar', 'Edit mode: tap any number to change it', 'Modo edición: toca cualquier número para cambiarlo'],
@@ -1204,7 +1205,8 @@ const JANELAS = {
     ['subir', t('subirNivel')], ['descanso" data-t="curto', t('descCurto')], ['descanso" data-t="longo', t('descLongo')], ['visual', t('personalizar')], ['export', t('exportar')],
     ...(f.hist?.length ? [['desfazer', t('desfazerNivel')]] : []), ['refazer', t('editarCriacao')], ['nova', t('novaFicha')], ['modoEditar" data-x="', '✎ ' + t('editar')], ['avisos', '⚠ ' + t('avisos')], ['termos', '📜 ' + t('termos')], ['apagarQ', t('apagar')],
   ].map(([a, n]) => `<button class="op" data-a="${a}"><i class="bola"></i><span class="nm">${n}</span></button>`).join('')}
-    ${APOIO.url ? `<a class="op" href="${esc(APOIO.url)}" target="_blank" rel="noopener"><i class="bola"></i><span class="nm">♥ ${t('apoiar')}</span></a>` : ''}</div>
+    ${APOIO.url ? `<a class="op" href="${esc(APOIO.url)}" target="_blank" rel="noopener"><i class="bola"></i><span class="nm">♥ ${t('apoiar')}</span></a>` : ''}
+    ${!document.documentElement.classList.contains('app-nativo') ? `<a class="op" href="app/ficha-lunar.apk" download><i class="bola"></i><span class="nm">📱 ${t('appAndroid')}<small>${t('appAndroidD')}</small></span></a>` : ''}</div>
     <div class="grp-t">${t('idioma')}</div><div class="seg">${['pt', 'en', 'es'].map((l) => `<button class="${idioma === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l.toUpperCase()}</button>`).join('')}</div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
   lista: () => janela({ titulo: t('minhasFichas'), corpo: `<div class="ops">${fichas.filter((x) => x.criado || x.id === atualId).map((x) => op(x.id === atualId, x.nome || t('semNome'), nm('ra', x.raca, x) + ' · ' + nm('cl', x.classe, x) + ' ' + x.nivel, '', `data-a="abrir" data-v="${x.id}"`, false, x.visual.cor || CORES[x.classe])).join('')}</div>`,
@@ -1611,6 +1613,14 @@ async function iniciar() {
   render()
 }
 window.FichaLunar = { atual, calc, t, nm, sg, nomeSub, ATR, ab3, nomeItem, trad, spl, idioma: () => idioma,
+  // botão voltar do celular: fecha o que estiver aberto; devolve false se não tinha nada pra fechar
+  voltar: () => {
+    if (document.getElementById('rol').innerHTML) { document.getElementById('rol').innerHTML = ''; return true }
+    if (ui.dlg?.tipo === 'criar') { ACOES.cVoltar(null, {}, atual()); render(); return true }
+    if (ui.dlg) { ui.dlg = ui.dlg.antes || null; render(); return true }
+    if (ui.editar) { ui.editar = false; render(); return true }
+    return false
+  },
   idiomasTxt: (f) => (f.raca === 'custom' ? (rac('custom').custom.idiomas || '') : rac(f.raca).langs.map((l) => nm('la', l)).join(', ')) + (f.notas.idiomas ? ', ' + f.notas.idiomas : '') }
 iniciar().catch((e) => { document.getElementById('prog').textContent = 'Erro: ' + e.message })
 }

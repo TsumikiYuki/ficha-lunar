@@ -51,3 +51,16 @@ A versão anterior do site está no ramo `versao-antiga`.
 ## Créditos
 Regras do **SRD 5.1** (CC-BY-4.0), dados do [5e-bits/5e-database](https://github.com/5e-bits/5e-database) (MIT).
 GIF feito com [gifenc](https://github.com/mattdesl/gifenc) (MIT). Não é um produto oficial.
+
+## App Android
+Projeto em `app/` (Capacitor 8). O site de `docs/` vai empacotado dentro do app, com as fontes, e funciona sem internet.
+No app, "Baixar" abre o Compartilhar do Android, o botão voltar fecha as janelas e os links abrem no navegador.
+
+```
+cd app
+npm install
+FICHA_CHAVE=/caminho/para/chave.properties npm run apk   # APK assinado → android/app/build/outputs/apk/release/
+FICHA_CHAVE=/caminho/para/chave.properties npm run aab   # pra Play Store → android/app/build/outputs/bundle/release/
+```
+Precisa do Android SDK (platform 36) e do JDK 21. A **chave de assinatura nunca vai pro repositório**.
+O APK publicado fica em `docs/app/ficha-lunar.apk` (página: `/app/`). A cada versão nova, aumente `versionCode` em `app/android/app/build.gradle`.

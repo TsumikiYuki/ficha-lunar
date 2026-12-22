@@ -385,3 +385,9 @@ a.op { color: inherit; text-decoration: none; }
 .pers .seg { margin-bottom: 8px; }
 .pers .seg { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
 .pers .seg button { font-size: 12px; letter-spacing: 0; }
+
+/* app Android: respeita a barra de status e a de navegação */
+.topo { padding-top: max(8px, env(safe-area-inset-top)); }
+.folha { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+.rol { bottom: calc(14px + env(safe-area-inset-bottom)); }
+.app-nativo .ico[data-a=export] { display: none; }
