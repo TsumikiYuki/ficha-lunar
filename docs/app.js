@@ -56,6 +56,22 @@ const UI = {
   personalizar: ['Personalizar visual', 'Customize look', 'Personalizar aspecto'], exportar: ['Baixar / Importar', 'Download / Import', 'Descargar / Importar'],
   salvs: ['Salvaguardas', 'Saving Throws', 'Salvaciones'],
   avisos: ['Avisos', 'Notices', 'Avisos'],
+  raPers: ['Raça personalizada', 'Custom race', 'Raza personalizada'], clPers: ['Classe personalizada', 'Custom class', 'Clase personalizada'],
+  persD: ['Homebrew: você escreve o nome e os bônus', 'Homebrew: you type the name and bonuses', 'Homebrew: tú escribes el nombre y los bonos'],
+  nomeRaca: ['Nome da raça', 'Race name', 'Nombre de la raza'], exRaca: ['ex.: Sereia', 'e.g. Merfolk', 'ej.: Sirena'], exIdiomas: ['ex.: Comum, Aquan', 'e.g. Common, Aquan', 'ej.: Común, Acuano'],
+  tracosRaca: ['Traços (um por linha: Nome: descrição)', 'Traits (one per line: Name: description)', 'Rasgos (uno por línea: Nombre: descripción)'],
+  exTracos: ['Respirar na água: você respira debaixo d’água.\nVisão no escuro: enxerga 18 m no escuro.', 'Water breathing: you can breathe underwater.\nDarkvision: you see 60 ft in the dark.', 'Respirar bajo el agua: respiras bajo el agua.\nVisión en la oscuridad: ves 18 m en la oscuridad.'],
+  nomeClasse: ['Nome da classe', 'Class name', 'Nombre de la clase'], exClasse: ['ex.: Mahou Shoujo', 'e.g. Magical Girl', 'ej.: Chica Mágica'],
+  quantasPer: ['Perícias à escolha (de qualquer lista)', 'Skill picks (from any list)', 'Habilidades a elegir (de cualquier lista)'],
+  semMagia: ['Nenhuma', 'None', 'Ninguna'], magCompleta: ['Completa', 'Full', 'Completa'], magMetade: ['Metade', 'Half', 'Media'], magPacto: ['Pacto', 'Pact', 'Pacto'],
+  caracteristicas: ['Características (uma por linha: Nome: descrição)', 'Features (one per line: Name: description)', 'Rasgos de clase (uno por línea: Nombre: descripción)'],
+  exCarac: ['Transformação: ação bônus, ganha 10 PV temporários.\nVarinha estelar: ataque mágico 1d8 radiante.', 'Transformation: bonus action, gain 10 temporary HP.\nStar wand: magic attack 1d8 radiant.', 'Transformación: acción adicional, ganas 10 PG temporales.\nVarita estelar: ataque mágico 1d8 radiante.'],
+  ataquePers: ['Ataque personalizado', 'Custom attack', 'Ataque personalizado'], ataquePersD: ['Pra armas mágicas, ataques naturais ou homebrew.', 'For magic weapons, natural attacks or homebrew.', 'Para armas mágicas, ataques naturales o homebrew.'],
+  exAtaque: ['ex.: Garras', 'e.g. Claws', 'ej.: Garras'], tipoNota: ['Tipo de dano ou nota', 'Damage type or note', 'Tipo de daño o nota'], exTipo: ['cortante, alcance 1,5 m', 'slashing, reach 5 ft', 'cortante, alcance 1,5 m'],
+  remover: ['Remover', 'Remove', 'Quitar'], adicionar: ['Adicionar', 'Add', 'Añadir'], descricao: ['Descrição', 'Description', 'Descripción'],
+  magiasPers: ['Magias personalizadas', 'Custom spells', 'Conjuros personalizados'], exMagia: ['ex.: Raio Estelar', 'e.g. Star Ray', 'ej.: Rayo Estelar'],
+  semMagiaClasse: ['Sua classe não conjura magias, mas você pode criar magias personalizadas abaixo.', "Your class doesn't cast spells, but you can create custom spells below.", 'Tu clase no lanza conjuros, pero puedes crear conjuros personalizados abajo.'],
+  dicaEditarExtra: ['Pra mudar ou apagar um ataque personalizado, use o modo edição (✎).', 'To change or delete a custom attack, use edit mode (✎).', 'Para cambiar o borrar un ataque personalizado, usa el modo edición (✎).'],
   apoiar: ['Apoiar', 'Support', 'Apoyar'], apoioD: ['A Ficha Lunar é grátis e sem anúncios. Se ela te ajudou, dá uma força pra manter o projeto vivo ✦', 'Ficha Lunar is free and ad-free. If it helped you, chip in to keep the project alive ✦', 'Ficha Lunar es gratis y sin anuncios. Si te ayudó, échale una mano al proyecto ✦'],
   sobreT: ['Sobre a Ficha Lunar', 'About Ficha Lunar', 'Sobre Ficha Lunar'],
   tituloSite: ['Ficha Lunar · Criador de ficha de D&D 5e grátis, rápido e no celular', 'Ficha Lunar · Free, fast D&D 5e character sheet maker for mobile', 'Ficha Lunar · Creador de hojas de D&D 5e gratis, rápido y en el móvil'],
@@ -237,8 +253,16 @@ let fichas = [], atualId = null
 let ui = { aba: 'pericias', dlg: null }
 const LI = () => ({ pt: 0, en: 1, es: 2 }[idioma])
 const t = (k, v) => { let s = (UI[k] || [k])[LI()] || UI[k][0]; if (v) for (const [a, b] of Object.entries(v)) s = s.replace('{' + a + '}', b); return s }
-const nm = (cat, id) => (TX[cat + ':' + id] || [])[0] || String(id).replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
-const ds = (cat, id) => (TX[cat + ':' + id] || [])[1] || ''
+const nm = (cat, id, f = atual()) => {
+  if (id === 'custom' && cat === 'ra') return f?.racaCustom?.nome || t('raPers')
+  if (id === 'custom' && cat === 'cl') return f?.classeCustom?.nome || t('clPers')
+  if (cat === 'sp' && String(id).startsWith('x_')) return (f?.magExtra || []).find((m) => m.id === id)?.nome || '?'
+  return (TX[cat + ':' + id] || [])[0] || String(id).replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
+}
+const ds = (cat, id) => {
+  if (cat === 'sp' && String(id).startsWith('x_')) return (atual()?.magExtra || []).find((m) => m.id === id)?.desc || ''
+  return (TX[cat + ':' + id] || [])[1] || ''
+}
 const ab3 = (a) => AB[a][LI()]
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const sg = (n) => (n >= 0 ? '+' + n : '−' + Math.abs(n))
@@ -258,7 +282,7 @@ function carregarLocal() {
 window.claude?.hot?.snapshot?.(() => ({ estado: { fichas, atualId, idioma, ui: { aba: ui.aba, dlg: ui.dlg } } }))
 
 // ============================================================ regras
-const CORES = { barbarian: '#e8584a', bard: '#e46ad0', cleric: '#f0cf5a', druid: '#86c97a', fighter: '#ec8d45', monk: '#4fc7d4', paladin: '#f3d98a', ranger: '#5fcf8f', rogue: '#a596ff', sorcerer: '#ef6f9f', warlock: '#b07cff', wizard: '#62a2ff' }
+const CORES = { custom: '#d9b45a', barbarian: '#e8584a', bard: '#e46ad0', cleric: '#f0cf5a', druid: '#86c97a', fighter: '#ec8d45', monk: '#4fc7d4', paladin: '#f3d98a', ranger: '#5fcf8f', rogue: '#a596ff', sorcerer: '#ef6f9f', warlock: '#b07cff', wizard: '#62a2ff' }
 const SUG_ATR = {
   barbarian: { str: 15, con: 14, dex: 13, wis: 12, cha: 10, int: 8 }, bard: { cha: 15, dex: 14, con: 13, wis: 12, int: 10, str: 8 },
   cleric: { wis: 15, con: 14, str: 13, cha: 12, dex: 10, int: 8 }, druid: { wis: 15, con: 14, dex: 13, int: 12, cha: 10, str: 8 },
@@ -266,6 +290,14 @@ const SUG_ATR = {
   paladin: { str: 15, cha: 14, con: 13, wis: 12, dex: 10, int: 8 }, ranger: { dex: 15, wis: 14, con: 13, str: 12, int: 10, cha: 8 },
   rogue: { dex: 15, int: 14, con: 13, wis: 12, cha: 10, str: 8 }, sorcerer: { cha: 15, con: 14, dex: 13, wis: 12, int: 10, str: 8 },
   warlock: { cha: 15, con: 14, dex: 13, wis: 12, int: 10, str: 8 }, wizard: { int: 15, con: 14, dex: 13, wis: 12, cha: 10, str: 8 },
+  custom: { str: 15, con: 14, dex: 13, wis: 12, cha: 10, int: 8 },
+}
+function sugAtr(f) {
+  if (f.classe !== 'custom') return SUG_ATR[f.classe]
+  const cc = { ...CC0(), ...(f.classeCustom || {}) }
+  const pri = cc.magia ? cc.ab : cc.saves[0] || 'str'
+  const ord = [pri, 'con', ...['dex', 'str', 'wis', 'cha', 'int'].filter((x) => x !== pri)]
+  return Object.fromEntries(ord.map((x, i) => [x, [15, 14, 13, 12, 10, 8][i]]))
 }
 const SUG_PER = {
   barbarian: ['athletics', 'perception', 'intimidation', 'survival'], bard: ['persuasion', 'deception', 'performance', 'insight', 'perception', 'stealth'],
@@ -274,6 +306,7 @@ const SUG_PER = {
   paladin: ['athletics', 'persuasion', 'insight', 'intimidation'], ranger: ['perception', 'stealth', 'survival', 'nature', 'athletics'],
   rogue: ['stealth', 'perception', 'sleight-of-hand', 'acrobatics', 'deception', 'investigation', 'insight'], sorcerer: ['arcana', 'persuasion', 'deception', 'insight'],
   warlock: ['arcana', 'deception', 'intimidation', 'investigation'], wizard: ['arcana', 'investigation', 'history', 'insight'],
+  custom: ['perception', 'athletics', 'insight', 'persuasion', 'stealth', 'arcana'],
 }
 const SUG_MAG = {
   bard: ['vicious-mockery', 'mage-hand', 'light', 'healing-word', 'cure-wounds', 'sleep', 'charm-person', 'faerie-fire', 'dissonant-whispers'],
@@ -282,7 +315,8 @@ const SUG_MAG = {
   sorcerer: ['fire-bolt', 'ray-of-frost', 'mage-hand', 'light', 'prestidigitation', 'magic-missile', 'shield', 'burning-hands', 'sleep'],
   warlock: ['eldritch-blast', 'mage-hand', 'minor-illusion', 'charm-person', 'protection-from-evil-and-good', 'expeditious-retreat'],
   wizard: ['fire-bolt', 'mage-hand', 'light', 'magic-missile', 'shield', 'mage-armor', 'sleep', 'detect-magic', 'burning-hands', 'thunderwave'],
-  ranger: ['cure-wounds', 'hunters-mark', 'goodberry', 'fog-cloud'], paladin: ['cure-wounds', 'bless', 'shield-of-faith', 'divine-favor', 'heroism'],
+  ranger: ['cure-wounds', 'hunters-mark', 'goodberry', 'fog-cloud'],
+  custom: ['fire-bolt', 'light', 'mage-hand', 'guidance', 'magic-missile', 'cure-wounds', 'shield', 'healing-word', 'bless', 'sleep', 'thunderwave'], paladin: ['cure-wounds', 'bless', 'shield-of-faith', 'divine-favor', 'heroism'],
 }
 const SUG_OPC = { 'fighter-fighting-style': 'fighter-fighting-style-defense', 'paladin-fighting-style': 'fighting-style-defense', 'ranger-fighting-style': 'fighting-style-archery' }
 const CONHECIDAS = {
@@ -304,16 +338,48 @@ const KITS = {
   sorcerer: { g: [[['w:crossbow-light', 'i:bolts*20'], ['w:quarterstaff']], [['i:component-pouch'], ['i:arcane-focus']], [['i:dungeoneers-pack'], ['i:explorers-pack']]], f: ['w:dagger*2'] },
   warlock: { g: [[['w:crossbow-light', 'i:bolts*20'], ['w:quarterstaff']], [['i:component-pouch'], ['i:arcane-focus']], [['i:scholars-pack'], ['i:dungeoneers-pack']]], f: ['a:leather-armor', 'w:dagger*2'] },
   wizard: { g: [[['w:quarterstaff'], ['w:dagger']], [['i:component-pouch'], ['i:arcane-focus']], [['i:scholars-pack'], ['i:explorers-pack']]], f: ['i:spellbook'] },
+  custom: { g: [[['w:dagger'], ['w:quarterstaff'], ['w:longsword']], [['a:leather-armor'], []], [['i:explorers-pack'], ['i:dungeoneers-pack']]], f: [] },
 }
 const BG_ITENS = ['i:prayer-book', 'i:incense*5', 'i:vestments', 'i:clothes', 'i:pouch']
 const NOMES = { a: ['Ae', 'Bri', 'Cael', 'Da', 'El', 'Fen', 'Gal', 'Ha', 'Is', 'Ka', 'Lu', 'Mi', 'Na', 'Or', 'Ry', 'Se', 'Tha', 'Va', 'Ys', 'Zo'], b: ['ra', 'len', 'mir', 'dor', 'wyn', 'thas', 'ria', 'ven', 'lis', 'gar', 'nna', 'rin', 'sa', 'th', 'van'], c: ['', '', 'a', 'el', 'is', 'or', 'ys', 'iel'] }
 const pick = (a) => a[Math.floor(Math.random() * a.length)]
 
-const cls = (id) => R.classes.find((c) => c.id === id)
-const rac = (id) => R.races.find((r) => r.id === id)
+const cls = (id) => (id === 'custom' ? classeCustom() : R.classes.find((c) => c.id === id))
+const rac = (id) => (id === 'custom' ? racaCustom() : R.races.find((r) => r.id === id))
+const RC0 = () => ({ nome: '', bonus: {}, desl: 30, idiomas: '', tracos: '' })
+const CC0 = () => ({ nome: '', hd: 8, saves: ['str', 'con'], nPer: 2, profs: ['light-armor', 'simple-weapons'], magia: '', ab: 'int', tracos: '' })
+function racaCustom() {
+  const rc = { ...RC0(), ...(atual()?.racaCustom || {}) }
+  return { id: 'custom', base: 'custom', speed: +rc.desl || 30, bonus: rc.bonus || {}, traits: [], langs: [], custom: rc }
+}
+// classe montada com as escolhas da pessoa; espaços de magia copiados de uma classe do livro
+let _cc = { k: '', v: null }
+function classeCustom() {
+  const cc = { ...CC0(), ...(atual()?.classeCustom || {}) }
+  const k = JSON.stringify(cc)
+  if (_cc.k === k) return _cc.v
+  const mod = { completa: 'wizard', metade: 'paladin', pacto: 'warlock' }[cc.magia]
+  const base = mod ? R.classes.find((c) => c.id === mod) : null
+  const wiz = R.classes.find((c) => c.id === 'wizard')
+  const L = wiz.L.map((l, i) => {
+    const e = { p: l.p, f: [], a: l.a }
+    if (base?.L[i].s) e.s = base.L[i].s
+    if (base?.L[i].c) e.c = base.L[i].c
+    return e
+  })
+  const v = { id: 'custom', hd: +cc.hd || 8, saves: cc.saves.slice(0, 6), sk: { n: +cc.nPer || 2, from: R.skills.map((s) => s.id) }, profs: cc.profs, ab: cc.magia ? cc.ab : null, subLvl: 99, subs: [], L, custom: cc }
+  _cc = { k, v }
+  return v
+}
+const daClasse = (s, f) => f.classe === 'custom' || s[2].includes(f.classe)
+// linhas "Nome: descrição" viram traços
+const linhasTraco = (txt) => String(txt || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const i = l.indexOf(':'); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : [l, ''] })
 const arma = (id) => R.weapons.find((w) => w.id === id)
 const armad = (id) => R.armor.find((a) => a.id === id)
-const spl = (id) => R.spellMap[id]
+const spl = (id) => {
+  if (String(id).startsWith('x_')) { const m = (atual()?.magExtra || []).find((x) => x.id === id); return m ? [m.id, +m.nv || 0, [], '', m.tempo || '', m.alcance || '', '', '', 0, 0] : undefined }
+  return R.spellMap[id]
+}
 
 function novaFicha() {
   const f = {
@@ -323,6 +389,7 @@ function novaFicha() {
     eq: { g: {}, armadura: '', escudo: false }, itens: [], moedas: { pc: 0, pp: 0, pe: 0, po: 15, pl: 0 },
     notas: { aparencia: '', personalidade: '', historia: '', notas: '', idiomas: '' }, alin: '', insp: false, morte: { s: 0, f: 0 },
     visual: { tema: 'lunar', cor: '', canto: 'redondo', fundo: 'estrelas', retrato: '', img: '', neon: true }, hist: [],
+    racaCustom: RC0(), classeCustom: CC0(), magExtra: [], ataquesExtra: [],
   }
   sugerirTudo(f)
   return f
@@ -333,18 +400,18 @@ function sugerirTudo(f) {
   const c = cls(f.classe)
   f.sub = c.subLvl <= f.nivel ? c.subs[0].id : ''
   f.subNome = ''
-  if (f.metodo === 'padrao' || f.metodo === 'compra') f.base = { ...SUG_ATR[f.classe] }
+  if (f.metodo === 'padrao' || f.metodo === 'compra') f.base = { ...sugAtr(f) }
   if (f.metodo === 'rolar' && f.rolados.length) distribuir(f, f.rolados)
   sugerirMeio(f); sugerirPericias(f); sugerirOpcoes(f); sugerirEquip(f); sugerirMagias(f)
 }
 function distribuir(f, nums) {
-  const ord = Object.entries(SUG_ATR[f.classe]).sort((a, b) => b[1] - a[1]).map((x) => x[0])
+  const ord = Object.entries(sugAtr(f)).sort((a, b) => b[1] - a[1]).map((x) => x[0])
   const s = [...nums].sort((a, b) => b - a)
   ord.forEach((a, i) => (f.base[a] = s[i]))
 }
 function sugerirMeio(f) {
   if (f.raca !== 'half-elf') { f.meio = []; return }
-  const ord = Object.entries(SUG_ATR[f.classe]).sort((a, b) => b[1] - a[1]).map((x) => x[0]).filter((a) => a !== 'cha')
+  const ord = Object.entries(sugAtr(f)).sort((a, b) => b[1] - a[1]).map((x) => x[0]).filter((a) => a !== 'cha')
   f.meio = ord.slice(0, 2)
 }
 function perFixas(f) {
@@ -446,14 +513,18 @@ function regraMagia(f) {
   if (!c.ab) return null
   const lv = f.nivel, L = c.L[lv - 1], mo = md(atrTotal(f)[c.ab])
   const r = { ab: c.ab, truques: L.c || 0, max: maxNivelMagia(f), tipo: '', n: 0 }
-  if (CONHECIDAS[c.id]) { r.tipo = 'k'; r.n = CONHECIDAS[c.id][lv - 1] }
+  if (c.id === 'custom') {
+    const m = c.custom.magia
+    if (m === 'pacto') { r.tipo = 'k'; r.n = CONHECIDAS.warlock[lv - 1] }
+    else { r.tipo = 'p'; r.n = m === 'metade' ? (lv >= 2 ? Math.max(1, mo + Math.floor(lv / 2)) : 0) : Math.max(1, mo + lv) }
+  } else if (CONHECIDAS[c.id]) { r.tipo = 'k'; r.n = CONHECIDAS[c.id][lv - 1] }
   else if (c.id === 'wizard') { r.tipo = 'w'; r.n = 6 + 2 * (lv - 1); r.prep = Math.max(1, mo + lv) }
   else if (c.id === 'paladin') { r.tipo = 'p'; r.n = lv >= 2 ? Math.max(1, mo + Math.floor(lv / 2)) : 0 }
   else { r.tipo = 'p'; r.n = Math.max(1, mo + lv) }
   if (!r.truques && !r.n && !r.max) return null
   return r
 }
-function listaClasse(f, lvlMax) { return R.spells.filter((s) => s[2].includes(f.classe) && s[1] >= (lvlMax === 0 ? 0 : 1) && s[1] <= lvlMax) }
+function listaClasse(f, lvlMax) { return R.spells.filter((s) => daClasse(s, f) && s[1] >= (lvlMax === 0 ? 0 : 1) && s[1] <= lvlMax) }
 function magiasDominio(f) {
   const s = cls(f.classe).subs.find((x) => x.id === f.sub)
   if (!s || !s.sp.length) return []
@@ -464,7 +535,7 @@ function completarMagias(f) {
   if (!r) return
   const sug = SUG_MAG[f.classe] || [], dom = new Set(magiasDominio(f))
   const completa = (atual, n, lista) => { const ids = new Set(lista.map((s) => s[0])); const out = atual.filter((x) => ids.has(x)); for (const id of sug.concat(lista.map((s) => s[0]))) if (out.length < n && ids.has(id) && !out.includes(id) && !dom.has(id)) out.push(id); return out }
-  const cant = R.spells.filter((s) => s[1] === 0 && s[2].includes(f.classe))
+  const cant = R.spells.filter((s) => s[1] === 0 && daClasse(s, f))
   f.mag.c = completa(f.mag.c, r.truques, cant)
   const lst = listaClasse(f, r.max).sort((a, b) => b[1] - a[1])
   if (r.tipo === 'k' || r.tipo === 'w') f.mag.k = completa(f.mag.k, r.n, lst)
@@ -477,7 +548,7 @@ function sugerirMagias(f) {
   if (!r) return
   const sug = SUG_MAG[f.classe] || []
   const enche = (lista, n, ids) => { const out = []; for (const id of sug.concat(lista.map((s) => s[0]))) if (out.length < n && ids.has(id) && !out.includes(id)) out.push(id); return out }
-  const cant = R.spells.filter((s) => s[1] === 0 && s[2].includes(f.classe))
+  const cant = R.spells.filter((s) => s[1] === 0 && daClasse(s, f))
   f.mag.c = enche(cant, r.truques, new Set(cant.map((s) => s[0])))
   const lst = listaClasse(f, r.max), ids = new Set(lst.map((s) => s[0])), dom = new Set(magiasDominio(f))
   for (const x of dom) ids.delete(x)
@@ -576,6 +647,10 @@ function calc(f) {
     const props = w.pr.filter((p) => p !== 'monk').map((p) => nm('pr', p)).concat(w.r && ranged ? [w.r[0] + '/' + w.r[1] + ' ft'] : [])
     ataques.push({ id: w.id, n: nm('we', w.id), bon, dado, dmg, tipo: nm('da', w.t), props: props.join(' · '), pf })
   }
+  for (const x of f.ataquesExtra || []) {
+    const m = String(x.d || '').replace(/\s/g, '').toLowerCase().match(/^(\d+d\d+)?([+-]\d+)?$/)
+    ataques.push({ id: x.id, n: x.n, bon: +x.bon || 0, dado: m?.[1] || null, dmg: m ? +(m[2] || 0) : 0, tipo: x.tipo || '', props: m ? '' : x.d, extra: true })
+  }
   const desD = f.classe === 'monk' && L.x?.ma ? L.x.ma : null
   ataques.push({ id: 'unarmed', n: t('desarmado'), bon: Math.max(M.str, desD ? M.dex : -9) + prof, dado: desD, dmg: desD ? Math.max(M.str, M.dex) : 1 + M.str, tipo: nm('da', 'bludgeoning'), props: '' })
   // magia
@@ -640,7 +715,7 @@ function desenhaFicha() {
   const pvPct = Math.max(0, Math.min(100, (f.pv.a / k.pvMax) * 100))
   const nomeTopo = f.nome || t('semNome')
   const retrato = f.visual.retrato ? `style="background-image:url(${f.visual.retrato})"` : ''
-  const abas = ['pericias', 'ataques', ...(k.mag ? ['magias'] : []), 'tracos', 'itens', 'notas']
+  const abas = ['pericias', 'ataques', ...(k.mag || (f.magExtra || []).length ? ['magias'] : []), 'tracos', 'itens', 'notas']
   if (!abas.includes(ui.aba)) ui.aba = 'pericias'
   const abaNome = { pericias: 'abaPericias', ataques: 'abaAtaques', magias: 'abaMagias', tracos: 'abaTracos', itens: 'abaItens', notas: 'abaNotas' }
   document.getElementById('app').innerHTML = `
@@ -710,7 +785,9 @@ function desenhaAba(f, k) {
     `<div class="per-grupo"><div class="per-cab"><b>${esc(nm('ab', a))}</b><span>${sg(k.M[a])}</span></div><div class="lst">${k.pericias.filter((s) => s.ab === a).map((s) =>
     `<button class="it" data-a="rolar" data-r="pe:${s.id}" data-ed="pe:${s.id}"><i class="bol ${s.e ? 'e' : s.p ? 'p' : ''}"></i><span class="nm">${esc(nm('sk', s.id))}${s.ed ? ' <small class="lap">✎</small>' : ''}</span><span class="vl">${sg(s.v)}</span></button>`).join('')}</div></div>`).join('')}</section>`
   if (ui.aba === 'ataques') return `<section class="painel"><h2>${t('abaAtaques')}${ii('ataques')}</h2><div class="lst">${k.ataques.map((a, i) =>
-    `<button class="it" data-a="rolar" data-r="ak:${i}" data-ed="ak:${a.id}"><span class="nm">${esc(a.n)}${a.ed ? ' ✎' : ''}<small>${esc((a.dado ? a.dado + sg(a.dmg) : a.dmg) + ' ' + a.tipo)}${a.props ? ' · ' + esc(a.props) : ''}${a.pf === false ? ' · ' + t('semProf') : ''}</small></span><span class="vl c">${sg(a.bon)}</span></button>`).join('')}</div></section>
+    `<button class="it" data-a="rolar" data-r="ak:${i}" data-ed="${a.extra ? 'akx:' : 'ak:'}${a.id}"><span class="nm">${esc(a.n)}${a.ed || a.extra ? ' ✎' : ''}<small>${esc((a.dado ? a.dado + sg(a.dmg) : a.dmg) + ' ' + a.tipo)}${a.props ? ' · ' + esc(a.props) : ''}${a.pf === false ? ' · ' + t('semProf') : ''}</small></span><span class="vl c">${sg(a.bon)}</span></button>`).join('')}</div>
+    <button class="bt" style="width:100%;margin-top:8px" data-a="akExtra">+ ${t('ataquePers')}</button>
+    ${(f.ataquesExtra || []).length ? `<p class="nota">${t('dicaEditarExtra')}</p>` : ''}</section>
     ${desenhaRecursos(f, k)}`
   if (ui.aba === 'magias') return desenhaMagias(f, k)
   if (ui.aba === 'tracos') return desenhaRecursos(f, k) + desenhaTracos(f, k)
@@ -727,7 +804,7 @@ function desenhaRecursos(f, k) {
 }
 function desenhaTracos(f, k) {
   const r = rac(f.raca)
-  const rt = r.traits.map((x) => tr(nm('tr', x), ds('tr', x), nm('ra', f.raca)))
+  const rt = f.raca === 'custom' ? linhasTraco(r.custom.tracos).map(([n, d]) => tr(n, d, nm('ra', f.raca))) : r.traits.map((x) => tr(nm('tr', x), ds('tr', x), nm('ra', f.raca)))
   const visto = new Set(), ct = []
   for (let i = 1; i <= f.nivel; i++) {
     const s = k.c.subs.find((x) => x.id === f.sub)
@@ -743,20 +820,22 @@ function desenhaTracos(f, k) {
     if (a?.talento) ct.push(tr(t('talento') + ': ' + a.talento, '', t('nivel') + ' ' + i))
   }
   const bg = f.bg === 'acolyte' ? tr(nm('bg', 'acolyte'), ds('bg', 'acolyte'), t('antecedente')) : (f.bgNome ? tr(f.bgNome, '', t('antecedente')) : '')
-  return `<section class="painel"><h2>${esc(nm('cl', f.classe))}${nomeSub(f) ? ' · ' + esc(nomeSub(f)) : ''}</h2>${ct.join('')}</section>
+  if (f.classe === 'custom') ct.unshift(...linhasTraco(k.c.custom.tracos).map(([n, d]) => tr(n, d, nm('cl', f.classe))))
+  return `<section class="painel"><h2>${esc(nm('cl', f.classe))}${nomeSub(f) ? ' · ' + esc(nomeSub(f)) : ''}</h2>${ct.join('') || `<p class="nota">—</p>`}</section>
   <section class="painel"><h2>${esc(nm('ra', f.raca))}</h2>${rt.join('')}${bg}</section>`
 }
 function tr(nome, desc, extra) { return `<details class="tr"><summary>${esc(nome)}<small>${esc(extra)}</small></summary>${desc ? `<p>${esc(desc)}</p>` : ''}</details>` }
 function desenhaMagias(f, k) {
-  const m = k.mag
+  const m = k.mag || { tipo: '', ab: 'int', cd: 8 + k.prof + k.M.int, atq: k.prof + k.M.int, slots: [], dom: [] }
   const slots = m.slots.map((n, i) => (n ? `<div class="slot"><b>${t('nv')} ${i + 1}</b>${bolas(i, n, Math.min(n, f.slotU[i] || 0), 'slot')}</div>` : '')).join('')
-  const ids = [...new Set([...f.mag.c, ...(m.tipo === 'k' ? f.mag.k : m.tipo === 'w' ? f.mag.k : f.mag.p), ...m.dom])]
+  const ids = [...new Set([...f.mag.c, ...(m.tipo === 'k' ? f.mag.k : m.tipo === 'w' ? f.mag.k : f.mag.p), ...m.dom, ...(f.magExtra || []).map((x) => x.id)])]
   const porNv = {}
   for (const id of ids) { const s = spl(id); if (s) (porNv[s[1]] = porNv[s[1]] || []).push(s) }
   const lista = Object.keys(porNv).sort((a, b) => a - b).map((nv) => `<div class="mg-nv">${+nv ? t('nivelN', { n: nv }) : t('truques')}</div>
     ${porNv[nv].sort((a, b) => nm('sp', a[0]).localeCompare(nm('sp', b[0]))).map((s) => {
       const dom = m.dom.includes(s[0]), prep = m.tipo === 'w' && f.mag.p.includes(s[0])
-      return `<button class="it" data-a="magia" data-id="${s[0]}"><span class="nm">${esc(nm('sp', s[0]))}<small>${esc(trad(s[4]))} · ${esc(trad(s[5]))}${s[8] ? ' · ' + t('conc') : ''}${s[9] ? ' · ' + t('ritual') : ''}</small></span>${dom ? `<span class="prep">${t('dominio')}</span>` : prep ? `<span class="prep">${t('preparadas')}</span>` : ''}</button>`
+      const meta = [trad(s[4]), trad(s[5])].filter(Boolean).join(' · ') + (s[8] ? ' · ' + t('conc') : '') + (s[9] ? ' · ' + t('ritual') : '')
+      return `<button class="it" data-a="magia" data-id="${s[0]}"><span class="nm">${esc(nm('sp', s[0]))}${String(s[0]).startsWith('x_') ? ' ✎' : ''}<small>${esc(meta || t('magiasPers'))}</small></span>${dom ? `<span class="prep">${t('dominio')}</span>` : prep ? `<span class="prep">${t('preparadas')}</span>` : ''}</button>`
     }).join('')}`).join('')
   return `<section class="painel"><h2>${t('abaMagias')}${ii('magias')}<small>${esc(nm('ab', m.ab))}</small></h2>
     <div class="mag-topo"><button class="caixa" data-ed="cd"><b>${t('cd')}</b><strong>${m.cd}</strong></button><button class="caixa" data-ed="atq"><b>${t('ataqueMag')}</b><strong>${sg(m.atq)}</strong></button><div class="caixa"><b>${t('atributoMag')}</b><strong>${ab3(m.ab)}</strong></div></div>
@@ -795,7 +874,7 @@ function desenhaNotas(f, k) {
   const nExtra = extra + (f.bg === 'acolyte' ? 2 : 0)
   return `<section class="painel"><h2>${t('profs')}</h2>
     <p><b>${t('armaduras')}:</b> ${esc(arm.map(profNome).join(', ') || '—')}<br><b>${t('armas')}:</b> ${esc(wep.map(profNome).join(', ') || '—')}${tools.length ? `<br><b>${t('ferramentas')}:</b> ${esc(tools.map(profNome).join(', '))}` : ''}<br>
-    <b>${t('idiomas')}:</b> ${esc(r.langs.map((l) => nm('la', l)).join(', '))}${nExtra ? ` + ${nExtra} ${t('aEscolha')}` : ''}</p>
+    <b>${t('idiomas')}:</b> ${esc(f.raca === 'custom' ? (r.custom.idiomas || '—') : r.langs.map((l) => nm('la', l)).join(', '))}${nExtra ? ` + ${nExtra} ${t('aEscolha')}` : ''}</p>
     <div class="campo"><span>${t('idiomasExtra')}</span><input class="ent" id="n-idiomas" data-in="nota:idiomas" value="${esc(f.notas.idiomas)}"></div></section>
   <section class="painel"><h2>${t('abaNotas')}</h2>
     <div class="campo"><span>${t('alinhamento')}</span><select class="sel" data-in="alin"><option value="">—</option>${Object.keys(TX).filter((x) => x.startsWith('al:')).map((x) => `<option value="${x.slice(3)}" ${f.alin === x.slice(3) ? 'selected' : ''}>${esc(TX[x][0])}</option>`).join('')}</select></div>
@@ -826,11 +905,15 @@ const bonusTxt = (b) => Object.entries(b).map(([a, v]) => sg(v) + ' ' + ab3(a)).
 
 const CRIAR = {
   raca: {
-    t: 'cRaca', d: 'cRacaD', corpo: (f) => `<div class="ops">${R.races.map((r) => op(f.raca === r.id, nm('ra', r.id), '', r.id === 'half-elf' ? sg(2) + ' ' + ab3('cha') + ' +1 +1' : bonusTxt(r.bonus), `data-a="set" data-k="raca" data-v="${r.id}"`)).join('')}</div>
+    t: 'cRaca', d: 'cRacaD', corpo: (f) => `<div class="ops">${R.races.map((r) => op(f.raca === r.id, nm('ra', r.id), '', r.id === 'half-elf' ? sg(2) + ' ' + ab3('cha') + ' +1 +1' : bonusTxt(r.bonus), `data-a="set" data-k="raca" data-v="${r.id}"`)).join('')}
+      ${op(f.raca === 'custom', '✎ ' + t('raPers'), t('persD'), '', `data-a="set" data-k="raca" data-v="custom"`, false, '#d9b45a')}</div>
+      ${f.raca === 'custom' ? corpoRacaCustom(f) : ''}
       <p class="nota">${esc(ds('ra', f.raca) || ds('ra', rac(f.raca).base))}</p>`,
   },
   classe: {
-    t: 'cClasse', d: 'cClasseD', corpo: (f) => `<div class="ops">${R.classes.map((c) => op(f.classe === c.id, nm('cl', c.id), f.classe === c.id ? ds('cl', c.id) : '', 'd' + c.hd, `data-a="set" data-k="classe" data-v="${c.id}"`, false, CORES[c.id])).join('')}</div>`,
+    t: 'cClasse', d: 'cClasseD', corpo: (f) => `<div class="ops">${R.classes.map((c) => op(f.classe === c.id, nm('cl', c.id), f.classe === c.id ? ds('cl', c.id) : '', 'd' + c.hd, `data-a="set" data-k="classe" data-v="${c.id}"`, false, CORES[c.id])).join('')}
+      ${op(f.classe === 'custom', '✎ ' + t('clPers'), t('persD'), 'd' + ((f.classeCustom || CC0()).hd), `data-a="set" data-k="classe" data-v="custom"`, false, CORES.custom)}</div>
+      ${f.classe === 'custom' ? corpoClasseCustom(f) : ''}`,
   },
   sub: {
     t: 'cSub', d: 'cSubD', se: (f) => cls(f.classe).subLvl <= f.nivel || opcoesPendentes(f).length > 0,
@@ -841,7 +924,7 @@ const CRIAR = {
   eq: {
     t: 'cEq', d: 'cEqD', corpo: (f) => {
       const k = KITS[f.classe]
-      const nomeOp = (o) => o.map((cd) => { if (cd === 's') return t('escudo'); const [a, q] = cd.split('*'); return (q ? q + '× ' : '') + nomeItem({ k: a }) }).join(' + ')
+      const nomeOp = (o) => !o.length ? t('nenhuma') : o.map((cd) => { if (cd === 's') return t('escudo'); const [a, q] = cd.split('*'); return (q ? q + '× ' : '') + nomeItem({ k: a }) }).join(' + ')
       return k.g.map((grp, gi) => `<div class="grp-t">• ${gi + 1}</div><div class="ops">${grp.map((o, oi) => op((f.eq.g[gi] || 0) === oi, nomeOp(o), o.every((c) => podeUsar(f, c)) ? '' : t('semProf'), '', `data-a="eq" data-g="${gi}" data-v="${oi}"`)).join('')}</div>`).join('') +
         `<p class="nota"><b>${t('fixo')}:</b> ${esc(k.f.concat(f.bg === 'acolyte' ? BG_ITENS : []).map((c) => nomeOp([c])).join(', ') || '—')}</p>`
     },
@@ -856,6 +939,34 @@ const CRIAR = {
 }
 function passosCriar(f) { return Object.keys(CRIAR).filter((k) => !CRIAR[k].se || CRIAR[k].se(f)) }
 
+// formulários da raça e da classe personalizadas (homebrew)
+function corpoRacaCustom(f) {
+  const rc = (f.racaCustom = { ...RC0(), ...(f.racaCustom || {}) })
+  return `<div class="pers">
+    <div class="campo"><span>${t('nomeRaca')}</span><input class="ent" id="rc-nome" data-in="rc:nome" value="${esc(rc.nome)}" placeholder="${t('exRaca')}"></div>
+    <div class="grp-t">${t('bonusRaca')}</div>
+    <div class="atr-ed">${ATR.map((x) => `<label><span class="n">${ab3(x)}</span><div class="passo-n"><button data-a="rcB" data-k="${x}" data-d="-1" ${(rc.bonus[x] || 0) <= -4 ? 'disabled' : ''} aria-label="-">−</button><output>${sg(rc.bonus[x] || 0)}</output><button data-a="rcB" data-k="${x}" data-d="1" ${(rc.bonus[x] || 0) >= 4 ? 'disabled' : ''} aria-label="+">+</button></div></label>`).join('')}</div>
+    <div class="campo" style="margin-top:10px"><span>${t('desl')} (ft · 30 ft = 9 m)</span><input class="ent" type="number" inputmode="numeric" step="5" id="rc-desl" data-in="rc:desl" value="${esc(rc.desl)}"></div>
+    <div class="campo"><span>${t('idiomas')}</span><input class="ent" id="rc-idiomas" data-in="rc:idiomas" value="${esc(rc.idiomas)}" placeholder="${t('exIdiomas')}"></div>
+    <div class="campo"><span>${t('tracosRaca')}</span><textarea class="ent" id="rc-tracos" data-in="rc:tracos" placeholder="${t('exTracos')}">${esc(rc.tracos)}</textarea></div>
+  </div>`
+}
+function corpoClasseCustom(f) {
+  const cc = (f.classeCustom = { ...CC0(), ...(f.classeCustom || {}) })
+  const chk = (lst, v, n) => `<button class="${cc[lst].includes(v) ? 'on' : ''}" data-a="ccTog" data-k="${lst}" data-v="${v}">${esc(n)}</button>`
+  const pn = (p) => PROF_NOMES[p][LI()]
+  return `<div class="pers">
+    <div class="campo"><span>${t('nomeClasse')}</span><input class="ent" id="cc-nome" data-in="cc:nome" value="${esc(cc.nome)}" placeholder="${t('exClasse')}"></div>
+    <div class="grp-t">${t('dv')}</div><div class="seg">${[6, 8, 10, 12].map((d) => `<button class="${+cc.hd === d ? 'on' : ''}" data-a="ccSet" data-k="hd" data-v="${d}">d${d}</button>`).join('')}</div>
+    <div class="grp-t"><span>${t('salvs')}</span><span class="${cc.saves.length === 2 ? 'ok' : 'falta'}">${cc.saves.length}/2</span></div><div class="seg">${ATR.map((x) => chk('saves', x, ab3(x))).join('')}</div>
+    <div class="grp-t">${t('quantasPer')}</div><div class="seg">${[2, 3, 4].map((n) => `<button class="${+cc.nPer === n ? 'on' : ''}" data-a="ccSet" data-k="nPer" data-v="${n}">${n}</button>`).join('')}</div>
+    <div class="grp-t">${t('armaduras')}</div><div class="seg">${['light-armor', 'medium-armor', 'heavy-armor', 'shields'].map((p) => chk('profs', p, pn(p))).join('')}</div>
+    <div class="grp-t">${t('armas')}</div><div class="seg">${['simple-weapons', 'martial-weapons'].map((p) => chk('profs', p, pn(p))).join('')}</div>
+    <div class="grp-t">${t('abaMagias')}</div><div class="seg">${[['', 'semMagia'], ['completa', 'magCompleta'], ['metade', 'magMetade'], ['pacto', 'magPacto']].map(([v, k]) => `<button class="${cc.magia === v ? 'on' : ''}" data-a="ccSet" data-k="magia" data-v="${v}">${t(k)}</button>`).join('')}</div>
+    ${cc.magia ? `<div class="seg">${['int', 'wis', 'cha'].map((x) => `<button class="${cc.ab === x ? 'on' : ''}" data-a="ccSet" data-k="ab" data-v="${x}">${ab3(x)}</button>`).join('')}</div>` : ''}
+    <div class="campo"><span>${t('caracteristicas')}</span><textarea class="ent" id="cc-tracos" data-in="cc:tracos" placeholder="${t('exCarac')}">${esc(cc.tracos)}</textarea></div>
+  </div>`
+}
 function corpoSubOpcoes(f, desde, ate) {
   const c = cls(f.classe)
   let h = ''
@@ -929,14 +1040,14 @@ function corpoEsp(f) {
 // lista de escolha de magias (criação, subir nível e gerenciar)
 function corpoMagias(f, gerenciar, filtro = '') {
   const r = regraMagia(f)
-  if (!r) return ''
+  if (!r) return gerenciar ? `<p class="nota" style="margin-top:0">${t('semMagiaClasse')}</p>` : ''
   const q = filtro.toLowerCase()
   const dom = new Set(magiasDominio(f))
   const linha = (s, alvo, n, sel) => op(sel.includes(s[0]) || dom.has(s[0]), nm('sp', s[0]), curto(ds('sp', s[0]), 150), s[1] ? t('nv') + ' ' + s[1] : '', `data-a="mg" data-l="${alvo}" data-v="${s[0]}" data-n="${n}"`, true, '', dom.has(s[0]) || (!sel.includes(s[0]) && sel.length >= n))
   const filtra = (l) => (q ? l.filter((s) => nm('sp', s[0]).toLowerCase().includes(q)) : l)
   let h = gerenciar ? `<input class="ent busca" id="busca-mag" placeholder="${t('buscar')}" data-in="buscaMag" value="${esc(filtro)}">` : ''
   if (r.truques) {
-    const cant = R.spells.filter((s) => s[1] === 0 && s[2].includes(f.classe)).sort((a, b) => nm('sp', a[0]).localeCompare(nm('sp', b[0])))
+    const cant = R.spells.filter((s) => s[1] === 0 && daClasse(s, f)).sort((a, b) => nm('sp', a[0]).localeCompare(nm('sp', b[0])))
     h += `<div class="grp-t"><span>${t('truques')}</span><span class="${f.mag.c.length === r.truques ? 'ok' : 'falta'}">${f.mag.c.length}/${r.truques}</span></div><div class="ops">${filtra(cant).map((s) => linha(s, 'c', r.truques, f.mag.c)).join('')}</div>`
   }
   if (r.max) {
@@ -949,6 +1060,20 @@ function corpoMagias(f, gerenciar, filtro = '') {
     }
   }
   return h
+}
+
+// magias inventadas pela pessoa (homebrew)
+function corpoMagExtra(f) {
+  const l = f.magExtra || []
+  return `<div class="grp-t" style="margin-top:16px">✎ ${t('magiasPers')}</div>
+    ${l.map((m) => `<div class="it"><span class="nm">${esc(m.nome)}<small>${+m.nv ? t('nivelN', { n: m.nv }) : t('truque')}</small></span><button class="mini" data-a="delMagExtra" data-v="${m.id}" aria-label="${t('remover')}">✕</button></div>`).join('')}
+    <div class="pers">
+      <div class="campo"><span>${t('nome')}</span><input class="ent" id="mx-nome" placeholder="${t('exMagia')}"></div>
+      <div class="campo"><span>${t('nivel')}</span><select class="sel" id="mx-nv">${Array.from({ length: 10 }, (_, i) => `<option value="${i}">${i ? t('nivelN', { n: i }) : t('truque')}</option>`).join('')}</select></div>
+      <div class="campo"><span>${t('tempo')} · ${t('alcance')}</span><div style="display:flex;gap:6px"><input class="ent" id="mx-tempo" placeholder="1 ação"><input class="ent" id="mx-alc" placeholder="18 m"></div></div>
+      <div class="campo"><span>${t('descricao')}</span><textarea class="ent" id="mx-desc"></textarea></div>
+      <button class="bt" style="width:100%" data-a="addMagExtra">+ ${t('adicionar')}</button>
+    </div>`
 }
 
 // ---------- montagem e controle das janelas
@@ -1082,7 +1207,7 @@ const JANELAS = {
     ${APOIO.url ? `<a class="op" href="${esc(APOIO.url)}" target="_blank" rel="noopener"><i class="bola"></i><span class="nm">♥ ${t('apoiar')}</span></a>` : ''}</div>
     <div class="grp-t">${t('idioma')}</div><div class="seg">${['pt', 'en', 'es'].map((l) => `<button class="${idioma === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l.toUpperCase()}</button>`).join('')}</div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
-  lista: () => janela({ titulo: t('minhasFichas'), corpo: `<div class="ops">${fichas.filter((x) => x.criado || x.id === atualId).map((x) => op(x.id === atualId, x.nome || t('semNome'), nm('ra', x.raca) + ' · ' + nm('cl', x.classe) + ' ' + x.nivel, '', `data-a="abrir" data-v="${x.id}"`, false, x.visual.cor || CORES[x.classe])).join('')}</div>`,
+  lista: () => janela({ titulo: t('minhasFichas'), corpo: `<div class="ops">${fichas.filter((x) => x.criado || x.id === atualId).map((x) => op(x.id === atualId, x.nome || t('semNome'), nm('ra', x.raca, x) + ' · ' + nm('cl', x.classe, x) + ' ' + x.nivel, '', `data-a="abrir" data-v="${x.id}"`, false, x.visual.cor || CORES[x.classe])).join('')}</div>`,
     botoes: `<button class="bt" data-a="nova">+ ${t('novaFicha')}</button><span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
   nomeDlg: (f) => janela({ titulo: t('nome'), corpo: `<input class="ent" id="d-nome" data-in="nome" value="${esc(f.nome)}" autocomplete="off" data-enter="fechar">`, botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
   pvDlg: (f, D) => {
@@ -1103,10 +1228,10 @@ const JANELAS = {
   },
   magia: (f, D) => {
     const s = spl(D.id)
-    return janela({ titulo: nm('sp', s[0]), dica: (s[1] ? t('nivelN', { n: s[1] }) : t('truque')) + ' · ' + nm('sc', s[3]) + (s[9] ? ' · ' + t('ritual') : ''), corpo: `<p class="nota" style="margin-top:0"><b>${t('tempo')}:</b> ${esc(trad(s[4]))}<br><b>${t('alcance')}:</b> ${esc(trad(s[5]))}<br><b>${t('comp')}:</b> ${esc(s[6])}<br><b>${t('duracao')}:</b> ${esc(trad(s[7]))}${s[8] ? ' (' + t('conc') + ')' : ''}</p><p>${esc(ds('sp', s[0]))}</p>`,
+    return janela({ titulo: nm('sp', s[0]), dica: (s[1] ? t('nivelN', { n: s[1] }) : t('truque')) + (s[3] ? ' · ' + nm('sc', s[3]) : ' · ✎') + (s[9] ? ' · ' + t('ritual') : ''), corpo: `<p class="nota" style="margin-top:0"><b>${t('tempo')}:</b> ${esc(trad(s[4]))}<br><b>${t('alcance')}:</b> ${esc(trad(s[5]))}<br><b>${t('comp')}:</b> ${esc(s[6])}<br><b>${t('duracao')}:</b> ${esc(trad(s[7]))}${s[8] ? ' (' + t('conc') + ')' : ''}</p><p>${esc(ds('sp', s[0]))}</p>`,
       botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('fechar')}</button>` })
   },
-  gerMag: (f, D) => janela({ titulo: t('gerenciarMag'), corpo: corpoMagias(f, true, D.q || ''), botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
+  gerMag: (f, D) => janela({ titulo: t('gerenciarMag'), corpo: corpoMagias(f, true, D.q || '') + corpoMagExtra(f), botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
   visual: (f) => {
     const cores = Object.values(CORES).concat(['#e6e4de'])
     return janela({ titulo: t('personalizar'), corpo: `<div class="grp-t">${t('corDestaque')}</div>
@@ -1134,6 +1259,15 @@ const JANELAS = {
       <div class="seg"><button data-a="importar">${t('importar')}</button><button data-a="abrirJson">${t('abrirArquivo')}</button></div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
   editar: (f, D) => janelaEditar(f, D),
+  akExtra: (f, D) => {
+    const o = (f.ataquesExtra || []).find((x) => x.id === D.id) || {}
+    return janela({ titulo: '✎ ' + t('ataquePers'), dica: t('ataquePersD'), corpo: `
+      <div class="campo"><span>${t('nome')}</span><input class="ent" id="ax-nome" value="${esc(o.n || '')}" placeholder="${t('exAtaque')}"></div>
+      <div class="campo"><span>${t('bonusAtaque')}</span><input class="ent" type="number" inputmode="numeric" id="ax-bon" value="${esc(o.bon ?? '')}" placeholder="+5"></div>
+      <div class="campo"><span>${t('danoR')} (ex.: 2d6+3)</span><input class="ent" id="ax-dano" value="${esc(o.d || '')}" placeholder="1d8+3"></div>
+      <div class="campo"><span>${t('tipoNota')}</span><input class="ent" id="ax-tipo" value="${esc(o.tipo || '')}" placeholder="${t('exTipo')}"></div>`,
+      botoes: `${D.id ? `<button class="bt perigo" data-a="delAkExtra">${t('remover')}</button>` : `<button class="bt" data-a="fechar">${t('cancelar')}</button>`}<span class="esp"></span><button class="bt pri" data-a="salvarAkExtra">${t('salvar')}</button>` })
+  },
   termos: () => janela({ titulo: t('termos'), corpo: `<p class="nota" style="margin-top:0">${t('termosData')}</p>` + TERMOS_USO[LI()].map(([a, b]) => `<div class="aviso"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join(''), botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
   info: (f, D) => janela({ titulo: INFO[D.id][0][LI()], corpo: `<p style="margin:0">${esc(INFO[D.id][1][LI()])}</p>`, botoes: `<span class="esp"></span><button class="bt pri" data-a="voltarInfo">${t('pronto')}</button>` }),
   avisoImg: (f, D) => janela({ titulo: t('avisoImgT'), corpo: `<p style="margin:0">${esc(t('avisoImg'))}</p>`, botoes: `<button class="bt" data-a="voltarInfo">${t('cancelar')}</button><span class="esp"></span><button class="bt pri" data-a="aceitarImg" data-v="${D.v}">${t('entendi')}</button>` }),
@@ -1196,7 +1330,7 @@ const ACOES = {
   set: (e, ds2, f) => { f[ds2.k] = ds2.v; sugerirTudo(f) },
   sub: (e, ds2, f) => { f.sub = ds2.v; if (ds2.v !== '_') f.subNome = ''; if (ui.dlg?.tipo !== 'subir') { sugerirOpcoes(f); sugerirMagias(f) } },
   opc: (e, ds2, f) => { const n = +ds2.n, l = f.opc[ds2.f] || []; f.opc[ds2.f] = n === 1 ? [ds2.v] : l.includes(ds2.v) ? l.filter((x) => x !== ds2.v) : l.concat(ds2.v).slice(0, n) },
-  metodo: (e, ds2, f) => { f.metodo = ds2.v; if (ds2.v === 'rolar' && !f.rolados.length) rolarAtrs(f); if (ds2.v === 'padrao' || ds2.v === 'compra') f.base = { ...SUG_ATR[f.classe] }; if (ds2.v === 'rolar') distribuir(f, f.rolados); afterAtr(f) },
+  metodo: (e, ds2, f) => { f.metodo = ds2.v; if (ds2.v === 'rolar' && !f.rolados.length) rolarAtrs(f); if (ds2.v === 'padrao' || ds2.v === 'compra') f.base = { ...sugAtr(f) }; if (ds2.v === 'rolar') distribuir(f, f.rolados); afterAtr(f) },
   rolarAtr: (e, ds2, f) => { rolarAtrs(f); distribuir(f, f.rolados); afterAtr(f) },
   pt: (e, ds2, f) => { const custo = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }; const v = f.base[ds2.k] + +ds2.d; if (v < 8 || v > 15) return; const g = ATR.reduce((s, a) => s + custo[a === ds2.k ? v : f.base[a]], 0); if (g > 27) return; f.base[ds2.k] = v; afterAtr(f) },
   meio: (e, ds2, f) => { f.meio = f.meio.includes(ds2.v) ? f.meio.filter((x) => x !== ds2.v) : f.meio.concat(ds2.v).slice(-2) },
@@ -1236,7 +1370,7 @@ const ACOES = {
     // aumento de atributo pré-escolhido: +2 no principal (ou +1/+1 se ele já estiver em 19)
     const D = { tipo: 'subir', i: 0, g }
     if (c.L[g.nivel - 1].a !== c.L[g.nivel - 2].a) {
-      const A = atrTotal(f), ord = Object.entries(SUG_ATR[f.classe]).sort((a, b) => b[1] - a[1]).map((x) => x[0]).filter((a) => A[a] < 20)
+      const A = atrTotal(f), ord = Object.entries(sugAtr(f)).sort((a, b) => b[1] - a[1]).map((x) => x[0]).filter((a) => A[a] < 20)
       D.asi = { a: ord.length ? (A[ord[0]] <= 18 ? { [ord[0]]: 2 } : { [ord[0]]: 1, ...(ord[1] ? { [ord[1]]: 1 } : {}) }) : {} }
       g.asi[g.nivel] = D.asi
     }
@@ -1277,6 +1411,29 @@ const ACOES = {
   vis: (e, ds2, f) => { f.visual[ds2.k] = ds2.k === 'neon' ? ds2.v === '1' : ds2.v },
   img: () => pedirImagem('fundo'), retrato: () => pedirImagem('retrato'),
   aceitarImg: (e, ds2) => { try { localStorage.setItem(LS + '.avisoImg', '1') } catch (x) {} avisoImgOk = true; const tipo = ui.dlg?.volta; ui.dlg = ui.dlg?.antes || null; escolherArquivo(ds2.v); render(); return Promise.resolve() },
+  rcB: (e, ds2, f) => { const rc = f.racaCustom; const v = Math.max(-4, Math.min(4, (rc.bonus[ds2.k] || 0) + +ds2.d)); if (v) rc.bonus[ds2.k] = v; else delete rc.bonus[ds2.k] },
+  ccSet: (e, ds2, f) => {
+    const cc = f.classeCustom; cc[ds2.k] = ['hd', 'nPer'].includes(ds2.k) ? +ds2.v : ds2.v; _cc.k = ''
+    if (ds2.k === 'nPer') sugerirPericias(f)
+    if (ds2.k === 'magia' || ds2.k === 'ab') { if (f.metodo === 'padrao' || f.metodo === 'compra') f.base = { ...sugAtr(f) }; else if (f.metodo === 'rolar' && f.rolados.length) distribuir(f, f.rolados); sugerirMagias(f) }
+  },
+  ccTog: (e, ds2, f) => { const cc = f.classeCustom, l = cc[ds2.k]; cc[ds2.k] = l.includes(ds2.v) ? l.filter((x) => x !== ds2.v) : ds2.k === 'saves' ? l.concat(ds2.v).slice(-2) : l.concat(ds2.v); _cc.k = '' },
+  addMagExtra: (e, ds2, f) => {
+    const v = (id) => document.getElementById(id)?.value.trim() || ''
+    if (!v('mx-nome')) return
+    f.magExtra = (f.magExtra || []).concat({ id: 'x_' + uid(), nome: v('mx-nome'), nv: +v('mx-nv') || 0, tempo: v('mx-tempo'), alcance: v('mx-alc'), desc: v('mx-desc') })
+  },
+  delMagExtra: (e, ds2, f) => { f.magExtra = (f.magExtra || []).filter((m) => m.id !== ds2.v) },
+  akExtra: (e, ds2) => abrir({ tipo: 'akExtra', id: ds2.v || '' }),
+  salvarAkExtra: (e, ds2, f) => {
+    const v = (id) => document.getElementById(id)?.value.trim() || ''
+    if (!v('ax-nome')) { ui.dlg = null; return }
+    const o = { id: ui.dlg.id || 'x_' + uid(), n: v('ax-nome'), bon: v('ax-bon'), d: v('ax-dano'), tipo: v('ax-tipo') }
+    const l = f.ataquesExtra || []
+    f.ataquesExtra = l.some((x) => x.id === o.id) ? l.map((x) => (x.id === o.id ? o : x)) : l.concat(o)
+    ui.dlg = null
+  },
+  delAkExtra: (e, ds2, f) => { f.ataquesExtra = (f.ataquesExtra || []).filter((x) => x.id !== ui.dlg.id); ui.dlg = null },
   modoEditar: () => { ui.editar = !ui.editar; if (ui.dlg?.tipo === 'menu') ui.dlg = null },
   edOp: (e, ds2) => { ui.dlg.op = ds2.v; const b = document.querySelectorAll('.jan .seg button'); b.forEach((x) => x.classList.toggle('on', x.dataset.v === ds2.v)); return Promise.resolve() },
   edAuto: (e, ds2, f) => { f.ov = f.ov || {}; delete f.ov[ui.dlg.k]; ui.dlg = null },
@@ -1349,17 +1506,18 @@ async function previa() {
   try { D.prev = await window.FichaLunar.previa(D.pag ?? 0) } catch (x) { D.prev = '' }
   if (ui.dlg === D) desenhaJanela()
 }
+function abrirEditor(k) { if (k.startsWith('akx:')) abrir({ tipo: 'akExtra', id: k.slice(4) }); else abrir({ tipo: 'editar', k }) }
 function abrir(D) { ui.dlg = D; document.getElementById('rol').innerHTML = ''; render() }
 function fechar() { ui.dlg = null; render() }
 function render() { desenhaFicha(); desenhaJanela(); salvar() }
 
 // eventos (delegação)
 document.addEventListener('click', (e) => {
-  if (ui.editar && !ui.dlg && !e.target.closest('[data-a=info]')) { const ed = e.target.closest('[data-ed]'); if (ed) { abrir({ tipo: 'editar', k: ed.dataset.ed }); return } }
+  if (ui.editar && !ui.dlg && !e.target.closest('[data-a=info]')) { const ed = e.target.closest('[data-ed]'); if (ed) { abrirEditor(ed.dataset.ed); return } }
   const el = e.target.closest('[data-a]')
   if (!el || el.disabled) return
   const edEl = ui.editar && !ui.dlg && e.target.closest('[data-ed]')
-  if (edEl && el.dataset.a !== 'info') { abrir({ tipo: 'editar', k: edEl.dataset.ed }); return }
+  if (edEl && el.dataset.a !== 'info') { abrirEditor(edEl.dataset.ed); return }
   const a = el.dataset.a, fn = ACOES[a], f = atual()
   if (a === 'fora' && e.target !== el) return
   if (!fn) return
@@ -1377,6 +1535,8 @@ document.addEventListener('input', (e) => {
   const v = el.value
   const so = (fn) => { fn(); desenhaFicha(); salvar() }
   if (tp === 'nome') return so(() => (f.nome = v))
+  if (tp === 'rc') return so(() => { f.racaCustom[sub] = sub === 'desl' ? +v || 0 : v })
+  if (tp === 'cc') return so(() => { f.classeCustom[sub] = v; _cc.k = '' })
   if (tp === 'subNome') return so(() => ((ui.dlg?.tipo === 'subir' ? ui.dlg.g : f).subNome = v))
   if (tp === 'bgNome') return so(() => (f.bgNome = v))
   if (tp === 'nota') return so(() => (f.notas[sub] = v))
@@ -1451,6 +1611,6 @@ async function iniciar() {
   render()
 }
 window.FichaLunar = { atual, calc, t, nm, sg, nomeSub, ATR, ab3, nomeItem, trad, spl, idioma: () => idioma,
-  idiomasTxt: (f) => rac(f.raca).langs.map((l) => nm('la', l)).join(', ') + (f.notas.idiomas ? ', ' + f.notas.idiomas : '') }
+  idiomasTxt: (f) => (f.raca === 'custom' ? (rac('custom').custom.idiomas || '') : rac(f.raca).langs.map((l) => nm('la', l)).join(', ')) + (f.notas.idiomas ? ', ' + f.notas.idiomas : '') }
 iniciar().catch((e) => { document.getElementById('prog').textContent = 'Erro: ' + e.message })
 }

@@ -377,3 +377,11 @@ a.op { color: inherit; text-decoration: none; }
 .carregando #prog { font: 13px var(--corpo); color: var(--mudo); text-transform: none; letter-spacing: 0; margin: 6px 0 0; }
 .carregando .seo h2, .carregando h1 { text-transform: none; }
 .ico.coracao { text-decoration: none; font-size: 20px; }
+
+/* formulários de homebrew */
+.pers { margin-top: 12px; padding: 12px; border: 1px dashed color-mix(in srgb, var(--ouro) 55%, var(--linha2)); border-radius: 12px; background: color-mix(in srgb, var(--ouro) 5%, transparent); }
+.t-neon .pers { border-radius: 0; }
+.pers .atr-ed .passo-n button { width: 30px; }
+.pers .seg { margin-bottom: 8px; }
+.pers .seg { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
+.pers .seg button { font-size: 12px; letter-spacing: 0; }
