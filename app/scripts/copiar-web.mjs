@@ -1,7 +1,7 @@
 // Copia o site (../docs) para www/, sem os arquivos que só fazem sentido na web,
 // e coloca as fontes dentro do app (funciona sem internet e não chama o Google).
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
-const fora = new Set(['CNAME', '404.html', 'sw.js', 'robots.txt', 'sitemap.xml', 'og.jpg', '.nojekyll'])
+const fora = new Set(['CNAME', '404.html', 'sw.js', 'robots.txt', 'sitemap.xml', 'og.jpg', '.nojekyll', 'app'])
 rmSync('www', { recursive: true, force: true }); mkdirSync('www')
 cpSync('../docs', 'www', { recursive: true, filter: (src) => !fora.has(src.split(/[\\/]/).pop()) })
 

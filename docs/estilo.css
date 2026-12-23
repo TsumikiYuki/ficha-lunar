@@ -390,4 +390,67 @@ a.op { color: inherit; text-decoration: none; }
 .topo { padding-top: max(8px, env(safe-area-inset-top)); }
 .folha { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .rol { bottom: calc(14px + env(safe-area-inset-bottom)); }
-.app-nativo .ico[data-a=export] { display: none; }
+
+
+/* =====================================================================
+   APP ANDROID — só vale dentro do app (html.app-nativo). O site não muda.
+   ===================================================================== */
+.app-nativo body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; -webkit-touch-callout: none; }
+.app-nativo input, .app-nativo textarea { -webkit-user-select: text; user-select: text; }
+.app-nativo ::-webkit-scrollbar { display: none; }
+.app-nativo button:hover, .app-nativo .bt:hover, .app-nativo .ico:hover { filter: none; }
+
+/* barra de app */
+.barra-app { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 2px; min-height: 64px; padding: calc(env(safe-area-inset-top) + 8px) 4px 8px 14px; background: var(--bg); transition: background .25s, box-shadow .25s; }
+.rolou .barra-app { background: color-mix(in srgb, var(--bg2) 88%, var(--cor) 12%); box-shadow: 0 1px 0 var(--linha), 0 6px 16px #0005; }
+.barra-app .av { width: 40px; height: 40px; flex: none; margin-right: 10px; border-radius: 50%; border: 2px solid var(--cor); background: var(--sup) center / cover; display: grid; place-items: center; font: 700 17px var(--display); color: var(--corT); }
+.barra-app .tit { flex: 1; min-width: 0; }
+.barra-app h1 { margin: 0; font: 700 19px/1.2 var(--display); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-app small { display: block; font: 13px/1.3 var(--corpo); color: var(--txt2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-app .ico { width: 46px; height: 46px; border-radius: 50%; color: var(--txt); }
+.barra-app .ico svg { width: 23px; height: 23px; }
+.app-nativo .modo-ed { top: calc(64px + env(safe-area-inset-top)); }
+
+/* telas */
+.app-nativo .folha.tela { padding: 6px 12px calc(100px + env(safe-area-inset-bottom)); }
+.tela.entra { animation: telaEntra .24s cubic-bezier(.2, 0, 0, 1); }
+@keyframes telaEntra { from { opacity: 0; transform: translateY(10px); } }
+.tela > .painel:first-child, .tela > .seg-app + .painel { margin-top: 4px; }
+.app-nativo .cab-d .faixa { display: none; }
+.app-nativo .painel { border-radius: 20px; }
+.app-nativo.cortes .painel, .app-nativo .cortes .painel { border-radius: 0; }
+.seg-app { position: sticky; top: calc(64px + env(safe-area-inset-top)); z-index: 12; margin: 0 -12px 8px; padding: 6px 12px 8px; background: var(--bg); }
+.seg-app button { border-radius: 999px !important; min-height: 40px; }
+
+/* navegação embaixo (estilo Material 3) */
+.nav-app { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; padding: 8px 6px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg2) 90%, var(--cor) 10%); box-shadow: 0 -1px 0 var(--linha), 0 -8px 24px #0006; }
+.nav-app button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 2px 0; color: var(--txt2); background: none; border: 0; }
+.nav-app .pill { width: 60px; height: 32px; border-radius: 16px; display: grid; place-items: center; transition: background .25s, color .25s; }
+.nav-app svg { width: 23px; height: 23px; }
+.nav-app b { font: 600 12px/1.1 var(--corpo); letter-spacing: .01em; white-space: nowrap; }
+.nav-app .on { color: var(--txt); }
+.nav-app .on .pill { background: color-mix(in srgb, var(--cor) 32%, transparent); color: var(--corT); }
+.nav-app .on svg { stroke-width: 2.2; }
+
+/* janelas viram "folhas" que sobem de baixo */
+.app-nativo .veu { place-items: end stretch; padding: 0; background: #000a; backdrop-filter: none; }
+.app-nativo .jan { width: 100%; max-width: 640px; justify-self: center; max-height: calc(94dvh - env(safe-area-inset-top)); border: 0; border-radius: 28px 28px 0 0 !important; clip-path: none !important; box-shadow: 0 -10px 40px #000a; padding-bottom: env(safe-area-inset-bottom); animation: folhaSobe .32s cubic-bezier(.2, 0, 0, 1); touch-action: pan-y; }
+.app-nativo .jan::before { content: ''; display: block; flex: none; width: 36px; height: 4px; margin: 10px auto -4px; border-radius: 2px; background: var(--linha2); }
+@keyframes folhaSobe { from { transform: translateY(100%); } }
+.app-nativo .jan-cab { border-bottom: 0; padding-top: 12px; }
+.app-nativo .jan-pe { border-top: 0; padding: 8px 14px 12px; }
+.app-nativo .jan.arrastando { animation: none; transition: none; }
+.app-nativo .jan.soltou { transition: transform .22s cubic-bezier(.2, 0, 0, 1); }
+.app-nativo .bt { border-radius: 999px; }
+.app-nativo .ent { border-radius: 12px; }
+.app-nativo .op { border-radius: 14px; }
+
+/* aviso de rolagem e de "voltar de novo" acima da navegação */
+.app-nativo .rol { bottom: calc(88px + env(safe-area-inset-bottom)); border-radius: 16px; clip-path: none; }
+.lanche { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 70; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px; background: #e9e6f5; color: #1b1830; font: 500 14px var(--corpo); box-shadow: 0 6px 20px #000a; animation: sobe .2s ease-out; pointer-events: none; }
+
+/* onda do toque (ripple) */
+.onda-c { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 0; }
+.onda-c i { position: absolute; border-radius: 50%; background: currentColor; opacity: .18; transform: scale(0); animation: onda .5s cubic-bezier(.2, 0, 0, 1) forwards; }
+@keyframes onda { to { transform: scale(1); opacity: 0; } }
+.app-nativo .jan-pe .bt { white-space: nowrap; padding-inline: 16px; }
