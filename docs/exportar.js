@@ -32,6 +32,7 @@ function texto(ctx, s, x, y, fonte, cor, al = 'center', max) {
 function estrelas(n, seed) { let a = seed; const r = () => ((a = (a * 9301 + 49297) % 233280) / 233280); return Array.from({ length: n }, () => ({ x: r(), y: r(), s: r() * 2.2 + 0.6, f: r() * Math.PI * 2 })) }
 
 async function preparar() {
+  await Promise.all(Object.values(LOGOS).map((i) => i.decode ? i.decode().catch(() => {}) : 0))
   const f = FL.atual(), k = FL.calc(f)
   const tema = f.visual.tema || 'lunar'
   const fonteD = tema === 'neon' ? 'Chakra Petch' : 'Cinzel', fonteC = tema === 'neon' ? 'IBM Plex Sans' : 'Alegreya Sans'
@@ -60,8 +61,12 @@ function painel(ctx, P, x, y, w, h, alfa = 0.96) {
   ctx.save(); ctx.globalAlpha = alfa; caixa(ctx, x, y, w, h, P.raio, P.C.bg2, null); ctx.restore()
   caixa(ctx, x, y, w, h, P.raio, null, P.C.linha, 3)
 }
+const LOGOS = {}
+for (const [k, src] of [['escuro', 'logo.png'], ['claro', 'logo-claro.png']]) { const i = new Image(); i.src = src; LOGOS[k] = i }
 function rodape(ctx, P, pag, total) {
-  texto(ctx, 'Ficha Lunar ✦ Lunar Neko · @lunarnekobr' + (total > 1 ? '   ·   ' + pag + '/' + total : ''), 540, 1880, `500 26px ${P.B}`, P.C.mudo)
+  const lg = LOGOS[P.tema === 'pergaminho' ? 'claro' : 'escuro']
+  if (lg.complete && lg.naturalWidth) ctx.drawImage(lg, 40, 1846, 150, 150 * lg.naturalHeight / lg.naturalWidth)
+  texto(ctx, 'Lunar Neko · @lunarnekobr · ficha.lunarneko.com.br' + (total > 1 ? '   ·   ' + pag + '/' + total : ''), 540, 1880, `500 26px ${P.B}`, P.C.mudo)
 }
 // cabeçalho pequeno das páginas 2 e 3
 function cabPequeno(ctx, P, titulo) {

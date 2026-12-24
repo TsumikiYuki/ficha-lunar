@@ -40,4 +40,4 @@ Estes termos podem mudar. A data da última atualização fica no topo. Continua
 
 ## 10. Contato
 
-Dúvidas ou pedidos: @lunarnekobr ou lunarneko.com.br.
+Dúvidas, pedidos ou remoção de conteúdo: **contato@lunarneko.com.br** · @lunarnekobr · lunarneko.com.br.

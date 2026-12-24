@@ -54,7 +54,7 @@ const UI = {
   escolhaN: ['escolha {n}', 'choose {n}', 'elige {n}'], novasMagias: ['Novas magias', 'New spells', 'Conjuros nuevos'],
   subiu: ['Nível {n}!', 'Level {n}!', '¡Nivel {n}!'], desfazerNivel: ['Desfazer último nível', 'Undo last level', 'Deshacer último nivel'],
   // menu
-  abaFicha: ['Ficha', 'Sheet', 'Hoja'], profCurto: ['Profic.', 'Prof.', 'Compet.'], config: ['Configurações', 'Settings', 'Ajustes'], cfgFicha: ['Esta ficha', 'This character', 'Esta hoja'], cfgSobre: ['Sobre e termos', 'About & terms', 'Acerca y términos'],
+  abaFicha: ['Ficha', 'Sheet', 'Hoja'], idiomaAuto: ['Automático (do sistema)', 'Automatic (system)', 'Automático (sistema)'], idiomaAutoC: ['Auto', 'Auto', 'Auto'], profCurto: ['Profic.', 'Prof.', 'Compet.'], config: ['Configurações', 'Settings', 'Ajustes'], cfgFicha: ['Esta ficha', 'This character', 'Esta hoja'], cfgSobre: ['Sobre e termos', 'About & terms', 'Acerca y términos'],
   novoPerso: ['Novo personagem', 'New character', 'Nuevo personaje'], fotosT: ['Fotos e visual', 'Photos & look', 'Fotos y estilo'], fotoPersoD: ['Retrato que aparece no topo e na imagem baixada', 'Portrait shown at the top and in the exported image', 'Retrato arriba y en la imagen descargada'],
   fotoFundoD: ['Wallpaper atrás da ficha inteira', 'Wallpaper behind the whole sheet', 'Fondo detrás de toda la hoja'], visualD: ['Cores, tema e cantos', 'Colors, theme and corners', 'Colores, tema y esquinas'],
   modoEdD2: ['Toque em qualquer número pra mudar', 'Tap any number to change it', 'Toca cualquier número para cambiarlo'], dicaSegurar: ['Dica: segure qualquer número pra editar', 'Tip: press and hold any number to edit it', 'Consejo: mantén pulsado un número para editarlo'], abaMais: ['Mais', 'More', 'Más'], compartilhar: ['Compartilhar', 'Share', 'Compartir'], sairDeNovo: ['Toque em voltar de novo para sair', 'Press back again to exit', 'Pulsa atrás otra vez para salir'],
@@ -212,7 +212,7 @@ const TERMOS_USO = [[
   ['7. Uso do site', 'Você pode usar o site e as imagens geradas das suas fichas livremente, inclusive em lives e vídeos. O código, o visual e a marca Ficha Lunar / Lunar Neko pertencem à Lunar Neko; não copie o site para apresentar como seu.'],
   ['8. Responsabilidade', 'Na medida permitida pela lei, a Lunar Neko não se responsabiliza por perdas de dados, erros de cálculo ou qualquer dano decorrente do uso do site. Nada aqui limita direitos que a lei garante a você como consumidor.'],
   ['9. Mudanças', 'Estes termos podem mudar. A data da última atualização fica no topo. Continuar usando o site depois de uma mudança significa que você concorda com a nova versão.'],
-  ['10. Contato', 'Dúvidas ou pedidos: @lunarnekobr ou lunarneko.com.br.'],
+  ['10. Contato', 'Dúvidas, pedidos ou remoção de conteúdo: contato@lunarneko.com.br · @lunarnekobr · lunarneko.com.br.'],
 ], [
   ['1. Acceptance', 'By using Ficha Lunar you agree to these terms. If you do not agree, do not use the site.'],
   ['2. The service', 'Ficha Lunar is a free site by Lunar Neko (@lunarnekobr) to create and use tabletop RPG character sheets. It is provided "as is", with no guarantee of continuous availability, that the math is always right, or that data will never be lost. Check numbers with your DM.'],
@@ -223,7 +223,7 @@ const TERMOS_USO = [[
   ['7. Using the site', 'You may freely use the site and the images generated from your sheets, including in streams and videos. The code, design and the Ficha Lunar / Lunar Neko brand belong to Lunar Neko; do not copy the site and present it as yours.'],
   ['8. Liability', 'To the extent the law allows, Lunar Neko is not liable for data loss, calculation errors or any damage from using the site. Nothing here limits rights the law gives you as a consumer.'],
   ['9. Changes', 'These terms may change. The last update date is shown at the top. Continuing to use the site after a change means you accept the new version.'],
-  ['10. Contact', 'Questions or requests: @lunarnekobr or lunarneko.com.br.'],
+  ['10. Contact', 'Questions, requests or content removal: contato@lunarneko.com.br · @lunarnekobr · lunarneko.com.br.'],
 ], [
   ['1. Aceptación', 'Al usar Ficha Lunar aceptas estos términos. Si no estás de acuerdo, no uses el sitio.'],
   ['2. El servicio', 'Ficha Lunar es un sitio gratuito de Lunar Neko (@lunarnekobr) para crear y usar hojas de personaje de rol. Se ofrece "tal cual", sin garantía de funcionamiento continuo, de que los cálculos sean siempre correctos ni de que los datos nunca se pierdan. Revisa los números con tu máster.'],
@@ -234,7 +234,7 @@ const TERMOS_USO = [[
   ['7. Uso del sitio', 'Puedes usar libremente el sitio y las imágenes de tus hojas, también en directos y vídeos. El código, el diseño y la marca Ficha Lunar / Lunar Neko pertenecen a Lunar Neko; no copies el sitio para presentarlo como tuyo.'],
   ['8. Responsabilidad', 'En la medida que permita la ley, Lunar Neko no se hace responsable de pérdidas de datos, errores de cálculo ni daños derivados del uso del sitio. Nada de esto limita los derechos que la ley te da como consumidor.'],
   ['9. Cambios', 'Estos términos pueden cambiar. La fecha de la última actualización aparece arriba. Seguir usando el sitio tras un cambio significa que aceptas la nueva versión.'],
-  ['10. Contacto', 'Dudas o pedidos: @lunarnekobr o lunarneko.com.br.'],
+  ['10. Contacto', 'Dudas, pedidos o retirada de contenido: contato@lunarneko.com.br · @lunarnekobr · lunarneko.com.br.'],
 ]]
 const AB = { str: ['FOR', 'STR', 'FUE'], dex: ['DES', 'DEX', 'DES'], con: ['CON', 'CON', 'CON'], int: ['INT', 'INT', 'INT'], wis: ['SAB', 'WIS', 'SAB'], cha: ['CAR', 'CHA', 'CAR'] }
 const ITENS = {
@@ -255,7 +255,13 @@ const PROF_NOMES = {
 
 // ============================================================ estado
 const LS = 'fichaLunar2'
-let R = null, TX = {}, idioma = 'pt'
+let R = null, TX = {}, idioma = 'pt', idiomaFixo = '' // '' = segue o idioma do sistema
+function idiomaSistema() {
+  for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt'])) {
+    const c = String(l).slice(0, 2).toLowerCase(); if (['pt', 'en', 'es'].includes(c)) return c
+  }
+  return 'pt'
+}
 let fichas = [], atualId = null
 let ui = { aba: NATIVO ? 'ficha' : 'pericias', sub: 'tracos', dlg: null, rolagem: {} }
 const LI = () => ({ pt: 0, en: 1, es: 2 }[idioma])
@@ -280,7 +286,7 @@ const ATR = ['str', 'dex', 'con', 'int', 'wis', 'cha']
 const atual = () => fichas.find((f) => f.id === atualId)
 
 function salvar() {
-  try { localStorage.setItem(LS, JSON.stringify({ fichas, atualId, idioma, ui: { aba: ui.aba, dlg: ui.dlg } })) } catch (e) { /* sem armazenamento: tudo bem */ }
+  try { localStorage.setItem(LS, JSON.stringify({ fichas, atualId, idiomaFixo, ui: { aba: ui.aba, dlg: ui.dlg } })) } catch (e) { /* sem armazenamento: tudo bem */ }
 }
 function carregarLocal() {
   try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s) return s } catch (e) {}
@@ -743,7 +749,7 @@ function desenhaFicha() {
     ${desenhaAba(f, k)}
     ${APOIO.url ? `<section class="painel apoio"><p>${t('apoioD')}</p><a class="bt pri" href="${esc(APOIO.url)}" target="_blank" rel="noopener">♥ ${t('apoiar')}${APOIO.nome ? ' · ' + esc(APOIO.nome) : ''}</a></section>` : ''}
     <section class="painel sobre"><h2>${t('sobreT')}</h2>${UI.faq[LI()].map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}</section>
-    <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr<br>${t('rodape')} <button class="link-av" data-a="avisos">${t('avisos')}</button> · <button class="link-av" data-a="termos">${t('termos')}</button></p>
+    <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr · <a href="mailto:contato@lunarneko.com.br">contato@lunarneko.com.br</a><br>${t('rodape')} <button class="link-av" data-a="avisos">${t('avisos')}</button> · <button class="link-av" data-a="termos">${t('termos')}</button></p>
   </main>`
 }
 function blocoFicha(f, k) {
@@ -1256,7 +1262,7 @@ const JANELAS = {
   menu: (f) => NATIVO ? janela({ titulo: '⚙ ' + t('config'), menu: true, corpo: `<div class="grp-t">${t('cfgFicha')} · ${esc(f.nome || t('semNome'))}</div><div class="ops">${[
       ['modoEditar', '✎ ' + t('editar'), t('modoEdD2')], ['export', '⬇ ' + t('exportar')], ['refazer', '↺ ' + t('editarCriacao')], ...(f.hist?.length ? [['desfazer', '↶ ' + t('desfazerNivel')]] : []), ['apagarQ', '🗑 ' + t('apagar')],
     ].map(([a, n, d]) => `<button class="op" data-a="${a}"><span class="nm">${n}${d ? `<small>${d}</small>` : ''}</span></button>`).join('')}</div>
-    <div class="grp-t">${t('idioma')}</div><div class="seg">${['pt', 'en', 'es'].map((l) => `<button class="${idioma === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${{ pt: 'Português', en: 'English', es: 'Español' }[l]}</button>`).join('')}</div>
+    <div class="grp-t">${t('idioma')}</div><div class="seg seg-idioma">${['auto', 'pt', 'en', 'es'].map((l) => `<button class="${(idiomaFixo || 'auto') === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l === 'auto' ? '⚙ ' + t('idiomaAuto') : { pt: 'Português', en: 'English', es: 'Español' }[l]}</button>`).join('')}</div>
     <div class="grp-t">${t('cfgSobre')}</div><div class="ops">${[['sobre', 'ⓘ ' + t('sobreT')], ['avisos', '⚠ ' + t('avisos')], ['termos', '📜 ' + t('termos')]].map(([a, n]) => `<button class="op" data-a="${a}"><span class="nm">${n}</span></button>`).join('')}
     ${APOIO.url ? `<a class="op" href="${esc(APOIO.url)}" target="_blank" rel="noopener"><span class="nm">♥ ${t('apoiar')}${APOIO.nome ? ' · ' + esc(APOIO.nome) : ''}</span></a>` : ''}</div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }) : janela({ titulo: f.nome || t('semNome'), menu: true, corpo: `<div class="ops">${[
@@ -1265,10 +1271,10 @@ const JANELAS = {
   ].map(([a, n]) => `<button class="op" data-a="${a}"><i class="bola"></i><span class="nm">${n}</span></button>`).join('')}
     ${APOIO.url ? `<a class="op" href="${esc(APOIO.url)}" target="_blank" rel="noopener"><i class="bola"></i><span class="nm">♥ ${t('apoiar')}</span></a>` : ''}
     ${!document.documentElement.classList.contains('app-nativo') ? `<a class="op" href="app/ficha-lunar.apk" download><i class="bola"></i><span class="nm">📱 ${t('appAndroid')}<small>${t('appAndroidD')}</small></span></a>` : ''}</div>
-    <div class="grp-t">${t('idioma')}</div><div class="seg">${['pt', 'en', 'es'].map((l) => `<button class="${idioma === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l.toUpperCase()}</button>`).join('')}</div>`,
+    <div class="grp-t">${t('idioma')}</div><div class="seg">${['auto', 'pt', 'en', 'es'].map((l) => `<button class="${(idiomaFixo || 'auto') === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l === 'auto' ? t('idiomaAutoC') : l.toUpperCase()}</button>`).join('')}</div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
-  sobre: () => janela({ titulo: t('sobreT'), corpo: `${UI.faq[LI()].map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}
-    <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr<br>${t('rodape')}</p>`,
+  sobre: () => janela({ titulo: t('sobreT'), corpo: `<img class="logo-sobre" src="logo.png" alt="Ficha Lunar">${UI.faq[LI()].map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}
+    <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr · <a href="mailto:contato@lunarneko.com.br">contato@lunarneko.com.br</a><br>${t('rodape')}</p>`,
     botoes: `${APOIO.url ? `<a class="bt" href="${esc(APOIO.url)}" target="_blank" rel="noopener">♥ ${t('apoiar')}</a>` : ''}<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
   fotos: (f) => janela({ titulo: t('fotosT'), corpo: `<div class="ops">
       <button class="op op-g" data-a="fotoEsc" data-v="retrato"><span class="mini" ${f.visual.retrato ? `style="background-image:url(${f.visual.retrato})"` : ''}>${f.visual.retrato ? '' : '👤'}</span><span class="nm">${t('fotoPerso')}<small>${t('fotoPersoD')}</small></span></button>
@@ -1398,7 +1404,7 @@ const ACOES = {
   insp: (f) => { f.insp = !f.insp },
   rolar: (e, ds2, f) => rolar(cfgRol(f, ds2.r)),
   rolModo: (e, ds2) => ultimaRol && rolar(ultimaRol, ds2.v),
-  idioma: (e, ds2) => trocarIdioma(ds2.v),
+  idioma: (e, ds2) => { idiomaFixo = ds2.v === 'auto' ? '' : ds2.v; trocarIdioma(idiomaFixo || idiomaSistema()) },
   abrir: (e, ds2) => { atualId = ds2.v; fechar() },
   nova: () => { const f = novaFicha(); fichas.push(f); atualId = f.id; ui.dlg = { tipo: 'criar', i: 0 } },
   apagar: (e, ds2, f) => { fichas = fichas.filter((x) => x.id !== f.id); atualId = fichas[0]?.id; if (!atualId) ACOES.nova(); else fechar() },
@@ -1587,7 +1593,15 @@ async function previa() {
 function abrirEditor(k) { if (k.startsWith('akx:')) abrir({ tipo: 'akExtra', id: k.slice(4) }); else abrir({ tipo: 'editar', k }) }
 function abrir(D) { ui.dlg = D; document.getElementById('rol').innerHTML = ''; render() }
 function fechar() { ui.dlg = null; render() }
-function render() { desenhaFicha(); desenhaJanela(); salvar() }
+// nomes nunca cortados: se não couber, a letra diminui até caber (cada celular mede diferente)
+function caberTextos() {
+  for (const el of document.querySelectorAll('.atr h3, .caixa > b, .subir-bt, .chip, .nav-app b, .barra-app h1')) {
+    el.style.fontSize = ''
+    let tam = parseFloat(getComputedStyle(el).fontSize), n = 0
+    while (el.scrollWidth > el.clientWidth + 1 && tam > 7 && n++ < 30) { tam -= 0.5; el.style.fontSize = tam + 'px' }
+  }
+}
+function render() { desenhaFicha(); desenhaJanela(); salvar(); caberTextos() }
 
 // segurar um número = editar direto (sem precisar ligar o modo de edição)
 let segura = null, engoleClique = false
@@ -1678,7 +1692,9 @@ async function trocarIdioma(l) {
 }
 async function iniciar() {
   const salvo = carregarLocal()
-  idioma = salvo?.idioma || (/^es/.test(navigator.language) ? 'es' : /^en/.test(navigator.language) ? 'en' : 'pt')
+  idiomaFixo = ['pt', 'en', 'es'].includes(salvo?.idiomaFixo) ? salvo.idiomaFixo : ''
+  idioma = idiomaFixo || idiomaSistema()
+  window.addEventListener('languagechange', () => { if (!idiomaFixo && idiomaSistema() !== idioma) trocarIdioma(idiomaSistema()) })
   document.getElementById('prog').textContent = t('carregando')
   const [rr] = await Promise.all([fetch('regras.json').then((r) => r.json()), carregarTexto(idioma)])
   R = rr
