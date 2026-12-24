@@ -1634,6 +1634,17 @@ function caberTextos() {
 }
 function render() { desenhaFicha(); desenhaJanela(); salvar(); caberTextos() }
 { const dj0 = desenhaJanela; desenhaJanela = function () { dj0(); caberTextos() } }
+{
+  const df0 = desenhaFicha
+  desenhaFicha = function () {
+    const app = document.getElementById('app'), a = document.activeElement
+    const chave = a && app.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) ? (a.dataset.in ? `[data-in="${CSS.escape(a.dataset.in)}"]` : a.id ? '#' + CSS.escape(a.id) : null) : null
+    let sel = null; try { sel = chave && a.selectionStart != null ? [a.selectionStart, a.selectionEnd] : null } catch (x) {}
+    const r = df0.apply(this, arguments)
+    if (chave) { const e = app.querySelector(chave); if (e && e !== document.activeElement) { e.focus({ preventScroll: true }); if (sel) try { e.setSelectionRange(sel[0], sel[1]) } catch (x) {} } }
+    return r
+  }
+}
 
 // segurar um número = editar direto (sem precisar ligar o modo de edição)
 let segura = null, engoleClique = false
@@ -1677,8 +1688,9 @@ document.addEventListener('input', (e) => {
   if (tp === 'cc') return so(() => { f.classeCustom[sub] = v; _cc.k = '' })
   if (tp === 'subNome') return so(() => ((ui.dlg?.tipo === 'subir' ? ui.dlg.g : f).subNome = v))
   if (tp === 'bgNome') return so(() => (f.bgNome = v))
-  if (tp === 'nota') return so(() => (f.notas[sub] = v))
-  if (tp === 'moeda') return so(() => (f.moedas[sub] = +v || 0))
+  // notas e moedas só guardam o valor: redesenhar a cada letra tirava o foco e fechava o teclado
+  if (tp === 'nota') { f.notas[sub] = v; salvar(); return }
+  if (tp === 'moeda') { f.moedas[sub] = +v || 0; salvar(); return }
   if (tp === 'pvQtd') { ui.dlg.q = v; return }
   if (tp === 'pvBonus') return so(() => (f.pvBonus = +v || 0))
   if (tp === 'sTalento') { ui.dlg.asi = v.trim() ? { talento: v, a: {} } : { a: {} }; desenhaJanela(); return }

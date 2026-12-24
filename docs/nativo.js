@@ -59,6 +59,16 @@ if (C && C.isNativePlatform && C.isNativePlatform()) {
     setTimeout(() => c.remove(), 600)
   }, { passive: true })
 
+  // Teclado aberto: esconde a barra de baixo e mantém o campo à vista
+  const ehCampo = (el) => el && (/^(TEXTAREA|SELECT)$/.test(el.tagName) || (el.tagName === 'INPUT' && !/^(checkbox|radio|button|file|range)$/.test(el.type)))
+  document.addEventListener('focusin', (e) => {
+    if (!ehCampo(e.target)) return
+    html.classList.add('teclado')
+    const el = e.target
+    setTimeout(() => { if (document.activeElement === el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }) }, 350)
+  })
+  document.addEventListener('focusout', () => setTimeout(() => { if (!ehCampo(document.activeElement)) html.classList.remove('teclado') }, 120))
+
   // Barra de cima ganha sombra quando a tela rola
   const rolou = () => html.classList.toggle('rolou', window.scrollY > 4)
   window.addEventListener('scroll', rolou, { passive: true }); rolou()

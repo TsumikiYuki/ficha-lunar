@@ -514,3 +514,4 @@ body.t-pergaminho .logo-sobre { content: url(logo-claro.png); }
   .seg button { padding-inline: 4px; letter-spacing: .02em; }
 }
 .seg.quebra { display: grid !important; grid-template-columns: 1fr 1fr; }
+.teclado .nav-app { display: none; } .teclado .folha.tela { padding-bottom: 24px; }
