@@ -13,17 +13,27 @@ if (C && C.isNativePlatform && C.isNativePlatform()) {
   // Arquivos baixados: grava no cache do app e abre o "Compartilhar" do Android
   let lote = []
   const base64 = (blob) => new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = erro; r.readAsDataURL(blob) })
+  const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', json: 'application/json' }
   FL.nativo = {
     async guardar(nome, dados) {
       const blob = dados instanceof Blob ? dados : new Blob([dados])
-      const r = await P.Filesystem.writeFile({ path: 'fichas/' + nome, data: await base64(blob), directory: 'CACHE', recursive: true })
-      lote.push(r.uri)
+      lote.push({ nome, b64: await base64(blob), mime: MIME[nome.split('.').pop().toLowerCase()] || blob.type || 'application/octet-stream' })
     },
-    async enviar() {
-      const files = lote; lote = []
-      if (!files.length) return
+    // destino: 'galeria' (salva direto nas Fotos / Downloads) ou 'compartilhar' (abre o Compartilhar do Android)
+    async enviar(destino = 'galeria') {
+      const itens = lote; lote = []
+      if (!itens.length) return null
+      if (destino === 'galeria' && P.Galeria) {
+        try {
+          for (const it of itens) await P.Galeria.salvar({ nome: it.nome, dados: it.b64, mime: it.mime })
+          return itens.some((it) => it.mime.startsWith('image/')) ? 'galeria' : 'downloads'
+        } catch (e) { /* Android antigo ou falha: cai pro Compartilhar */ }
+      }
+      const files = []
+      for (const it of itens) files.push((await P.Filesystem.writeFile({ path: 'fichas/' + it.nome, data: it.b64, directory: 'CACHE', recursive: true })).uri)
       try { await P.Share.share({ title: 'Ficha Lunar', files }) }
       catch (e) { if (!/cancel/i.test(String(e?.message || e))) throw e }
+      return 'compartilhado'
     },
   }
 

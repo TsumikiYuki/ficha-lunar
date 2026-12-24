@@ -54,7 +54,9 @@ const UI = {
   escolhaN: ['escolha {n}', 'choose {n}', 'elige {n}'], novasMagias: ['Novas magias', 'New spells', 'Conjuros nuevos'],
   subiu: ['Nível {n}!', 'Level {n}!', '¡Nivel {n}!'], desfazerNivel: ['Desfazer último nível', 'Undo last level', 'Deshacer último nivel'],
   // menu
-  abaFicha: ['Ficha', 'Sheet', 'Hoja'], idiomaAuto: ['Automático (do sistema)', 'Automatic (system)', 'Automático (sistema)'], idiomaAutoC: ['Auto', 'Auto', 'Auto'], profCurto: ['Profic.', 'Prof.', 'Compet.'], config: ['Configurações', 'Settings', 'Ajustes'], cfgFicha: ['Esta ficha', 'This character', 'Esta hoja'], cfgSobre: ['Sobre e termos', 'About & terms', 'Acerca y términos'],
+  abaFicha: ['Ficha', 'Sheet', 'Hoja'], destino: ['Ao baixar', 'When downloading', 'Al descargar'], galeria: ['Salvar na galeria', 'Save to gallery', 'Guardar en la galería'],
+  salvoGaleria: ['Salvo na galeria ✦ (álbum Ficha Lunar)', 'Saved to your gallery ✦ (Ficha Lunar album)', 'Guardado en la galería ✦ (álbum Ficha Lunar)'],
+  salvoDownloads: ['Salvo em Downloads › Ficha Lunar ✦', 'Saved to Downloads › Ficha Lunar ✦', 'Guardado en Descargas › Ficha Lunar ✦'], idiomaAuto: ['Automático (do sistema)', 'Automatic (system)', 'Automático (sistema)'], idiomaAutoC: ['Auto', 'Auto', 'Auto'], profCurto: ['Profic.', 'Prof.', 'Compet.'], config: ['Configurações', 'Settings', 'Ajustes'], cfgFicha: ['Esta ficha', 'This character', 'Esta hoja'], cfgSobre: ['Sobre e termos', 'About & terms', 'Acerca y términos'],
   novoPerso: ['Novo personagem', 'New character', 'Nuevo personaje'], fotosT: ['Fotos e visual', 'Photos & look', 'Fotos y estilo'], fotoPersoD: ['Retrato que aparece no topo e na imagem baixada', 'Portrait shown at the top and in the exported image', 'Retrato arriba y en la imagen descargada'],
   fotoFundoD: ['Wallpaper atrás da ficha inteira', 'Wallpaper behind the whole sheet', 'Fondo detrás de toda la hoja'], visualD: ['Cores, tema e cantos', 'Colors, theme and corners', 'Colores, tema y esquinas'],
   modoEdD2: ['Toque em qualquer número pra mudar', 'Tap any number to change it', 'Toca cualquier número para cambiarlo'], dicaSegurar: ['Dica: segure qualquer número pra editar', 'Tip: press and hold any number to edit it', 'Consejo: mantén pulsado un número para editarlo'], abaMais: ['Mais', 'More', 'Más'], compartilhar: ['Compartilhar', 'Share', 'Compartir'], sairDeNovo: ['Toque em voltar de novo para sair', 'Press back again to exit', 'Pulsa atrás otra vez para salir'],
@@ -267,6 +269,8 @@ let ui = { aba: NATIVO ? 'ficha' : 'pericias', sub: 'tracos', dlg: null, rolagem
 const LI = () => ({ pt: 0, en: 1, es: 2, ja: 3, zh: 4 }[idioma])
 // siglas das moedas na ordem pc, pp, pe, po, pl (cobre, prata, electro, ouro, platina)
 const MOEDAS_SIG = { pt: ['PC', 'PP', 'PE', 'PO', 'PL'], en: ['CP', 'SP', 'EP', 'GP', 'PP'], es: ['PC', 'PP', 'PE', 'PO', 'PPT'], ja: ['CP', 'SP', 'EP', 'GP', 'PP'], zh: ['铜', '银', '琥珀', '金', '铂'] }
+// app: baixar vai direto pra galeria (padrão) ou abre o Compartilhar
+const destinoApp = () => { try { return localStorage.getItem('fichaLunar2.destino') || 'galeria' } catch (x) { return 'galeria' } }
 const moedaSig = (m) => MOEDAS_SIG[idioma][['pc', 'pp', 'pe', 'po', 'pl'].indexOf(m)]
 const IDIOMAS = ['pt', 'en', 'es', 'ja', 'zh'], NOME_IDIOMA = { pt: 'Português', en: 'English', es: 'Español', ja: '日本語', zh: '中文（简体）' }
 // número com vírgula só em português/espanhol
@@ -1344,6 +1348,7 @@ const JANELAS = {
       <div class="grp-t">${t('qualPagina')}</div>
       <div class="seg">${[0, 1, 2, ...(calc(f).mag ? [3] : [])].map((p) => `<button class="${(D.pag ?? 0) === p ? 'on' : ''}" data-a="pagina" data-v="${p}">${p ? p + ' · ' + t('pag' + p) : '✦ ' + t('todas')}</button>`).join('')}</div>
       <div class="previa">${D.prev ? `<img src="${D.prev}" alt="">` : ''}</div>
+      ${NATIVO ? `<div class="grp-t">${t('destino')}</div><div class="seg">${[['galeria', '🖼 ' + t('galeria')], ['compartilhar', '↗ ' + t('compartilhar')]].map(([v, n]) => `<button class="${destinoApp() === v ? 'on' : ''}" data-a="destino" data-v="${v}">${n}</button>`).join('')}</div>` : ''}
       <div class="grp-t">${t('baixarComo')}</div>
       <div class="seg">${['png', 'jpg', 'gif'].map((x) => `<button data-a="baixarF" data-v="${x}">${x.toUpperCase()}</button>`).join('')}</div>
       <div class="seg"><button data-a="baixarF" data-v="json">JSON · ${t('paraImportar')}</button></div>
@@ -1560,9 +1565,10 @@ const ACOES = {
   avisos: () => abrir({ tipo: 'avisos' }), abrirJson: () => escolherArquivo('json'),
   copiar: async () => { const v = document.getElementById('exp-txt').value; try { await navigator.clipboard.writeText(v); ui.dlg.msg = t('copiado') } catch (x) { document.getElementById('exp-txt').select(); document.execCommand?.('copy'); ui.dlg.msg = t('copiado') } render() },
   pagina: (e, ds2) => { ui.dlg.pag = +ds2.v; previa() },
+  destino: (e, ds2) => { try { localStorage.setItem('fichaLunar2.destino', ds2.v) } catch (x) {} },
   baixarF: async (e, ds2) => {
     const D = ui.dlg; D.gerando = true; D.msg = ''; desenhaJanela()
-    try { await window.FichaLunar.baixar(ds2.v, D.pag ?? 0); D.msg = t('baixado') } catch (x) { D.msg = x?.code === 'declined' ? '' : t('erroBaixar') + (x?.message ? ' (' + x.message + ')' : '') }
+    try { const r = await window.FichaLunar.baixar(ds2.v, D.pag ?? 0); D.msg = r === 'galeria' ? t('salvoGaleria') : r === 'downloads' ? t('salvoDownloads') : t('baixado'); if (r === 'galeria' || r === 'downloads') window.FichaLunar.lanche?.(D.msg, 2600) } catch (x) { D.msg = x?.code === 'declined' ? '' : t('erroBaixar') + (x?.message ? ' (' + x.message + ')' : '') }
     D.gerando = false; if (ui.dlg === D) desenhaJanela()
   },
   baixar: (e, ds2, f) => { try { const b = new Blob([JSON.stringify({ ...f, hist: [] }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (f.nome || 'ficha').replace(/[^\w\- ]+/g, '') + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (x) {} },
@@ -1614,13 +1620,20 @@ function abrir(D) { ui.dlg = D; document.getElementById('rol').innerHTML = ''; r
 function fechar() { ui.dlg = null; render() }
 // nomes nunca cortados: se não couber, a letra diminui até caber (cada celular mede diferente)
 function caberTextos() {
-  for (const el of document.querySelectorAll('.atr h3, .caixa > b, .subir-bt, .chip, .nav-app b, .barra-app h1')) {
+  for (const el of document.querySelectorAll('.atr h3, .caixa > b, .subir-bt, .chip, .nav-app b, .barra-app h1, .jan-pe .bt, .seg button')) {
     el.style.fontSize = ''
     let tam = parseFloat(getComputedStyle(el).fontSize), n = 0
-    while (el.scrollWidth > el.clientWidth + 1 && tam > 7 && n++ < 30) { tam -= 0.5; el.style.fontSize = tam + 'px' }
+    const min = el.matches('.bt, .seg button') ? 9.5 : 7
+    while (el.scrollWidth > el.clientWidth + 1 && tam > min && n++ < 30) { tam -= 0.5; el.style.fontSize = tam + 'px' }
+  }
+  // opções que não cabem lado a lado nem com a letra mínima: vão pra 2 colunas
+  for (const sg of document.querySelectorAll('.seg:not(.quebra)')) {
+    const bts = [...sg.children]
+    if (bts.some((b) => b.scrollWidth > b.clientWidth + 1)) { sg.classList.add('quebra'); for (const b of bts) b.style.fontSize = '' }
   }
 }
 function render() { desenhaFicha(); desenhaJanela(); salvar(); caberTextos() }
+{ const dj0 = desenhaJanela; desenhaJanela = function () { dj0(); caberTextos() } }
 
 // segurar um número = editar direto (sem precisar ligar o modo de edição)
 let segura = null, engoleClique = false
@@ -1739,7 +1752,7 @@ async function iniciar() {
 }
 window.FichaLunar = { atual, calc, t, nm, sg, nomeSub, ATR, ab3, nomeItem, trad, spl, idioma: () => idioma,
   // arrastar pro lado: vizinha da aba atual (ou null)
-  moedaSig: (m) => moedaSig(m),
+  moedaSig: (m) => moedaSig(m), destino: () => destinoApp(),
   vizinha: (dir) => { if (!NATIVO || ui.dlg || !atual()) return null; const ts = telasApp(atual()); return ts[ts.indexOf(ui.aba) + dir] || null },
   irTela: (v) => ACOES.tela(null, { v }),
   // botão voltar do celular: fecha o que estiver aberto; devolve false se não tinha nada pra fechar

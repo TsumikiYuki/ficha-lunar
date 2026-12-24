@@ -274,7 +274,9 @@ FL.previa = async function (pag) {
   return c.toDataURL('image/jpeg', 0.8)
 }
 FL.baixar = async function (formato, pag = 1) {
-  try { return await baixarTudo(formato, pag) } finally { if (FL.nativo) await FL.nativo.enviar() }
+  let r
+  try { r = await baixarTudo(formato, pag) } finally { if (FL.nativo) r = await FL.nativo.enviar(FL.destino ? FL.destino() : 'galeria') }
+  return r
 }
 async function baixarTudo(formato, pag) {
   const f = FL.atual()

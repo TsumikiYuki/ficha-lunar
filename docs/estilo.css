@@ -503,3 +503,14 @@ body.t-pergaminho .logo-sobre { content: url(logo-claro.png); }
 @media (max-width: 420px) { .atr h3 { font-size: 13.5px; padding: 0 20px 0 4px; } }
 .app-nativo .folha.tela { min-height: calc(100dvh - 64px - env(safe-area-inset-top)); box-sizing: border-box; }
 .app-nativo, .app-nativo body { overflow-x: clip; } .app-nativo #app { overflow-x: clip; }
+
+/* botões nunca cortados: o texto diminui (caberTextos) e o "Pular" ganha linha própria em tela estreita */
+.jan-pe .bt, .seg button { min-width: 0; overflow: hidden; white-space: nowrap; }
+.app-nativo .bt { letter-spacing: .04em; }
+@media (max-width: 420px) {
+  .jan-pe { flex-wrap: wrap; row-gap: 4px; }
+  .jan-pe .bt.link { order: -1; flex: 1 0 100%; text-align: center; min-height: 32px; padding: 2px 4px; }
+  .jan-pe .bt { padding-inline: 14px; }
+  .seg button { padding-inline: 4px; letter-spacing: .02em; }
+}
+.seg.quebra { display: grid !important; grid-template-columns: 1fr 1fr; }
