@@ -454,3 +454,41 @@ a.op { color: inherit; text-decoration: none; }
 .onda-c i { position: absolute; border-radius: 50%; background: currentColor; opacity: .18; transform: scale(0); animation: onda .5s cubic-bezier(.2, 0, 0, 1) forwards; }
 @keyframes onda { to { transform: scale(1); opacity: 0; } }
 .app-nativo .jan-pe .bt { white-space: nowrap; padding-inline: 16px; }
+
+/* --- app 1.2: arrastar entre abas, barra, fotos, textos cabendo --- */
+.app-nativo .tela { touch-action: pan-y; will-change: transform; }
+.tela.puxando { transition: none; animation: none; }
+.tela.voltando { transition: transform .2s cubic-bezier(.2, 0, 0, 1), opacity .2s; }
+.tela.entra-d { animation: entraD .26s cubic-bezier(.2, 0, 0, 1); }
+.tela.entra-e { animation: entraE .26s cubic-bezier(.2, 0, 0, 1); }
+@keyframes entraD { from { transform: translate3d(38%, 0, 0); opacity: .3; } }
+@keyframes entraE { from { transform: translate3d(-38%, 0, 0); opacity: .3; } }
+.barra-app .tit { display: block; text-align: left; background: none; border: 0; padding: 4px 2px; color: var(--txt); }
+.barra-app .seta { font-style: normal; font-size: 13px; color: var(--txt2); margin-left: 2px; }
+.barra-app .ico { width: 44px; height: 44px; }
+.novo-perso { width: 100%; margin-bottom: 12px; min-height: 52px; font-size: 16px; }
+.op-g { min-height: 64px; gap: 14px; }
+.op-g .mini { width: 46px; height: 46px; flex: none; border-radius: 12px; background: var(--bg2) center / cover; border: 1px solid var(--linha2); display: grid; place-items: center; font-size: 22px; }
+.op .nm small { display: block; font: 12.5px/1.3 var(--corpo); color: var(--txt2); margin-top: 2px; }
+.descansos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.descansos .bt { min-height: 46px; font-size: 13px; letter-spacing: .03em; padding: 6px 8px; }
+.app-nativo .modo-ed span { font-size: 13px; }
+
+/* celulares estreitos (360px): nada sai da caixinha */
+@media (max-width: 420px) {
+  .caixa > b { display: block; max-width: 100%; padding: 0 18px; font-size: 9.5px; letter-spacing: .02em; line-height: 1.15; }
+  body:not(.t-neon) .caixa > b { letter-spacing: .02em; }
+  .caixa .info { width: 18px; height: 18px; font-size: 11px; top: 4px; right: 4px; }
+  .linha1 .caixa > b, .linha2 .caixa > b { min-height: 2.3em; display: flex; align-items: center; justify-content: center; }
+  .atr h3 { font-size: 13.5px; letter-spacing: 0 !important; padding: 0 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .atr .info { width: 18px; height: 18px; font-size: 11px; }
+  .subir-bt { font-size: 13px; letter-spacing: .03em; gap: 6px; padding: 6px 8px; white-space: nowrap; }
+  .subir-bt small { font-size: 11px; }
+  .chip { font-size: 14px; }
+  .linha2 .caixa > small, .linha1 .caixa > small { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+}
+.caixa > b .ct { display: none; }
+@media (max-width: 420px) {
+  .caixa > b .lg { display: none; } .caixa > b .ct { display: inline; }
+  .atr h3 { font-size: 12.5px; padding: 0 19px 0 2px; }
+}

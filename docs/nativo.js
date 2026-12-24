@@ -27,6 +27,7 @@ if (C && C.isNativePlatform && C.isNativePlatform()) {
 
   // Vibração curta no toque (rolagens mais forte, navegação bem leve)
   const vibra = (estilo) => P.Haptics?.impact?.({ style: estilo }).catch(() => {})
+  FL.vibrar = vibra
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-a=rolar]')) vibra('MEDIUM')
     else if (e.target.closest('.nav-app button, .seg button, .op, .bt.pri, [data-a=modoEditar]')) vibra('LIGHT')
@@ -75,11 +76,55 @@ if (C && C.isNativePlatform && C.isNativePlatform()) {
   })
 
   // Aviso rápido embaixo (snackbar)
-  const lanche = (txt) => {
+  const lanche = (txt, ms = 2000) => {
     document.querySelector('.lanche')?.remove()
     const d = document.createElement('div'); d.className = 'lanche'; d.textContent = txt
-    document.body.appendChild(d); setTimeout(() => d.remove(), 2000)
+    document.body.appendChild(d); setTimeout(() => d.remove(), ms)
   }
+  FL.lanche = lanche
+
+  // Arrastar pro lado troca de aba (segue o dedo; solta e ela termina o movimento)
+  let pg = null
+  const W = () => window.innerWidth
+  document.addEventListener('touchstart', (e) => {
+    const tela = e.target.closest('.tela')
+    if (!tela || e.touches.length > 1 || e.target.closest('input, textarea, .seg-app, [contenteditable]')) return
+    const t0 = e.touches[0]
+    pg = { tela, x0: t0.clientX, y0: t0.clientY, dx: 0, modo: '', t: performance.now(), vx: 0, lx: t0.clientX, lt: performance.now() }
+  }, { passive: true })
+  document.addEventListener('touchmove', (e) => {
+    if (!pg) return
+    const t1 = e.touches[0], dx = t1.clientX - pg.x0, dy = t1.clientY - pg.y0
+    if (!pg.modo) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
+      pg.modo = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'h' : 'v'
+      if (pg.modo === 'v') { pg = null; return }
+      pg.viz = { [-1]: FL.vizinha(-1), [1]: FL.vizinha(1) }
+      pg.tela.classList.add('puxando')
+      pg.tela.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true }))
+    }
+    const agora = performance.now()
+    pg.vx = (t1.clientX - pg.lx) / Math.max(1, agora - pg.lt); pg.lx = t1.clientX; pg.lt = agora
+    const temViz = pg.viz[dx < 0 ? 1 : -1]
+    pg.dx = temViz ? dx : dx * 0.25            // na ponta, só "elástico"
+    pg.tela.style.transform = `translate3d(${pg.dx}px,0,0)`
+    pg.tela.style.opacity = String(1 - Math.min(0.35, Math.abs(pg.dx) / W() * 0.6))
+  }, { passive: true })
+  const soltar = () => {
+    if (!pg || pg.modo !== 'h') { pg = null; return }
+    const { tela, dx, vx, viz } = pg; pg = null
+    const dir = dx < 0 ? 1 : -1, alvo = viz[dir]
+    tela.classList.remove('puxando'); tela.classList.add('voltando')
+    if (alvo && (Math.abs(dx) > W() * 0.22 || (Math.abs(vx) > 0.35 && Math.sign(vx) === -dir))) {
+      tela.style.transform = `translate3d(${-dir * W() * 0.55}px,0,0)`; tela.style.opacity = '0'
+      vibra('LIGHT')
+      setTimeout(() => FL.irTela(alvo), 120)
+    } else {
+      tela.style.transform = ''; tela.style.opacity = ''
+      setTimeout(() => tela.classList.remove('voltando'), 220)
+    }
+  }
+  document.addEventListener('touchend', soltar); document.addEventListener('touchcancel', soltar)
 
   // Links para fora (apoio, Lunar Neko…) abrem no navegador do celular
   document.addEventListener('click', (e) => {

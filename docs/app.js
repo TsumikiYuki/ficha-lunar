@@ -54,7 +54,10 @@ const UI = {
   escolhaN: ['escolha {n}', 'choose {n}', 'elige {n}'], novasMagias: ['Novas magias', 'New spells', 'Conjuros nuevos'],
   subiu: ['Nível {n}!', 'Level {n}!', '¡Nivel {n}!'], desfazerNivel: ['Desfazer último nível', 'Undo last level', 'Deshacer último nivel'],
   // menu
-  abaFicha: ['Ficha', 'Sheet', 'Hoja'], abaMais: ['Mais', 'More', 'Más'], compartilhar: ['Compartilhar', 'Share', 'Compartir'], sairDeNovo: ['Toque em voltar de novo para sair', 'Press back again to exit', 'Pulsa atrás otra vez para salir'],
+  abaFicha: ['Ficha', 'Sheet', 'Hoja'], profCurto: ['Profic.', 'Prof.', 'Compet.'], config: ['Configurações', 'Settings', 'Ajustes'], cfgFicha: ['Esta ficha', 'This character', 'Esta hoja'], cfgSobre: ['Sobre e termos', 'About & terms', 'Acerca y términos'],
+  novoPerso: ['Novo personagem', 'New character', 'Nuevo personaje'], fotosT: ['Fotos e visual', 'Photos & look', 'Fotos y estilo'], fotoPersoD: ['Retrato que aparece no topo e na imagem baixada', 'Portrait shown at the top and in the exported image', 'Retrato arriba y en la imagen descargada'],
+  fotoFundoD: ['Wallpaper atrás da ficha inteira', 'Wallpaper behind the whole sheet', 'Fondo detrás de toda la hoja'], visualD: ['Cores, tema e cantos', 'Colors, theme and corners', 'Colores, tema y esquinas'],
+  modoEdD2: ['Toque em qualquer número pra mudar', 'Tap any number to change it', 'Toca cualquier número para cambiarlo'], dicaSegurar: ['Dica: segure qualquer número pra editar', 'Tip: press and hold any number to edit it', 'Consejo: mantén pulsado un número para editarlo'], abaMais: ['Mais', 'More', 'Más'], compartilhar: ['Compartilhar', 'Share', 'Compartir'], sairDeNovo: ['Toque em voltar de novo para sair', 'Press back again to exit', 'Pulsa atrás otra vez para salir'],
   menu: ['Menu', 'Menu', 'Menú'], subirNivel: ['Subir de nível', 'Level Up', 'Subir de nivel'], descCurto: ['Descanso curto', 'Short Rest', 'Descanso corto'], descLongo: ['Descanso longo', 'Long Rest', 'Descanso largo'],
   personalizar: ['Personalizar visual', 'Customize look', 'Personalizar aspecto'], exportar: ['Baixar / Importar', 'Download / Import', 'Descargar / Importar'],
   salvs: ['Salvaguardas', 'Saving Throws', 'Salvaciones'],
@@ -748,7 +751,7 @@ function blocoFicha(f, k) {
   const retrato = f.visual.retrato ? `style="background-image:url(${f.visual.retrato})"` : ''
   return `
     <div class="cab">
-      <button class="foto" data-a="retrato" aria-label="${t('fotoPerso')}" ${retrato}>${f.visual.retrato ? '' : `<b>+</b><small>${t('fotoPerso')}</small>`}</button>
+      <button class="foto" data-a="${NATIVO ? 'fotos' : 'retrato'}" aria-label="${t('fotoPerso')}" ${retrato}>${f.visual.retrato ? '' : `<b>+</b><small>${t('fotoPerso')}</small>`}</button>
       <div class="cab-d">
         <div class="chips">
           <button class="chip" data-a="nomeDlg">${esc(f.nome || t('nome'))}</button>
@@ -771,7 +774,7 @@ function blocoFicha(f, k) {
       <div class="linha2">
         <button class="caixa" data-a="descanso" data-t="curto">${ii('dv')}<b>${t('dv')}</b><strong>${f.nivel - f.dvU}d${k.c.hd}</strong><small>${f.dvU ? f.nivel + 'd' + k.c.hd + ' ' + t('maximo') : '&nbsp;'}</small></button>
         <button class="caixa" data-ed="ca">${ii('ca')}<b>${t('ca')}</b><strong>${k.ca}</strong><small>${k.caNota ? esc(k.caNota) : '&nbsp;'}</small></button>
-        <button class="caixa" data-ed="prof">${ii('prof')}<b>${t('prof')}</b><strong>${sg(k.prof)}</strong><small>&nbsp;</small></button>
+        <button class="caixa" data-ed="prof">${ii('prof')}<b><span class="lg">${t('prof')}</span><span class="ct">${t('profCurto')}</span></b><strong>${sg(k.prof)}</strong><small>&nbsp;</small></button>
       </div>
     </div>
     <div class="grupo">
@@ -799,33 +802,36 @@ const ICN = {
   ataques: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4H20v5.5L10 19.5 4.5 14z"/><path d="M7 16.5L3.5 20M5.5 13l5.5 5.5"/></svg>',
   magias: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>',
   mais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
+  fichas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.8c1.8.6 3 2.1 3.4 4.7"/></svg>',
   compartilhar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg>',
 }
+function telasApp(f, k = calc(f)) { return ['ficha', 'pericias', 'ataques', ...(k.mag || (f.magExtra || []).length ? ['magias'] : []), 'mais'] }
 function desenhaApp(f, k) {
-  const telas = ['ficha', 'pericias', 'ataques', ...(k.mag || (f.magExtra || []).length ? ['magias'] : []), 'mais']
+  const telas = telasApp(f, k)
   if (['tracos', 'itens', 'notas'].includes(ui.aba)) { ui.sub = ui.aba; ui.aba = 'mais' }
   if (!telas.includes(ui.aba)) ui.aba = 'ficha'
   const nomes = { ficha: 'abaFicha', pericias: 'abaPericias', ataques: 'abaAtaques', magias: 'abaMagias', mais: 'abaMais' }
   const retrato = f.visual.retrato ? `style="background-image:url(${f.visual.retrato})"` : ''
   let corpo
-  if (ui.aba === 'ficha') corpo = blocoFicha(f, k)
+  if (ui.aba === 'ficha') corpo = blocoFicha(f, k) + (f.criado ? `<div class="descansos"><button class="bt" data-a="descanso" data-t="curto">☾ ${t('descCurto')}</button><button class="bt" data-a="descanso" data-t="longo">☀ ${t('descLongo')}</button></div>` : '')
   else if (ui.aba === 'mais') {
     const a0 = ui.aba; ui.aba = ui.sub || 'tracos'; const h = desenhaAba(f, k); ui.aba = a0
-    corpo = `<div class="seg seg-app">${['tracos', 'itens', 'notas'].map((x) => `<button class="${(ui.sub || 'tracos') === x ? 'on' : ''}" data-a="sub" data-v="${x}">${t({ tracos: 'abaTracos', itens: 'abaItens', notas: 'abaNotas' }[x])}</button>`).join('')}</div>${h}`
+    corpo = `<div class="seg seg-app">${['tracos', 'itens', 'notas'].map((x) => `<button class="${(ui.sub || 'tracos') === x ? 'on' : ''}" data-a="subTela" data-v="${x}">${t({ tracos: 'abaTracos', itens: 'abaItens', notas: 'abaNotas' }[x])}</button>`).join('')}</div>${h}`
   } else corpo = desenhaAba(f, k)
   const sub = f.criado ? esc(nm('ra', f.raca) + ' · ' + nomeClasse(f)) : ''
   document.getElementById('app').innerHTML = `
   <header class="barra-app">
-    <button class="av" data-a="lista" aria-label="${t('minhasFichas')}" ${retrato}>${f.visual.retrato ? '' : esc((f.nome || '?')[0])}</button>
-    <div class="tit"><h1>${esc(f.nome || t('semNome'))}</h1>${sub ? `<small>${sub}</small>` : ''}</div>
-    <button class="ico ${ui.editar ? 'ligado' : ''}" data-a="modoEditar" aria-pressed="${!!ui.editar}" aria-label="${t('editar')}">${ICONES.lapis}</button>
+    <button class="av" data-a="fotos" aria-label="${t('fotosT')}" ${retrato}>${f.visual.retrato ? '' : esc((f.nome || '?')[0])}</button>
+    <button class="tit" data-a="lista" aria-label="${t('minhasFichas')}"><h1>${esc(f.nome || t('semNome'))} <i class="seta">▾</i></h1>${sub ? `<small>${sub}</small>` : ''}</button>
+    <button class="ico" data-a="lista" aria-label="${t('minhasFichas')}">${ICN.fichas}</button>
     <button class="ico" data-a="export" aria-label="${t('compartilhar')}">${ICN.compartilhar}</button>
     <button class="ico" data-a="menu" aria-label="${t('menu')}">${ICONES.menu}</button>
   </header>
-  ${ui.editar ? `<div class="modo-ed"><span>✎ ${t('modoEdD')}</span><button class="bt pri" data-a="modoEditar">${t('pronto')}</button></div>` : ''}
-  <main class="folha tela tela-${ui.aba} ${ui.editar ? 'editando' : ''} ${ui.entra ? 'entra' : ''}">${corpo}</main>
+  ${ui.editar ? `<div class="modo-ed"><span>✎ ${t('modoEdD2')}</span><button class="bt pri" data-a="modoEditar">${t('pronto')}</button></div>` : ''}
+  <main class="folha tela tela-${ui.aba} ${ui.editar ? 'editando' : ''} ${ui.entra ? 'entra entra-' + ui.entra : ''}">${corpo}</main>
   <nav class="nav-app">${telas.map((a) => `<button class="${ui.aba === a ? 'on' : ''}" data-a="tela" data-v="${a}" aria-label="${t(nomes[a])}"><span class="pill">${ICN[a]}</span><b>${t(nomes[a])}</b></button>`).join('')}</nav>`
-  ui.entra = false
+  ui.entra = ''
+  if (f.criado && !ui.dicaVista) { ui.dicaVista = true; try { if (!localStorage.getItem('fichaLunar2.dicaSegurar')) { localStorage.setItem('fichaLunar2.dicaSegurar', '1'); setTimeout(() => window.FichaLunar.lanche?.(t('dicaSegurar'), 4000), 900) } } catch (x) {} }
 }
 function desenhaAba(f, k) {
   if (ui.aba === 'pericias') return `<section class="painel"><h2>${t('abaPericias')}${ii('pericias')}</h2>${ATR.filter((a) => k.pericias.some((s) => s.ab === a)).map((a) =>
@@ -1247,7 +1253,13 @@ function aplicarSubir(f, D) {
 
 // ---------- outras janelas
 const JANELAS = {
-  menu: (f) => janela({ titulo: f.nome || t('semNome'), menu: true, corpo: `<div class="ops">${[
+  menu: (f) => NATIVO ? janela({ titulo: '⚙ ' + t('config'), menu: true, corpo: `<div class="grp-t">${t('cfgFicha')} · ${esc(f.nome || t('semNome'))}</div><div class="ops">${[
+      ['modoEditar', '✎ ' + t('editar'), t('modoEdD2')], ['export', '⬇ ' + t('exportar')], ['refazer', '↺ ' + t('editarCriacao')], ...(f.hist?.length ? [['desfazer', '↶ ' + t('desfazerNivel')]] : []), ['apagarQ', '🗑 ' + t('apagar')],
+    ].map(([a, n, d]) => `<button class="op" data-a="${a}"><span class="nm">${n}${d ? `<small>${d}</small>` : ''}</span></button>`).join('')}</div>
+    <div class="grp-t">${t('idioma')}</div><div class="seg">${['pt', 'en', 'es'].map((l) => `<button class="${idioma === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${{ pt: 'Português', en: 'English', es: 'Español' }[l]}</button>`).join('')}</div>
+    <div class="grp-t">${t('cfgSobre')}</div><div class="ops">${[['sobre', 'ⓘ ' + t('sobreT')], ['avisos', '⚠ ' + t('avisos')], ['termos', '📜 ' + t('termos')]].map(([a, n]) => `<button class="op" data-a="${a}"><span class="nm">${n}</span></button>`).join('')}
+    ${APOIO.url ? `<a class="op" href="${esc(APOIO.url)}" target="_blank" rel="noopener"><span class="nm">♥ ${t('apoiar')}${APOIO.nome ? ' · ' + esc(APOIO.nome) : ''}</span></a>` : ''}</div>`,
+    botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }) : janela({ titulo: f.nome || t('semNome'), menu: true, corpo: `<div class="ops">${[
     ['subir', t('subirNivel')], ['descanso" data-t="curto', t('descCurto')], ['descanso" data-t="longo', t('descLongo')], ['visual', t('personalizar')], ['export', t('exportar')],
     ...(f.hist?.length ? [['desfazer', t('desfazerNivel')]] : []), ['refazer', t('editarCriacao')], ['nova', t('novaFicha')], ['modoEditar" data-x="', '✎ ' + t('editar')], ...(NATIVO ? [['img', '🖼 ' + t('fotoFundo')], ['sobre', 'ⓘ ' + t('sobreT')]] : []), ['avisos', '⚠ ' + t('avisos')], ['termos', '📜 ' + t('termos')], ['apagarQ', t('apagar')],
   ].map(([a, n]) => `<button class="op" data-a="${a}"><i class="bola"></i><span class="nm">${n}</span></button>`).join('')}
@@ -1258,8 +1270,14 @@ const JANELAS = {
   sobre: () => janela({ titulo: t('sobreT'), corpo: `${UI.faq[LI()].map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}
     <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr<br>${t('rodape')}</p>`,
     botoes: `${APOIO.url ? `<a class="bt" href="${esc(APOIO.url)}" target="_blank" rel="noopener">♥ ${t('apoiar')}</a>` : ''}<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
-  lista: () => janela({ titulo: t('minhasFichas'), corpo: `<div class="ops">${fichas.filter((x) => x.criado || x.id === atualId).map((x) => op(x.id === atualId, x.nome || t('semNome'), nm('ra', x.raca, x) + ' · ' + nm('cl', x.classe, x) + ' ' + x.nivel, '', `data-a="abrir" data-v="${x.id}"`, false, x.visual.cor || CORES[x.classe])).join('')}</div>`,
-    botoes: `<button class="bt" data-a="nova">+ ${t('novaFicha')}</button><span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
+  fotos: (f) => janela({ titulo: t('fotosT'), corpo: `<div class="ops">
+      <button class="op op-g" data-a="fotoEsc" data-v="retrato"><span class="mini" ${f.visual.retrato ? `style="background-image:url(${f.visual.retrato})"` : ''}>${f.visual.retrato ? '' : '👤'}</span><span class="nm">${t('fotoPerso')}<small>${t('fotoPersoD')}</small></span></button>
+      <button class="op op-g" data-a="fotoEsc" data-v="fundo"><span class="mini" ${f.visual.img && f.visual.fundo === 'imagem' ? `style="background-image:url(${f.visual.img})"` : ''}>${f.visual.img && f.visual.fundo === 'imagem' ? '' : '🖼'}</span><span class="nm">${t('fotoFundo')}<small>${t('fotoFundoD')}</small></span></button>
+      <button class="op op-g" data-a="visual"><span class="mini">🎨</span><span class="nm">${t('personalizar')}<small>${t('visualD')}</small></span></button>
+      ${f.visual.img && f.visual.fundo === 'imagem' ? `<button class="op" data-a="tirarFundo"><span class="nm">✕ ${t('tirarFundo')}</span></button>` : ''}</div>`,
+    botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
+  lista: () => janela({ titulo: t('minhasFichas'), corpo: `${NATIVO ? `<button class="bt pri novo-perso" data-a="nova">＋ ${t('novoPerso')}</button>` : ''}<div class="ops">${fichas.filter((x) => x.criado || x.id === atualId).map((x) => op(x.id === atualId, x.nome || t('semNome'), nm('ra', x.raca, x) + ' · ' + nm('cl', x.classe, x) + ' ' + x.nivel, '', `data-a="abrir" data-v="${x.id}"`, false, x.visual.cor || CORES[x.classe])).join('')}</div>`,
+    botoes: `${NATIVO ? '' : `<button class="bt" data-a="nova">+ ${t('novaFicha')}</button>`}<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
   nomeDlg: (f) => janela({ titulo: t('nome'), corpo: `<input class="ent" id="d-nome" data-in="nome" value="${esc(f.nome)}" autocomplete="off" data-enter="fechar">`, botoes: `<span class="esp"></span><button class="bt pri" data-a="fechar">${t('pronto')}</button>` }),
   pvDlg: (f, D) => {
     const k = calc(f)
@@ -1370,9 +1388,12 @@ const ACOES = {
   aba: (e, ds2) => { ui.aba = ds2.v; render() },
   tela: (e, ds2) => {
     if (ui.aba === ds2.v) { window.scrollTo({ top: 0, behavior: 'smooth' }); return }
-    ui.rolagem[ui.aba] = window.scrollY; ui.aba = ds2.v; ui.entra = true; render(); window.scrollTo(0, ui.rolagem[ui.aba] || 0)
+    const ts = telasApp(atual()), de = ts.indexOf(ui.aba), para = ts.indexOf(ds2.v)
+    ui.rolagem[ui.aba] = window.scrollY; ui.aba = ds2.v; ui.entra = para > de ? 'd' : 'e'; render(); window.scrollTo(0, ui.rolagem[ui.aba] || 0)
   },
-  sub: (e, ds2) => { ui.sub = ds2.v; render() },
+  subTela: (e, ds2) => { ui.sub = ds2.v; ui.entra = ''; render() },
+  fotos: () => abrir({ tipo: 'fotos' }),
+  fotoEsc: (e, ds2) => { ui.dlg = null; render(); pedirImagem(ds2.v) },
   sobre: () => abrir({ tipo: 'sobre' }),
   insp: (f) => { f.insp = !f.insp },
   rolar: (e, ds2, f) => rolar(cfgRol(f, ds2.r)),
@@ -1568,6 +1589,20 @@ function abrir(D) { ui.dlg = D; document.getElementById('rol').innerHTML = ''; r
 function fechar() { ui.dlg = null; render() }
 function render() { desenhaFicha(); desenhaJanela(); salvar() }
 
+// segurar um número = editar direto (sem precisar ligar o modo de edição)
+let segura = null, engoleClique = false
+document.addEventListener('pointerdown', (e) => {
+  engoleClique = false
+  const ed = !ui.dlg && e.target.closest('[data-ed]')
+  if (!ed || e.target.closest('[data-a=info]') || e.button > 0) return
+  const x = e.clientX, y = e.clientY
+  segura = { x, y, tm: setTimeout(() => { segura = null; engoleClique = true; window.FichaLunar.vibrar?.('HEAVY'); abrirEditor(ed.dataset.ed) }, 480) }
+})
+const soltaSegura = () => { if (segura) { clearTimeout(segura.tm); segura = null } }
+document.addEventListener('pointermove', (e) => { if (segura && Math.hypot(e.clientX - segura.x, e.clientY - segura.y) > 10) soltaSegura() })
+document.addEventListener('pointerup', soltaSegura); document.addEventListener('pointercancel', soltaSegura)
+document.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-ed]')) e.preventDefault() })
+document.addEventListener('click', (e) => { if (engoleClique) { engoleClique = false; e.stopPropagation(); e.preventDefault() } }, true)
 // eventos (delegação)
 document.addEventListener('click', (e) => {
   if (ui.editar && !ui.dlg && !e.target.closest('[data-a=info]')) { const ed = e.target.closest('[data-ed]'); if (ed) { abrirEditor(ed.dataset.ed); return } }
@@ -1668,6 +1703,9 @@ async function iniciar() {
   render()
 }
 window.FichaLunar = { atual, calc, t, nm, sg, nomeSub, ATR, ab3, nomeItem, trad, spl, idioma: () => idioma,
+  // arrastar pro lado: vizinha da aba atual (ou null)
+  vizinha: (dir) => { if (!NATIVO || ui.dlg || !atual()) return null; const ts = telasApp(atual()); return ts[ts.indexOf(ui.aba) + dir] || null },
+  irTela: (v) => ACOES.tela(null, { v }),
   // botão voltar do celular: fecha o que estiver aberto; devolve false se não tinha nada pra fechar
   voltar: () => {
     if (document.getElementById('rol').innerHTML) { document.getElementById('rol').innerHTML = ''; return true }
