@@ -1,6 +1,6 @@
 /* Ficha Lunar · funciona sem internet depois da primeira visita.
    Arquivos do site: tenta a rede primeiro (pra pegar atualizações) e usa a cópia guardada se estiver offline. */
-const CACHE = 'ficha-lunar-v2'
+const CACHE = 'ficha-lunar-v3'
 const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'app.js', 'exportar.js', 'gifenc.js', 'regras.json', 'texto-pt.json', 'texto-en.json', 'texto-es.json', 'icone-192.png', 'logo.png', 'logo-claro.png', 'manifest.webmanifest']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })

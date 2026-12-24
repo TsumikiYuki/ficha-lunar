@@ -501,3 +501,5 @@ body.t-pergaminho .logo-sobre { content: url(logo-claro.png); }
 .atr h3 { text-overflow: clip !important; overflow: hidden; white-space: nowrap; }
 .caixa > b { overflow: hidden; }
 @media (max-width: 420px) { .atr h3 { font-size: 13.5px; padding: 0 20px 0 4px; } }
+.app-nativo .folha.tela { min-height: calc(100dvh - 64px - env(safe-area-inset-top)); box-sizing: border-box; }
+.app-nativo, .app-nativo body { overflow-x: clip; } .app-nativo #app { overflow-x: clip; }

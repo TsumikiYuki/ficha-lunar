@@ -7,6 +7,8 @@ if (C && C.isNativePlatform && C.isNativePlatform()) {
   const P = C.Plugins, FL = window.FichaLunar
   const html = document.documentElement
   html.classList.add('app-nativo')
+  // app de verdade não dá zoom nem desliza a página pro lado
+  document.querySelector('meta[name=viewport]')?.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover')
 
   // Arquivos baixados: grava no cache do app e abre o "Compartilhar" do Android
   let lote = []
@@ -87,8 +89,9 @@ if (C && C.isNativePlatform && C.isNativePlatform()) {
   let pg = null
   const W = () => window.innerWidth
   document.addEventListener('touchstart', (e) => {
-    const tela = e.target.closest('.tela')
-    if (!tela || e.touches.length > 1 || e.target.closest('input, textarea, .seg-app, [contenteditable]')) return
+    // vale em qualquer lugar da tela (até no espaço vazio embaixo), menos janelas e barras
+    const tela = document.querySelector('.tela')
+    if (!tela || e.touches.length > 1 || e.target.closest('#dlg, .veu, .jan, .nav-app, .barra-app, input, textarea, .seg-app, [contenteditable]')) return
     const t0 = e.touches[0]
     pg = { tela, x0: t0.clientX, y0: t0.clientY, dx: 0, modo: '', t: performance.now(), vx: 0, lx: t0.clientX, lt: performance.now() }
   }, { passive: true })
