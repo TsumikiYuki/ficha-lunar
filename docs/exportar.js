@@ -105,7 +105,7 @@ function pagina1(ctx, P, t) {
     texto(ctx, val, x + w / 2, y + h / 2 + 48, `700 ${h > 230 ? 120 : 96}px ${D}`, corV || C.txt)
     if (sub2) texto(ctx, sub2, x + w / 2, y + h - 22, `500 24px ${B}`, C.mudo, 'center', w - 20)
   }
-  const y1 = 520, desl = FL.idioma() === 'en' ? [k.desl, 'ft'] : [String(Math.round(k.desl * 3) / 10).replace('.', ','), 'm']
+  const y1 = 520, desl = FL.idioma() === 'en' ? [k.desl, 'ft'] : FL.idioma() === 'zh' ? [k.desl, '尺'] : [(['pt', 'es'].includes(FL.idioma()) ? (x) => String(x).replace('.', ',') : String)(Math.round(k.desl * 3) / 10), 'm']
   big(60, y1 + 20, 300, 230, T('iniciativa'), sg(k.ini), '', C.cor)
   ctx.save(); ctx.shadowColor = C.pv; ctx.shadowBlur = 20 + 30 * brilho
   big(390, y1, 300, 270, T('pv'), k.pvMax, T('maximo') + ' ' + k.pvMax, C.pv, C.txt, 6)
@@ -188,7 +188,7 @@ function pagina2(ctx, P) {
   const itens = f.itens.map((i) => (i.q > 1 ? i.q + '× ' : '') + FL.nomeItem(i))
   const col = Math.ceil(itens.length / 2)
   itens.slice(0, 20).forEach((n, i) => texto(ctx, '• ' + n, i < col ? 90 : 560, 1395 + (i % col) * 36, `500 26px ${B}`, C.txt2, 'left', 440))
-  const m = f.moedas, moe = [['PO', m.po], ['PP', m.pp], ['PC', m.pc], ['PE', m.pe], ['PL', m.pl]].filter((x) => x[1]).map((x) => x[1] + ' ' + x[0]).join(' · ')
+  const m = f.moedas, moe = ['po', 'pp', 'pc', 'pe', 'pl'].map((c) => [FL.moedaSig(c), m[c]]).filter((x) => x[1]).map((x) => x[1] + ' ' + x[0]).join(' · ')
   const yl = 1395 + Math.min(col, 10) * 36 + 14
   texto(ctx, (moe ? moe + '   ·   ' : '') + T('idiomas') + ': ' + FL.idiomasTxt(f), 90, Math.min(yl, 1805), `600 24px ${B}`, C.txt, 'left', 900)
 }

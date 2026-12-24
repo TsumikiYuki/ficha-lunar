@@ -258,14 +258,20 @@ const LS = 'fichaLunar2'
 let R = null, TX = {}, idioma = 'pt', idiomaFixo = '' // '' = segue o idioma do sistema
 function idiomaSistema() {
   for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt'])) {
-    const c = String(l).slice(0, 2).toLowerCase(); if (['pt', 'en', 'es'].includes(c)) return c
+    const c = String(l).slice(0, 2).toLowerCase(); if (IDIOMAS.includes(c)) return c
   }
   return 'pt'
 }
 let fichas = [], atualId = null
 let ui = { aba: NATIVO ? 'ficha' : 'pericias', sub: 'tracos', dlg: null, rolagem: {} }
-const LI = () => ({ pt: 0, en: 1, es: 2 }[idioma])
-const t = (k, v) => { let s = (UI[k] || [k])[LI()] || UI[k][0]; if (v) for (const [a, b] of Object.entries(v)) s = s.replace('{' + a + '}', b); return s }
+const LI = () => ({ pt: 0, en: 1, es: 2, ja: 3, zh: 4 }[idioma])
+// siglas das moedas na ordem pc, pp, pe, po, pl (cobre, prata, electro, ouro, platina)
+const MOEDAS_SIG = { pt: ['PC', 'PP', 'PE', 'PO', 'PL'], en: ['CP', 'SP', 'EP', 'GP', 'PP'], es: ['PC', 'PP', 'PE', 'PO', 'PPT'], ja: ['CP', 'SP', 'EP', 'GP', 'PP'], zh: ['铜', '银', '琥珀', '金', '铂'] }
+const moedaSig = (m) => MOEDAS_SIG[idioma][['pc', 'pp', 'pe', 'po', 'pl'].indexOf(m)]
+const IDIOMAS = ['pt', 'en', 'es', 'ja', 'zh'], NOME_IDIOMA = { pt: 'Português', en: 'English', es: 'Español', ja: '日本語', zh: '中文（简体）' }
+// número com vírgula só em português/espanhol
+const dec = (n) => (['pt', 'es'].includes(idioma) ? String(n).replace('.', ',') : String(n))
+const t = (k, v) => { let s = (UI[k] || [k])[LI()] || (UI[k] || [])[1] || (UI[k] || [k])[0]; if (v) for (const [a, b] of Object.entries(v)) s = s.replace('{' + a + '}', b); return s }
 const nm = (cat, id, f = atual()) => {
   if (id === 'custom' && cat === 'ra') return f?.racaCustom?.nome || t('raPers')
   if (id === 'custom' && cat === 'cl') return f?.classeCustom?.nome || t('clPers')
@@ -276,7 +282,7 @@ const ds = (cat, id) => {
   if (cat === 'sp' && String(id).startsWith('x_')) return (atual()?.magExtra || []).find((m) => m.id === id)?.desc || ''
   return (TX[cat + ':' + id] || [])[1] || ''
 }
-const ab3 = (a) => AB[a][LI()]
+const ab3 = (a) => AB[a][LI()] || AB[a][1]
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const sg = (n) => (n >= 0 ? '+' + n : '−' + Math.abs(n))
 const md = (v) => Math.floor((v - 10) / 2)
@@ -774,7 +780,7 @@ function blocoFicha(f, k) {
     <div class="linha1">
       <button class="caixa lateral ${k.ov.ini != null && k.ov.ini !== '' ? 'edt' : ''}" data-a="rolar" data-r="ini" data-ed="ini">${ii('ini')}<b>${t('iniciativa')}</b><strong>${sg(k.ini)}</strong></button>
       <button class="caixa pv ${f.pv.a <= 0 && f.criado ? 'caido' : ''}" data-a="pvDlg" data-ed="pvMax">${ii('pv')}<b>${t('pv')}</b><strong>${f.pv.a}</strong>${f.pv.t ? `<span class="temp">+${f.pv.t}</span>` : ''}<div class="barra"><i style="width:${pvPct}%"></i></div><small>${t('maximo')} ${k.pvMax}</small></button>
-      <button class="caixa lateral" data-ed="desl">${ii('desl')}<b>${t('desl')}</b><strong>${idioma === 'en' ? k.desl : String(Math.round(k.desl * 0.3 * 10) / 10).replace('.', ',')}</strong><small>${idioma === 'en' ? 'ft' : 'm · ' + k.desl + ' ft'}</small></button>
+      <button class="caixa lateral" data-ed="desl">${ii('desl')}<b>${t('desl')}</b><strong>${['en', 'zh'].includes(idioma) ? k.desl : dec(Math.round(k.desl * 0.3 * 10) / 10)}</strong><small>${idioma === 'en' ? 'ft' : idioma === 'zh' ? '尺' : 'm · ' + k.desl + ' ft'}</small></button>
     </div>
     <div class="grupo">
       <div class="linha2">
@@ -907,7 +913,7 @@ function nomeItem(it) {
   const [tp, id] = it.k.split(':')
   if (tp === 'w') return nm('we', id)
   if (tp === 'a') return nm('ar', id)
-  return (ITENS[id] || [id])[LI()]
+  return (ITENS[id] || [id])[LI()] || (ITENS[id] || [id])[1] || id
 }
 function desenhaItens(f, k) {
   const arms = f.itens.filter((i) => i.k?.startsWith('a:') && i.k !== 'a:shield')
@@ -921,7 +927,7 @@ function desenhaItens(f, k) {
       <optgroup label="${t('armas')}">${R.weapons.map((w) => `<option value="w:${w.id}">${esc(nm('we', w.id))}</option>`).join('')}</optgroup>
       <optgroup label="${t('armaduras')}">${R.armor.map((a) => `<option value="a:${a.id}">${esc(nm('ar', a.id))}</option>`).join('')}</optgroup></select>
   </section>
-  <section class="painel"><h2>${t('moedas')}</h2><div class="moedas">${['pc', 'pp', 'pe', 'po', 'pl'].map((m, i) => `<label>${['PC', 'PP', 'PE', 'PO', 'PL'][i]}<input class="ent" type="number" inputmode="numeric" id="moeda-${m}" data-in="moeda:${m}" value="${f.moedas[m] || 0}"></label>`).join('')}</div></section>`
+  <section class="painel"><h2>${t('moedas')}</h2><div class="moedas">${['pc', 'pp', 'pe', 'po', 'pl'].map((m, i) => `<label>${moedaSig(m)}<input class="ent" type="number" inputmode="numeric" id="moeda-${m}" data-in="moeda:${m}" value="${f.moedas[m] || 0}"></label>`).join('')}</div></section>`
 }
 function desenhaNotas(f, k) {
   const r = rac(f.raca), c = k.c
@@ -951,12 +957,25 @@ const TERMOS = [
   [/Until dispelled/i, ['Até ser dissipada', 'Hasta disiparse']], [/Special/i, ['Especial', 'Especial']], [/Self/i, ['Pessoal', 'Personal']], [/Touch/i, ['Toque', 'Toque']],
   [/Sight/i, ['Visão', 'Vista']], [/Unlimited/i, ['Ilimitado', 'Ilimitado']], [/(\d+) rounds?/i, ['$1 rodada(s)', '$1 asalto(s)']], [/(\d+) minutes?/i, ['$1 minuto(s)', '$1 minuto(s)']],
   [/(\d+) hours?/i, ['$1 hora(s)', '$1 hora(s)']], [/(\d+) days?/i, ['$1 dia(s)', '$1 día(s)']], [/(\d+) miles?/i, ['$1 milha(s)', '$1 milla(s)']],
-  [/(\d+) (feet|foot)/i, (m, n) => String(Math.round(+n * 0.3 * 10) / 10).replace('.', ',') + ' m'],
+  [/(\d+) (feet|foot)/i, (m, n) => (idioma === 'zh' ? n + '尺' : dec(Math.round(+n * 0.3 * 10) / 10) + ' m')],
 ]
+// japonês e chinês: as traduções ficam em idiomas-asia.js e entram aqui, nas posições 3 (ja) e 4 (zh)
+;(function mesclarAsia() {
+  const A = window.IDIOMAS_ASIA; if (!A) return
+  for (const [k, v] of Object.entries(A.ui)) if (UI[k]) { UI[k][3] = v[0]; UI[k][4] = v[1] }
+  for (const [k, v] of Object.entries(A.info)) if (INFO[k]) { INFO[k][0][3] = v[0][0]; INFO[k][0][4] = v[0][1]; INFO[k][1][3] = v[1][0]; INFO[k][1][4] = v[1][1] }
+  TERMOS_USO[3] = A.termos[0]; TERMOS_USO[4] = A.termos[1]
+  UI.faq[3] = A.faq[0]; UI.faq[4] = A.faq[1]; UI.avisoLista[3] = A.avisos[0]; UI.avisoLista[4] = A.avisos[1]
+  for (const [k, v] of Object.entries(A.ab)) if (AB[k]) { AB[k][3] = v[0]; AB[k][4] = v[1] }
+  for (const [k, v] of Object.entries(A.itens)) if (ITENS[k]) { ITENS[k][3] = v[0]; ITENS[k][4] = v[1] }
+  for (const [k, v] of Object.entries(A.profNomes)) if (PROF_NOMES[k]) { PROF_NOMES[k][3] = v[0]; PROF_NOMES[k][4] = v[1] }
+  TERMOS.forEach((x, i) => { if (Array.isArray(x[1]) && A.trad[i]) x[1].push(...A.trad[i]) })
+})()
 function trad(s) {
   if (idioma === 'en' || !s) return s
   let o = s
-  for (const [re, v] of TERMOS) o = o.replace(new RegExp(re.source, 'gi'), typeof v === 'function' ? v : v[idioma === 'pt' ? 0 : 1])
+  const i = { pt: 0, es: 1, ja: 2, zh: 3 }[idioma]
+  for (const [re, v] of TERMOS) o = o.replace(new RegExp(re.source, 'gi'), typeof v === 'function' ? v : (v[i] ?? v[0]))
   return o
 }
 const curto = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s)
@@ -1262,7 +1281,7 @@ const JANELAS = {
   menu: (f) => NATIVO ? janela({ titulo: '⚙ ' + t('config'), menu: true, corpo: `<div class="grp-t">${t('cfgFicha')} · ${esc(f.nome || t('semNome'))}</div><div class="ops">${[
       ['modoEditar', '✎ ' + t('editar'), t('modoEdD2')], ['export', '⬇ ' + t('exportar')], ['refazer', '↺ ' + t('editarCriacao')], ...(f.hist?.length ? [['desfazer', '↶ ' + t('desfazerNivel')]] : []), ['apagarQ', '🗑 ' + t('apagar')],
     ].map(([a, n, d]) => `<button class="op" data-a="${a}"><span class="nm">${n}${d ? `<small>${d}</small>` : ''}</span></button>`).join('')}</div>
-    <div class="grp-t">${t('idioma')}</div><div class="seg seg-idioma">${['auto', 'pt', 'en', 'es'].map((l) => `<button class="${(idiomaFixo || 'auto') === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l === 'auto' ? '⚙ ' + t('idiomaAuto') : { pt: 'Português', en: 'English', es: 'Español' }[l]}</button>`).join('')}</div>
+    <div class="grp-t">${t('idioma')}</div><div class="seg seg-idioma">${['auto', ...IDIOMAS].map((l) => `<button class="${(idiomaFixo || 'auto') === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l === 'auto' ? '⚙ ' + t('idiomaAuto') : NOME_IDIOMA[l]}</button>`).join('')}</div>
     <div class="grp-t">${t('cfgSobre')}</div><div class="ops">${[['sobre', 'ⓘ ' + t('sobreT')], ['avisos', '⚠ ' + t('avisos')], ['termos', '📜 ' + t('termos')]].map(([a, n]) => `<button class="op" data-a="${a}"><span class="nm">${n}</span></button>`).join('')}
     ${APOIO.url ? `<a class="op" href="${esc(APOIO.url)}" target="_blank" rel="noopener"><span class="nm">♥ ${t('apoiar')}${APOIO.nome ? ' · ' + esc(APOIO.nome) : ''}</span></a>` : ''}</div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }) : janela({ titulo: f.nome || t('semNome'), menu: true, corpo: `<div class="ops">${[
@@ -1271,7 +1290,7 @@ const JANELAS = {
   ].map(([a, n]) => `<button class="op" data-a="${a}"><i class="bola"></i><span class="nm">${n}</span></button>`).join('')}
     ${APOIO.url ? `<a class="op" href="${esc(APOIO.url)}" target="_blank" rel="noopener"><i class="bola"></i><span class="nm">♥ ${t('apoiar')}</span></a>` : ''}
     ${!document.documentElement.classList.contains('app-nativo') ? `<a class="op" href="app/ficha-lunar.apk" download><i class="bola"></i><span class="nm">📱 ${t('appAndroid')}<small>${t('appAndroidD')}</small></span></a>` : ''}</div>
-    <div class="grp-t">${t('idioma')}</div><div class="seg">${['auto', 'pt', 'en', 'es'].map((l) => `<button class="${(idiomaFixo || 'auto') === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l === 'auto' ? t('idiomaAutoC') : l.toUpperCase()}</button>`).join('')}</div>`,
+    <div class="grp-t">${t('idioma')}</div><div class="seg">${['auto', ...IDIOMAS].map((l) => `<button class="${(idiomaFixo || 'auto') === l ? 'on' : ''}" data-a="idioma" data-v="${l}">${l === 'auto' ? t('idiomaAutoC') : { pt: 'PT', en: 'EN', es: 'ES', ja: '日本', zh: '中文' }[l]}</button>`).join('')}</div>`,
     botoes: `<span class="esp"></span><button class="bt" data-a="fechar">${t('fechar')}</button>` }),
   sobre: () => janela({ titulo: t('sobreT'), corpo: `<img class="logo-sobre" src="logo.png" alt="Ficha Lunar">${UI.faq[LI()].map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}
     <p class="rodape">Ficha Lunar · <a href="https://lunarneko.com.br" target="_blank" rel="noopener">Lunar Neko</a> · @lunarnekobr · <a href="mailto:contato@lunarneko.com.br">contato@lunarneko.com.br</a><br>${t('rodape')}</p>`,
@@ -1687,12 +1706,12 @@ async function carregarTexto(l) {
   const r = await fetch('texto-' + l + '.json'); TX = await r.json()
 }
 async function trocarIdioma(l) {
-  idioma = l; document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[l]; document.title = t('tituloSite')
+  idioma = l; document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es', ja: 'ja', zh: 'zh-CN' }[l]; document.title = t('tituloSite')
   await carregarTexto(l); render()
 }
 async function iniciar() {
   const salvo = carregarLocal()
-  idiomaFixo = ['pt', 'en', 'es'].includes(salvo?.idiomaFixo) ? salvo.idiomaFixo : ''
+  idiomaFixo = IDIOMAS.includes(salvo?.idiomaFixo) ? salvo.idiomaFixo : ''
   idioma = idiomaFixo || idiomaSistema()
   window.addEventListener('languagechange', () => { if (!idiomaFixo && idiomaSistema() !== idioma) trocarIdioma(idiomaSistema()) })
   document.getElementById('prog').textContent = t('carregando')
@@ -1705,7 +1724,7 @@ async function iniciar() {
     ui.aba = salvo.ui?.aba || 'pericias'
     if (salvo.ui?.dlg && ['criar', 'subir'].includes(salvo.ui.dlg.tipo)) ui.dlg = salvo.ui.dlg
   }
-  document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[idioma]; document.title = t('tituloSite')
+  document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es', ja: 'ja', zh: 'zh-CN' }[idioma]; document.title = t('tituloSite')
   // funciona offline e pode ser instalado como app (só no site publicado)
   if ('serviceWorker' in navigator && /lunarneko\.com\.br$|github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {})
   // contador de visitas: só no site publicado, nunca em teste
@@ -1720,6 +1739,7 @@ async function iniciar() {
 }
 window.FichaLunar = { atual, calc, t, nm, sg, nomeSub, ATR, ab3, nomeItem, trad, spl, idioma: () => idioma,
   // arrastar pro lado: vizinha da aba atual (ou null)
+  moedaSig: (m) => moedaSig(m),
   vizinha: (dir) => { if (!NATIVO || ui.dlg || !atual()) return null; const ts = telasApp(atual()); return ts[ts.indexOf(ui.aba) + dir] || null },
   irTela: (v) => ACOES.tela(null, { v }),
   // botão voltar do celular: fecha o que estiver aberto; devolve false se não tinha nada pra fechar
